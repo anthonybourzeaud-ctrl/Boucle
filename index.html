@@ -1168,6 +1168,9 @@ button { touch-action: manipulation; cursor: pointer; }
   .cta { gap: 10px; padding-left: 14px; font-size: 15.5px; }
   .cta .cta-meta { font-size: 15.5px; }
 }
+@media (min-width: 900px) {
+  .cta { gap: 10px; padding-left: 14px; font-stretch: 104%; }   /* le panneau de côté est plus étroit : « Trouver 3 boucles » en entier */
+}
 .cta::before {
   content: "";
   flex: none;
@@ -1835,8 +1838,16 @@ select.text-input { appearance: auto; }
 .link-box { display: flex; align-items: center; gap: 10px; }
 .link-box input { flex: 1; min-width: 0; height: 38px; padding: 0 10px; border: 1.5px solid var(--line); border-radius: 10px; background: var(--panel); color: var(--ink); font-size: 13px; }
 
-.gold-tip { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 9px 12px; border-radius: 10px; background: var(--soft); font-size: 14px; line-height: 1.35; }
-.gold-tip .btn { height: 36px; flex: none; }
+.gold-tip { display: grid; gap: 8px; padding: 10px 12px; border-radius: 10px; background: var(--soft); font-size: 14px; line-height: 1.35; }
+.gt-btns { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 8px; }
+.gt-btns .btn { height: auto; min-height: 50px; padding: 7px 10px; justify-content: flex-start; gap: 9px; text-align: left; background: var(--panel); }
+.gt-btns .btn > span { display: grid; gap: 2px; line-height: 1.1; }
+.gt-btns .btn small { font-weight: 500; font-size: 12px; color: var(--muted); }
+.gt-btns .btn[aria-pressed="true"] { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
+.gt-note { margin: 0; }
+.sun-ico { position: relative; width: 24px; height: 15px; flex: none; overflow: hidden; border-bottom: 2.5px solid currentColor; }
+.sun-ico::before { content: ""; position: absolute; left: 4px; top: 4px; width: 16px; height: 16px; border-radius: 50%; background: #F2A93B; }
+.sun-ico.set::before { background: #E8673B; top: 7px; }
 .wk { display: grid; gap: 8px; }
 .wk-grid { display: grid; grid-template-columns: auto repeat(3, minmax(0, 1fr)); align-items: center; gap: 6px; }
 .wk-col { text-align: center; font-size: 12.5px; font-weight: 700; color: var(--muted); }
@@ -1857,7 +1868,8 @@ select.text-input { appearance: auto; }
 .wk-score { font: 800 15px/1 var(--f-display); font-variant-numeric: tabular-nums; }
 .wk-grid button.best { background: var(--ok-bg); color: var(--ok); }
 .wk-grid button.best svg { color: var(--ok); }
-.wk-grid button.best .wk-score::after { content: " ★"; }
+.wk-grid button { position: relative; min-width: 0; }
+.wk-grid button.best::after { content: "★"; position: absolute; top: 3px; right: 6px; font-size: 11px; line-height: 1; }
 .wk-grid button[aria-current="true"] { border-color: var(--ink); }
 .wk-na { text-align: center; color: var(--muted); }
 
@@ -3175,6 +3187,190 @@ button.q-tag.act { background: var(--sign); color: var(--sign-ink); cursor: poin
 .q-mboss .btn { white-space: normal; height: auto; min-height: 48px; padding-top: 10px; padding-bottom: 10px; line-height: 1.25; text-align: center; }
 .q-panel, .q-panel > * { min-width: 0; }
 .tell-btns a.btn, .one-res a.btn { text-decoration: none; }
+
+/* ---------- Aller-retour (novembre 2026) ---------- */
+/* Type de parcours : boucle, aller-retour, aller simple */
+.seg-shape span { display: flex; align-items: center; justify-content: center; gap: 6px; padding: 9px 4px; font-size: 14px; }
+.seg-shape svg { flex: none; opacity: .7; }
+.seg-shape input:checked + span svg { opacity: 1; }
+/* Demi-tour sur la carte */
+.turn-pin {
+  position: relative;
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #17140A;
+  color: #FFFFFF;
+  box-shadow: 0 0 0 2.5px #FFFFFF, 0 3px 8px rgba(0, 0, 0, .35);
+}
+.turn-pin .tag {
+  position: absolute;
+  bottom: 35px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 5px 7px 4px;
+  border-radius: 6px;
+  background: #141C22;
+  color: #FFFFFF;
+  font: 700 11px/1 var(--f-display);
+  letter-spacing: .04em;
+  white-space: nowrap;
+}
+/* Le formulaire ne s'élargit jamais au-delà de l'écran (un texte trop long se coupe au lieu de tout décaler) */
+#viewForm { grid-template-columns: minmax(0, 1fr); }
+@media (max-width: 389px) {
+  .cta { padding-right: 34px; letter-spacing: .02em; }
+}
+@media (max-width: 379px) {
+  .seg-shape svg { display: none; }
+}
+
+/* ---------- Zone de départ (décembre 2026) ---------- */
+.zone { display: grid; gap: 10px; padding: 11px 12px; border-radius: 14px; background: var(--soft); }
+.zone-switch .switch-txt { font-size: 14.5px; }
+.zone-opts { display: grid; gap: 10px; }
+.zone-r { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 10px; }
+.zone-r input[type="range"] { width: 100%; accent-color: #D99A00; }
+.zone-r b { min-width: 52px; text-align: right; font: 800 16px/1 var(--f-display); font-stretch: 90%; }
+.seg-mini { background: var(--panel); }
+.seg-mini span { padding: 7px 2px; font-size: 13px; }
+.seg-mini input:checked + span { background: var(--soft); }
+.zone-drive { display: grid; gap: 6px; }
+.zone-home { line-height: 1.5; }
+.zone-home .link-btn, .zone-res .link-btn { font-size: 13px; }
+/* Résultat : le départ de ce tracé */
+.zone-res {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--soft);
+}
+.zone-res .zr-txt { display: grid; min-width: 0; }
+.zone-res .zr-txt small { font-size: 12px; color: var(--muted); }
+.zone-res .zr-txt b { font: 800 16px/1.2 var(--f-display); font-stretch: 92%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.zone-res #zrMeta { font-size: 13px; color: var(--muted); }
+.zone-res .zr-go { height: 38px; padding: 0 14px; font-size: 14px; text-decoration: none; }
+.zs-pin {
+  position: relative;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--zc, #2F6FED);
+  box-shadow: 0 0 0 3px #FFFFFF, 0 3px 8px rgba(0, 0, 0, .35);
+}
+.zs-pin svg { position: absolute; inset: 0; margin: auto; width: 18px; height: 18px; color: #FFFFFF; }
+.zs-pin .tag {
+  position: absolute;
+  bottom: 37px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 5px 7px 4px;
+  border-radius: 6px;
+  background: #141C22;
+  color: #FFFFFF;
+  font: 700 11px/1 var(--f-display);
+  letter-spacing: .04em;
+  white-space: nowrap;
+}
+/* Chasse aux sommets : les sommets du parcours */
+.sum-res { display: grid; gap: 6px; padding: 10px 12px; border-radius: 12px; background: var(--soft); }
+.sum-res ol { margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 6px; counter-reset: s; }
+.sum-res li {
+  counter-increment: s;
+  display: grid;
+  gap: 1px;
+  padding: 6px 10px 6px 30px;
+  position: relative;
+  border-radius: 10px;
+  background: var(--panel);
+}
+.sum-res li::before {
+  content: counter(s);
+  position: absolute;
+  left: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 17px;
+  height: 17px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #6B4E2E;
+  color: #FFFFFF;
+  font: 800 11px/1 var(--f-display);
+}
+.sum-res li b { font-size: 14px; }
+.sum-res li small { font-size: 12px; color: var(--muted); }
+/* Calque des pistes (dans le menu des fonds de carte) */
+.lp-sep { height: 1px; margin: 4px 6px; background: var(--line); }
+.layer-pop .lp-over span { display: grid; gap: 1px; }
+.lp-box { width: 18px; height: 18px; flex: none; border-radius: 5px; border: 2px solid var(--muted); margin-left: 10px; display: grid; place-items: center; }
+.layer-pop .lp-over[aria-checked="true"] { background: transparent; }
+.layer-pop .lp-over[aria-checked="true"]::after { display: none; }
+.lp-over[aria-checked="true"] .lp-box { border-color: var(--gr); background: var(--gr); }
+.lp-over[aria-checked="true"] .lp-box::after { content: ""; width: 9px; height: 5px; margin-top: -2px; border-left: 2.5px solid #FFFFFF; border-bottom: 2.5px solid #FFFFFF; transform: rotate(-45deg); }
+/* Ravitos : frise du parcours avec les points d'eau, les ravitos et le plus long passage sans eau */
+.rav-bar { position: relative; height: 34px; margin: 4px 14px 2px; }
+.rav-bar::before { content: ""; position: absolute; left: 0; right: 0; top: 11px; height: 6px; border-radius: 3px; background: var(--soft); }
+.rav-gap { position: absolute; top: 11px; height: 6px; border-radius: 3px; background: repeating-linear-gradient(90deg, #D7262E 0 6px, #F08A8F 6px 10px); }
+.rav-w, .rav-f { position: absolute; top: 4px; width: 14px; height: 20px; margin-left: -7px; }
+.rav-w::before { content: ""; position: absolute; left: 1px; top: 2px; width: 12px; height: 12px; border-radius: 50% 0 50% 50%; transform: rotate(-45deg); background: #2F80ED; box-shadow: 0 0 0 2px var(--panel); }
+.rav-f::before { content: ""; position: absolute; left: 2px; top: 3px; width: 10px; height: 10px; border-radius: 3px; background: #B5651D; box-shadow: 0 0 0 2px var(--panel); }
+.rav-end { position: absolute; top: 21px; transform: translateX(-50%); font-size: 11px; color: var(--muted); white-space: nowrap; }
+.rav-tip { margin: 6px 0 0; font-size: 14px; line-height: 1.45; }
+.rav-list { margin: 8px 0 0; padding: 0; list-style: none; display: grid; gap: 2px; }
+.rav-list li { display: grid; grid-template-columns: 58px auto 1fr; align-items: center; gap: 8px; padding: 5px 0; font-size: 14px; }
+.rav-list .km { font: 700 13px/1 var(--f-display); color: var(--muted); }
+/* Dessine ta boucle : la surface de dessin au-dessus de la carte */
+.draw-pad { position: absolute; inset: 0; z-index: 999; touch-action: none; cursor: crosshair; }
+.map-ctl .icon-btn[aria-pressed="true"] { background: var(--sign); color: var(--sign-ink); }
+/* Séance de côtes (décembre 2026) */
+.hill-ico { background: #F3E2C7; color: #8A4B12; }
+.hill-pick { display: grid; gap: 8px; }
+.hill-pick .fine { margin: 0; }
+.hill-pick .btn { width: 100%; }
+.hill-list { display: grid; gap: 8px; }
+.hill-empty { margin: 0; padding: 12px 14px; border-radius: 12px; background: var(--soft); font-size: 14px; line-height: 1.45; }
+.hill-card { border: 2px solid var(--line); border-radius: 14px; background: var(--panel); overflow: hidden; }
+.hill-card.sel { border-color: var(--c); }
+.hill-top { width: 100%; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 10px; padding: 10px 12px; border: 0; background: transparent; text-align: left; }
+.hill-n { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: var(--c); color: #FFFFFF; font: 800 14px/1 var(--f-display); }
+.hill-main { display: grid; gap: 2px; min-width: 0; }
+.hill-main b { font: 800 17px/1.2 var(--f-display); font-variant-numeric: tabular-nums; }
+.hill-main small { color: var(--muted); font-size: 13px; line-height: 1.3; }
+.hill-ramp { width: 44px; height: 24px; }
+.hill-ramp path { fill: var(--c); opacity: .85; }
+.hill-body { display: grid; gap: 10px; padding: 0 12px 12px; }
+.hill-steps { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; counter-reset: hs; }
+.hill-steps li { display: grid; grid-template-columns: 100px minmax(0, 1fr); gap: 8px; font-size: 14px; line-height: 1.4; }
+.hill-steps .hs-k { color: var(--muted); font-weight: 700; font-size: 12px; text-transform: uppercase; letter-spacing: .04em; padding-top: 2px; }
+.hill-reps { padding: 6px 6px 6px 10px; border-radius: 12px; background: var(--soft); }
+.hill-reps .pr-txt { display: grid; gap: 1px; }
+.hill-reps small { color: var(--muted); font-size: 12px; }
+.hill-reps .mini-stepper output { min-width: 44px; }
+.hill-tot { margin: 0; font-size: 14px; }
+.hill-pin { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: var(--c); color: #FFFFFF; font: 800 14px/1 var(--f-display); box-shadow: 0 0 0 3px #FFFFFF, 0 2px 8px rgba(0, 0, 0, .35); }
+.hill-pin.sel { transform: scale(1.15); }
+.hill-flag { display: inline-block; padding: 3px 7px; border-radius: 7px; background: #17140A; color: #FFFFFF; font: 800 11px/1.2 var(--f-display); text-transform: uppercase; letter-spacing: .05em; box-shadow: 0 2px 6px rgba(0, 0, 0, .3); }
+/* Ma semaine en un clic */
+.my-week { display: grid; gap: 8px; }
+.my-week .fine { margin: 0; }
+.wk-sessions { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; }
+.wk-sessions li { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 10px; padding: 9px 10px; border-radius: 12px; background: var(--soft); }
+.wk-sessions li.rest { background: transparent; border: 1.5px dashed var(--line); }
+.wk-sessions .btn { height: 36px; padding: 0 14px; }
+.ws-txt { display: grid; gap: 2px; min-width: 0; }
+.ws-txt b { font: 800 15px/1.2 var(--f-display); }
+.ws-txt small { color: var(--muted); font-size: 12.5px; line-height: 1.3; }
+.ws-ico { width: 30px; height: 30px; border-radius: 9px; background: var(--panel) center / 18px 18px no-repeat; }
+.ws-ico.hills { background-color: #F3E2C7; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238A4B12' stroke-width='2.2' stroke-linejoin='round'%3E%3Cpath d='M3 20h18L14 8l-3 5-2-3-6 10Z'/%3E%3C/svg%3E"); }
+.ws-ico.easy { background-color: #DCEFE3; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231F7A45' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='12' cy='13' r='8'/%3E%3Cpath d='M12 9v4l2.5 2.5'/%3E%3C/svg%3E"); }
+.ws-ico.rest { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236B7780' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z'/%3E%3C/svg%3E"); }
 </style>
 </head>
 <body>
@@ -3206,6 +3402,9 @@ button.q-tag.act { background: var(--sign); color: var(--sign-ink); cursor: poin
     <button class="icon-btn" id="layersBtn" type="button" aria-label="Fond de carte" aria-expanded="false" aria-controls="layerPop">
       <svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"><path d="m12 3.5 9 4.8-9 4.8-9-4.8 9-4.8Z"/><path d="m3 12.6 9 4.8 9-4.8"/><path d="m3 16.6 9 4.8 9-4.8" opacity=".55"/></svg>
     </button>
+    <button class="icon-btn" id="drawBtn" type="button" aria-label="Dessiner un parcours sur la carte" aria-pressed="false">
+      <svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l1.2-4.6L15.8 4.8a2 2 0 0 1 2.8 0l.6.6a2 2 0 0 1 0 2.8L8.6 18.8 4 20Z"/><path d="M13.8 6.8l3.4 3.4"/><path d="M14 20h6" opacity=".55"/></svg>
+    </button>
     <button class="icon-btn" id="locateBtn" type="button" aria-label="Partir de ma position">
       <svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="5.5"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3"/></svg>
     </button>
@@ -3215,6 +3414,8 @@ button.q-tag.act { background: var(--sign); color: var(--sign-ink); cursor: poin
   <div class="float-card layer-pop" id="layerPop" role="menu" aria-label="Fond de carte" hidden></div>
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
   <div class="pick-banner" id="pickBanner" hidden><span id="pickTxt">Touche la carte ou cherche un lieu pour le point de passage</span><button type="button" id="pickCancel">Annuler</button></div>
+  <div class="draw-pad" id="drawPad" hidden></div>
+  <div class="pick-banner draw-banner" id="drawBanner" hidden><span id="drawTxt">Dessine ton parcours au doigt : il suivra les sentiers. Finis près du début pour une boucle.</span><button type="button" id="drawCancel">Annuler</button></div>
   <div class="pick-banner terr-banner" id="terrBanner" hidden><span id="terrTxt">Ton territoire</span><button type="button" id="terrClose">Fermer</button></div>
 
   <section class="sheet" id="sheet" aria-label="Paramètres et boucles">
@@ -3236,6 +3437,40 @@ button.q-tag.act { background: var(--sign); color: var(--sign-ink); cursor: poin
           <span class="start-hint">Touche la carte ou glisse le repère pour le déplacer</span>
           <button type="button" class="link-btn th-btn" id="thBtn">Départ au pied des sentiers ?</button>
         </div>
+        <!-- Zone de départ : le meilleur parking (ou arrêt de bus) dans un cercle -->
+        <div class="zone" id="zoneBox">
+          <label class="switch zone-switch">
+            <input type="checkbox" id="zoneOn">
+            <span class="switch-ui" aria-hidden="true"></span>
+            <span class="switch-txt"><b>Zone de départ</b> · <span id="zoneSub">l’appli choisit le meilleur parking dans un cercle</span></span>
+          </label>
+          <div class="zone-opts" id="zoneOpts" hidden>
+            <div class="zone-r">
+              <label class="label" for="zoneR">Rayon</label>
+              <input type="range" id="zoneR" min="1000" max="10000" step="500" value="4000">
+              <b id="zoneRTxt">4 km</b>
+            </div>
+            <fieldset class="seg seg-mini" id="zoneTypes">
+              <legend class="sr-only">Départs possibles</legend>
+              <label><input type="radio" name="ztype" value="parking"><span>Parkings</span></label>
+              <label><input type="radio" name="ztype" value="bus"><span>Bus et gares</span></label>
+              <label><input type="radio" name="ztype" value="both"><span>Les deux</span></label>
+            </fieldset>
+            <div class="zone-drive" id="zoneDriveBox">
+              <span class="label">Route max depuis chez toi</span>
+              <fieldset class="seg seg-mini" id="zoneDrive">
+                <legend class="sr-only">Temps de route maximum</legend>
+                <label><input type="radio" name="zdrive" value="0"><span>Libre</span></label>
+                <label><input type="radio" name="zdrive" value="15"><span>15 min</span></label>
+                <label><input type="radio" name="zdrive" value="30"><span>30 min</span></label>
+                <label><input type="radio" name="zdrive" value="45"><span>45 min</span></label>
+                <label><input type="radio" name="zdrive" value="60"><span>1 h</span></label>
+              </fieldset>
+              <p class="fine zone-home"><span id="zoneHome">Chez toi : pas encore réglé.</span> <button type="button" class="link-btn" id="homeLoc">Ma position</button> · <button type="button" class="link-btn" id="homeMap">Sur la carte</button></p>
+            </div>
+            <p class="fine" id="zoneInfo">Touche la carte pour déplacer le cercle.</p>
+          </div>
+        </div>
         <div class="near" id="thBox" hidden>
           <div class="block-head"><span class="label">Départs au pied des sentiers</span><button type="button" class="link-btn" id="thClose">Fermer</button></div>
           <ul class="near-list" id="thList"></ul>
@@ -3247,6 +3482,13 @@ button.q-tag.act { background: var(--sign); color: var(--sign-ink); cursor: poin
           <label><input type="radio" name="activity" value="course"><span>Course</span></label>
           <label><input type="radio" name="activity" value="rando"><span>Rando</span></label>
           <label><input type="radio" name="activity" value="velo"><span>Vélo</span></label>
+        </fieldset>
+
+        <fieldset class="seg seg-shape" id="shapeSeg">
+          <legend class="sr-only">Type de parcours</legend>
+          <label><input type="radio" name="shape" value="boucle"><span><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 17.5a6.6 6.6 0 1 1 3 1.6"/><path d="m6 13.6.5 3.9 3.8-.9"/></svg>Boucle</span></label>
+          <label><input type="radio" name="shape" value="ar"><span><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h12.5a3.5 3.5 0 0 1 0 7H9"/><path d="m12 12.5-3.5 3.5L12 19.5"/><path d="m7.5 5.5L4 9l3.5 3.5"/></svg>Aller-retour</span></label>
+          <label><input type="radio" name="shape" value="simple"><span><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12h15"/><path d="m14 7.5 4.5 4.5-4.5 4.5"/><path d="M21 6.5v11"/></svg>Aller simple</span></label>
         </fieldset>
 
         <div class="fields">
@@ -3285,11 +3527,11 @@ button.q-tag.act { background: var(--sign); color: var(--sign-ink); cursor: poin
           <div class="via-row">
             <button type="button" class="via-add" id="viaAdd">
               <span class="opt-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 21V4m0 0h10l-2 3.5L16 11H6"/></svg></span>
-              <span class="switch-txt"><b>Point de passage</b> · un sommet, un lac ou un refuge</span>
+              <span class="switch-txt"><b id="viaAddB">Point de passage</b> · <span id="viaAddS">un sommet, un lac ou un refuge</span></span>
             </button>
             <div class="via-chip" id="viaChip" hidden>
               <span class="via-flag" aria-hidden="true"></span>
-              <span class="via-txt"><small>Passer par</small><b id="viaName"></b></span>
+              <span class="via-txt"><small id="viaSmall">Passer par</small><b id="viaName"></b></span>
               <button type="button" id="viaClear" aria-label="Retirer le point de passage">
                 <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
               </button>
@@ -3299,14 +3541,10 @@ button.q-tag.act { background: var(--sign); color: var(--sign-ink); cursor: poin
             <span class="label">À proximité du départ</span>
             <ul class="near-list" id="nearList"></ul>
           </div>
+          <p class="fine" id="arHint" hidden>Sans point choisi, l’appli vise un sommet, un col ou un refuge à la bonne distance, et tu reviens par le même chemin.</p>
           </div>
-          <div class="opt" id="oneBox">
-            <label class="switch">
-              <input type="checkbox" id="oneOn">
-              <span class="switch-ui" aria-hidden="true"></span>
-              <span class="switch-txt"><b>Aller simple</b> · arrivée ailleurs, retour en bus</span>
-            </label>
-            <div class="duo-opts" id="oneOpts" hidden>
+          <div class="opt" id="oneBox" hidden>
+            <div class="duo-opts" id="oneOpts">
               <div class="via-row">
                 <button type="button" class="via-add" id="endAdd">
                   <span class="opt-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 21V4m0 0h4v3h4V4h4v8h-4V9h-4v3H6"/></svg></span>
@@ -3383,6 +3621,14 @@ button.q-tag.act { background: var(--sign); color: var(--sign-ink); cursor: poin
             </label>
             <p class="fine" id="nightHint" hidden></p>
           </div>
+          <div class="opt" id="sumBox">
+            <label class="switch">
+              <input type="checkbox" id="sumOn">
+              <span class="switch-ui" aria-hidden="true"></span>
+              <span class="switch-txt"><b>Chasse aux sommets</b> · la boucle qui passe par le plus de sommets</span>
+            </label>
+            <p class="fine" id="sumHint" hidden>Distance respectée, le dénivelé suit les sommets. Les sommets frôlés à moins de 120 m comptent.</p>
+          </div>
           <div class="opt" id="novelBox">
             <label class="switch">
               <input type="checkbox" id="novelOn">
@@ -3428,6 +3674,11 @@ button.q-tag.act { background: var(--sign); color: var(--sign-ink); cursor: poin
           <button type="button" class="row-btn quick" id="lunchBtn">
             <span class="row-ico sign" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9.5 2.5h5"/></svg></span>
             <span class="row-txt"><b>Footing de midi</b><small id="lunchMeta">35 min · plat · depuis ta position</small></span>
+            <svg class="row-go" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg>
+          </button>
+          <button type="button" class="row-btn" id="hillRow">
+            <span class="row-ico hill-ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18L14 8l-3 5-2-3-6 10Z"/><path d="M12.5 4.5v-2m-3.2 3.3L8 4.5m8 1.3 1.3-1.3"/></svg></span>
+            <span class="row-txt"><b>Séance de côtes</b><small id="hillSub">Une côte régulière près du départ, et la séance</small></span>
             <svg class="row-go" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg>
           </button>
           <button type="button" class="row-btn" id="goalRow">
@@ -3569,6 +3820,12 @@ button.q-tag.act { background: var(--sign); color: var(--sign-ink); cursor: poin
             Inverser le sens
           </button>
         </div>
+        <div class="zone-res" id="zoneRes" hidden>
+          <span class="zr-ico" id="zrIco" aria-hidden="true"></span>
+          <span class="zr-txt"><small>Départ de ce tracé</small><b id="zrName"></b><span id="zrMeta"></span></span>
+          <a class="btn btn-line zr-go" id="zrGo" href="#" target="_blank" rel="noopener">Y aller</a>
+        </div>
+        <div class="sum-res" id="sumRes" hidden></div>
         <div class="profile">
           <canvas id="profile" aria-label="Profil altimétrique : glisse le doigt pour lire l’altitude"></canvas>
           <div class="profile-read" id="profileRead" hidden></div>
@@ -3649,13 +3906,20 @@ button.q-tag.act { background: var(--sign); color: var(--sign-ink); cursor: poin
           <ul class="poi-list" id="poiList"></ul>
         </section>
 
+        <section class="block rav" id="ravBox" hidden aria-labelledby="ravTitle">
+          <div class="block-head"><span class="label" id="ravTitle">Ravitos</span><span class="fine" id="ravSum"></span></div>
+          <div class="rav-bar" id="ravBar" aria-hidden="true"></div>
+          <p class="rav-tip" id="ravTip"></p>
+          <ul class="rav-list" id="ravList"></ul>
+        </section>
+
         <section class="block wx" id="wxBox" aria-labelledby="wxTitle">
           <div class="block-head"><span class="label" id="wxTitle">Météo et soleil</span><span class="fine" id="wxWhen"></span></div>
           <div class="wx-main" id="wxMain"></div>
           <ul class="wx-alerts" id="wxAlerts"></ul>
           <div class="gold-tip" id="goldTip" hidden></div>
           <div class="wk" id="wkBox" hidden>
-            <div class="block-head"><span class="label">Ce week-end</span><span class="fine">touche un créneau pour le choisir</span></div>
+            <div class="block-head"><span class="label">Quand partir ?</span><span class="fine">touche un créneau pour le choisir</span></div>
             <div class="wk-grid" id="wkList"></div>
             <p class="fine" id="wkWhy"></p>
           </div>
@@ -3829,6 +4093,25 @@ button.q-tag.act { background: var(--sign); color: var(--sign-ink); cursor: poin
           </div>
         </form>
         <p class="fine goal-note">Des repères simples : la sortie longue grandit de 10 % au plus par semaine, une semaine plus légère toutes les quatre, puis l’affûtage avant la course. La forme compare tes 7 derniers jours à tes 4 dernières semaines. Ce n’est pas un plan d’entraînement complet : écoute ton corps.</p>
+      </div>
+
+      <!-- Séance de côtes -->
+      <div class="view hills" id="viewHills" hidden>
+        <div class="race-head" id="hillsHead">
+          <div class="race-title"><span class="label">Séance de côtes</span><span class="start-name" id="hillsTitle">Autour de ton départ</span></div>
+          <button type="button" class="close-btn" id="hillsClose" aria-label="Fermer la séance de côtes"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+        </div>
+        <div class="hill-pick">
+          <fieldset class="seg seg-mini" id="hillTypeSeg">
+            <legend class="sr-only">Type de côtes</legend>
+            <label><input type="radio" name="hilltype" value="courtes"><span>Courtes et raides</span></label>
+            <label><input type="radio" name="hilltype" value="longues"><span>Longues et régulières</span></label>
+          </fieldset>
+          <p class="fine" id="hillTypeTxt"></p>
+          <button type="button" class="btn btn-primary" id="hillGo">Trouver 3 côtes près du départ</button>
+        </div>
+        <div class="hill-list" id="hillList"></div>
+        <p class="fine goal-note">Échauffe-toi bien avant la première montée. Monte vite mais régulier, du même rythme à chaque montée, et redescends en trottinant : c’est ta récupération. Une séance de côtes par semaine suffit pour commencer.</p>
       </div>
 
       <!-- Quête D+ : le jeu -->
@@ -4595,7 +4878,12 @@ button.q-tag.act { background: var(--sign); color: var(--sign-ink); cursor: poin
    * hooks  : { signal, onProgress(done, planned), onCandidate(cand) }
    */
   async function generate(params, route, hooks = {}) {
-    const { start, kind } = params;
+    const kind = params.kind;
+    // Zone de départ : plusieurs départs possibles (pas avec un point de passage) ; chaque piste garde le sien (si)
+    const starts = (params.starts && params.starts.length && !params.via ? params.starts : [params.start]).map(s => [s[0], s[1]]);
+    const start = starts[0];
+    const multi = starts.length > 1;
+    const projs = starts.map(s => projector(s[0], s[1]));
     const D = params.distance;
     const A = params.ascent;
     const W = params.weights || {};
@@ -4639,9 +4927,9 @@ button.q-tag.act { background: var(--sign); color: var(--sign-ink); cursor: poin
     const progress = () => hooks.onProgress && hooks.onProgress(done, Math.max(planned, done + 1));
 
     function makeCand(o) {
-      const c = Object.assign({ gen: 0, bearing: 0, side: 0, h: 0, dir: 1 }, o);
+      const c = Object.assign({ gen: 0, bearing: 0, side: 0, h: 0, dir: 1, si: 0 }, o);
       c.bearing = ((c.bearing % 360) + 360) % 360;
-      c.key = [c.shape, c.bearing.toFixed(1), c.dir, c.side, c.h.toFixed(2), Math.round((c.w != null ? c.w : c.r) / 10)].join('|');
+      c.key = [c.si, c.shape, c.bearing.toFixed(1), c.dir, c.side, c.h.toFixed(2), Math.round((c.w != null ? c.w : c.r) / 10)].join('|');
       return c;
     }
 
@@ -4651,13 +4939,14 @@ button.q-tag.act { background: var(--sign); color: var(--sign-ink); cursor: poin
 
     async function evaluate(c) {
       if (signal && signal.aborted) throw new RouteError('abort', 'Annulé');
-      const wps = shapePoints(c).map(([x, y]) => proj.toLL(x, y));
-      wps[0] = [start[0], start[1]];
+      const S0 = starts[c.si] || start;
+      const wps = shapePoints(c).map(([x, y]) => (projs[c.si] || proj).toLL(x, y));
+      wps[0] = [S0[0], S0[1]];
       if (viaLL) {
         const vi = c.shape === 'via-oab' ? 1 : wps.findIndex((w, i) => i > 0 && Math.abs(w[0] - viaLL[0]) < 1e-7 && Math.abs(w[1] - viaLL[1]) < 1e-7);
         if (vi > 0) wps[vi] = [viaLL[0], viaLL[1]];
       }
-      wps.push([start[0], start[1]]);
+      wps.push([S0[0], S0[1]]);
       try {
         const res = await route(wps, signal);
         if (!res || !res.coords || res.coords.length < 2) throw new RouteError('route', 'Tracé vide');
@@ -4778,15 +5067,23 @@ button.q-tag.act { background: var(--sign); color: var(--sign-ink); cursor: poin
       planned = done + pass3.length;
       if (pass3.length) await runAll(pass3);
     } else {
-      // Passe 1 : 8 directions
+      // Passe 1 : 8 directions (zone de départ : 3 directions depuis chaque départ)
       const offset = (seed * 22.5 + (seed > 1 ? 11.25 : 0)) % 360;
       const pass1 = [];
-      for (let i = 0; i < 8; i++) {
-        const bearing = offset + i * 45;
-        const dir = (i + seed) % 2 ? 1 : -1;
-        pass1.push(makeCand({ shape: 'round', bearing, dir, r: radiusFor('round', Dt, f0) }));
+      if (multi) {
+        starts.forEach((s, si) => {
+          for (let k = 0; k < 3; k++) {
+            pass1.push(makeCand({ si, shape: 'round', bearing: offset + si * 41 + k * 120, dir: (k + si + seed) % 2 ? 1 : -1, r: radiusFor('round', Dt, f0) }));
+          }
+        });
+      } else {
+        for (let i = 0; i < 8; i++) {
+          const bearing = offset + i * 45;
+          const dir = (i + seed) % 2 ? 1 : -1;
+          pass1.push(makeCand({ shape: 'round', bearing, dir, r: radiusFor('round', Dt, f0) }));
+        }
       }
-      planned = 22;
+      planned = multi ? pass1.length + 14 : 22;
       const res1 = await runAll(pass1);
       const ok1 = res1.filter(c => c.ok && c.dist > 0.2 * D);
       if (!ok1.length) throw fatalFrom(res1);
@@ -4798,20 +5095,20 @@ button.q-tag.act { background: var(--sign); color: var(--sign-ink); cursor: poin
       const pass2 = [];
       for (const c of rank1.slice(0, 5)) {
         if (Math.abs(c.dist - Dt) / Dt > 0.07) {
-          pass2.push(makeCand({ shape: c.shape, bearing: c.bearing, dir: c.dir, gen: 1, r: c.r * clamp(Dt / c.dist, 0.5, 1.9) }));
+          pass2.push(makeCand({ si: c.si, shape: c.shape, bearing: c.bearing, dir: c.dir, gen: 1, r: c.r * clamp(Dt / c.dist, 0.5, 1.9) }));
         }
       }
       for (const c of rank1.slice(0, 2)) {
         for (const db of [-22.5, 22.5]) {
-          pass2.push(makeCand({ shape: 'round', bearing: c.bearing + db, dir: c.dir, gen: 1, r: radiusFor('round', Dt, fEmp) }));
+          pass2.push(makeCand({ si: c.si, shape: 'round', bearing: c.bearing + db, dir: c.dir, gen: 1, r: radiusFor('round', Dt, fEmp) }));
         }
-        pass2.push(makeCand({ shape: 'long', bearing: c.bearing, dir: -c.dir, gen: 1, r: radiusFor('long', Dt, fEmp) }));
+        pass2.push(makeCand({ si: c.si, shape: 'long', bearing: c.bearing, dir: -c.dir, gen: 1, r: radiusFor('long', Dt, fEmp) }));
       }
       if (rank1[0]) {
-        pass2.push(makeCand({ shape: 'tri', bearing: rank1[0].bearing + 30, dir: -rank1[0].dir, gen: 1, r: radiusFor('tri', Dt, fEmp) }));
+        pass2.push(makeCand({ si: rank1[0].si, shape: 'tri', bearing: rank1[0].bearing + 30, dir: -rank1[0].dir, gen: 1, r: radiusFor('tri', Dt, fEmp) }));
       }
       for (const c of res1.filter(x => !x.ok).slice(0, 2)) {
-        pass2.push(makeCand({ shape: 'round', bearing: c.bearing + 15, dir: c.dir, gen: 1, r: c.r * 0.8 }));
+        pass2.push(makeCand({ si: c.si, shape: 'round', bearing: c.bearing + 15, dir: c.dir, gen: 1, r: c.r * 0.8 }));
       }
       planned = done + pass2.length + 6;
       await runAll(pass2);
@@ -4821,7 +5118,7 @@ button.q-tag.act { background: var(--sign); color: var(--sign-ink); cursor: poin
       const ranked = pool.filter(c => c.dist > 0.3 * D).sort((p, q) => estScore(p) - estScore(q));
       for (const c of ranked.slice(0, 8)) {
         if (Math.abs(c.dist - Dt) / Dt > 0.085 && c.gen < 3) {
-          pass3.push(makeCand({ shape: c.shape, bearing: c.bearing, dir: c.dir, gen: c.gen + 1, r: c.r * clamp(Dt / c.dist, 0.5, 1.9) }));
+          pass3.push(makeCand({ si: c.si, shape: c.shape, bearing: c.bearing, dir: c.dir, gen: c.gen + 1, r: c.r * clamp(Dt / c.dist, 0.5, 1.9) }));
         }
         if (pass3.length >= 6) break;
       }
@@ -4849,7 +5146,7 @@ button.q-tag.act { background: var(--sign); color: var(--sign-ink); cursor: poin
     }
 
     return {
-      routes: picked.map(c => finalize(c, D, A)),
+      routes: picked.map(c => Object.assign(finalize(c, D, A), { si: c.si || 0, start: starts[c.si || 0] })),
       tested: pool.length + failures.length,
       failed: failures.length,
       ferries: failures.filter(c => c.error && c.error.kind === 'ferry').length,
@@ -4863,7 +5160,9 @@ button.q-tag.act { background: var(--sign); color: var(--sign-ink); cursor: poin
      préfère, à distance égale, les tracés qui montent le moins. */
   async function generateOneWay(params, route, hooks = {}) {
     const { start, end, kind } = params;
+    const M = !!params.mirror;        // aller-retour : retour par le même chemin (D = longueur de l'aller)
     const D = params.distance;
+    const A = params.ascent || 0;     // aller-retour : D+ total visé
     const W = params.weights || {};
     const signal = hooks.signal;
     const seed = params.seed || 0;
@@ -4906,11 +5205,21 @@ button.q-tag.act { background: var(--sign); color: var(--sign-ink); cursor: poin
         if (res.ferry) throw new RouteError('ferry', 'Le tracé emprunte un bateau');
         const forced = countForced(res.coords, wps, kind === 'bike' ? 700 : 350);
         const trimmed = trimSpurs(res.coords);
-        const st = analyze(trimmed.coords);
-        Object.assign(c, st, { coords: trimmed.coords, waypoints: wps, forced, ok: true, oneway: true, shape: 'oneway' });
-        const dErr = (c.dist - D) / D;
-        c.score = 4 * Math.max(0, -dErr - 0.05) + 4 * Math.max(0, dErr - 0.05) + 1.5 * Math.max(0, c.overlap - 0.1) +
-          terrainPenalty(c, W) + 0.15 * forced + 0.3 * c.ascent / Math.max(300, c.descent);
+        let coords = trimmed.coords;
+        let st = analyze(coords);
+        const half = st.dist;
+        const outOverlap = st.overlap;
+        const far = coords[coords.length - 1];
+        if (M) {
+          coords = mirror(coords);
+          st = analyze(coords);
+        }
+        Object.assign(c, st, { coords, waypoints: wps, forced, ok: true, half, outOverlap, far: [far[0], far[1], far[2]], turnOff: hav(far, end) },
+          M ? { oab: true, shape: 'outback' } : { oneway: true, shape: 'oneway' });
+        const dErr = (half - D) / D;
+        // Aller simple : à distance égale, le trajet qui monte le moins ; aller-retour : le D+ le plus proche du D+ visé
+        c.score = 4 * Math.max(0, -dErr - 0.05) + 4 * Math.max(0, dErr - 0.05) + 1.5 * Math.max(0, outOverlap - 0.1) +
+          terrainPenalty(c, W) + 0.15 * forced + (M ? 0.5 * Math.abs(c.ascent - A) / Math.max(A, 150) : 0.3 * c.ascent / Math.max(300, c.descent));
         pool.push(c);
         hooks.onCandidate && hooks.onCandidate(c);
       } catch (e) {
@@ -4937,15 +5246,21 @@ button.q-tag.act { background: var(--sign); color: var(--sign-ink); cursor: poin
     const pass1 = [mk(0.5, 0, f0)];
     for (const side of [1, -1]) for (const h of hs) pass1.push(mk(h, side, f0));
     await runAll(pass1);
-    const ok1 = pool.filter(c => c.dist > 0.3 * dE);
+    const ok1 = pool.filter(c => c.half > 0.3 * dE);
     if (!ok1.length) {
       const errs = failures.map(c => c.error);
       throw errs.find(e => e && ['auth', 'rate', 'network', 'timeout'].includes(e.kind)) || errs[0] || new RouteError('empty', 'Aucun tracé trouvé');
     }
-    // Passe 2 : on corrige l'écart des meilleurs détours avec le rapport mesuré tracé / vol d'oiseau
+    // Passe 2 : on corrige l'écart des meilleurs détours avec le rapport mesuré tracé / vol d'oiseau ; si le chemin le plus
+    // court est trop court (chemins plus directs que prévu), des détours calés sur son rapport
     const pass2 = [];
     for (const c of ok1.filter(x => x.w).sort((p, q) => p.score - q.score).slice(0, 4)) {
-      if (Math.abs(c.dist - D) / D > 0.06) pass2.push(mk(c.h, c.side, Math.min(3, Math.max(1, c.dist / lenOf(c))), 1));
+      if (Math.abs(c.half - D) / D > 0.06) pass2.push(mk(c.h, c.side, Math.min(3, Math.max(1, c.half / lenOf(c))), 1));
+    }
+    const direct = ok1.find(x => !x.w);
+    if (direct && (D - direct.half) / D > 0.06) {
+      const f = Math.min(3, Math.max(1, direct.half / dE));
+      for (const side of [1, -1]) for (const h of hs) pass2.push(mk(h, side, f, 1));
     }
     if (pass2.length) await runAll(pass2);
     const avoid = params.avoid || [];
@@ -4962,8 +5277,654 @@ button.q-tag.act { background: var(--sign); color: var(--sign-ink); cursor: poin
       if (picked.length === 3) break;
     }
     return {
-      routes: picked.map(c => Object.assign(finalize(c, D, 0), { oneway: true, end: [end[0], end[1]] })),
+      routes: picked.map(c => (M
+        ? Object.assign(finalize(c, 2 * D, A), outbackInfo(c, null))
+        : Object.assign(finalize(c, D, 0), { oneway: true, end: [end[0], end[1]] }))),
       tested: pool.length + failures.length, failed: failures.length, direct: dE, pool
+    };
+  }
+
+  /* ---------- Aller-retour : jusqu'à un point de demi-tour, puis retour par le même chemin ----------
+     Au retour, le D+ de l'aller devient du D− et inversement : D+ total = montée + descente de l'aller.
+     params : { start, distance (m, aller et retour), ascent (m, D+ total), kind, weights, seed, avoid, maxAlt, visited, novelW,
+       turn : [lat, lon] (demi-tour imposé : on cherche alors des chemins différents jusqu'à ce point),
+       places : [{ lat, lon, name, type, ele, reach }] ou une promesse de cette liste (sommets, cols, refuges, lacs, points de
+       vue : demi-tours préférés quand ils tombent à la bonne distance), placesWait (ms) }
+     Sans point imposé : des points de demi-tour dans 8 directions, à la distance qui donne la bonne longueur d'aller, et les
+     lieux nommés à bonne distance ; on garde les 3 meilleurs, assez différents. */
+  const TURN_BONUS = { sommet: 0.3, col: 0.25, refuge: 0.25, cabane: 0.2, lac: 0.2, vue: 0.15 };
+  const TURN_RANK = { sommet: 0, col: 1, refuge: 1, cabane: 2, lac: 2, vue: 3 };
+
+  // Aller, puis les mêmes points à l'envers. La classe de terrain d'un point décrit le tronçon qui y arrive : au retour,
+  // elle est décalée d'un cran (comme reverseRoute).
+  function mirror(coords) {
+    const n = coords.length;
+    const out = coords.map(c => c.slice());
+    for (let j = 1; j < n; j++) {
+      const p = coords[n - 1 - j];
+      const q = coords[n - j];
+      out.push([p[0], p[1], p[2], q[3], q[4] || 0]);
+    }
+    return out;
+  }
+
+  function outbackInfo(c, place) {
+    return {
+      outback: true,
+      half: c.half,
+      turnIdx: (c.coords.length - 1) / 2,
+      turn: {
+        lat: c.far[0], lon: c.far[1], ele: c.far[2] != null && isFinite(c.far[2]) ? Math.round(c.far[2]) : null, off: Math.round(c.turnOff || 0),
+        name: place ? place.name : '', type: place ? place.type : '', pEle: place && place.ele != null ? Math.round(place.ele) : null
+      }
+    };
+  }
+
+  async function generateOutBack(params, route, hooks = {}) {
+    const kind = params.kind;
+    const D = params.distance;
+    const A = params.ascent;
+    if (params.turn) {
+      return generateOneWay(Object.assign({}, params, { end: params.turn, distance: D / 2, ascent: A, mirror: true }), route, hooks);
+    }
+    // Zone de départ : plusieurs départs possibles ; chaque piste garde le sien (si)
+    const starts = (params.starts && params.starts.length ? params.starts : [params.start]).map(s => [s[0], s[1]]);
+    const start = starts[0];
+    const multi = starts.length > 1;
+    const projs = starts.map(s => projector(s[0], s[1]));
+    const H = D / 2;                       // longueur visée pour l'aller
+    const W = params.weights || {};
+    const signal = hooks.signal;
+    const seed = params.seed || 0;
+    const f0 = kind === 'bike' ? 1.25 : 1.35;
+    const conc = params.concurrency || 3;
+    const forcedLimit = kind === 'bike' ? 700 : 350;
+    const maxAlt = params.maxAlt || null;
+    const visited = params.visited && params.visited.size ? params.visited : null;
+    const novelW = params.novelW != null ? params.novelW : 2.5;
+    const pool = [];
+    const failures = [];
+    const seen = new Set();
+    let done = 0;
+    let planned = 22;
+    const progress = () => hooks.onProgress && hooks.onProgress(done, Math.max(planned, done + 1));
+
+    function extraPenalty(c) {
+      let pen = 0;
+      if (maxAlt && c.hasEle && c.profile.length) {
+        let above = 0;
+        for (const r of c.profile) if (r[1] > maxAlt) above++;
+        c.above = above / c.profile.length;
+        pen += 4 * c.above + Math.max(0, c.maxEle - maxAlt) / 200;
+      }
+      if (visited) {
+        c.seen = seenFraction(c.profile, visited);
+        pen += novelW * c.seen;
+      }
+      return pen;
+    }
+    // Un lieu compte comme demi-tour si l'aller y arrive vraiment (au bord du lac pour un lac)
+    const reachLim = p => (p.type === 'lac' ? (p.reach || 0) + 150 : 150);
+    function scoreOut(c) {
+      const dErr = (c.dist - D) / D;
+      const tolD = c.place ? 0.1 : 0.05;
+      return Math.abs(c.ascent - A) / Math.max(A, 150) + 4 * Math.max(0, -dErr - tolD) + 4 * Math.max(0, dErr - tolD) +
+        1.5 * Math.max(0, c.outOverlap - 0.1) + terrainPenalty(c, W) + 0.15 * (c.forced || 0) + (c.extra || 0) -
+        (c.reached ? TURN_BONUS[c.place.type] || 0.15 : 0);
+    }
+    function mk(o) {
+      const c = Object.assign({ gen: 0, si: 0 }, o);
+      if (c.place) {
+        c.ll = [c.place.lat, c.place.lon];
+        c.key = c.si + '|p|' + c.place.lat.toFixed(5) + ',' + c.place.lon.toFixed(5);
+      } else {
+        c.bearing = ((c.bearing % 360) + 360) % 360;
+        c.ll = projs[c.si].toLL(c.r * Math.sin(c.bearing * RAD), c.r * Math.cos(c.bearing * RAD));
+        c.key = c.si + '|r|' + c.bearing.toFixed(1) + '|' + Math.round(c.r / 25);
+      }
+      return c;
+    }
+    async function evaluate(c) {
+      if (signal && signal.aborted) throw new RouteError('abort', 'Annulé');
+      const S0 = starts[c.si];
+      const wps = [[S0[0], S0[1]], c.ll];
+      try {
+        const res = await route(wps, signal);
+        if (!res || !res.coords || res.coords.length < 2) throw new RouteError('route', 'Tracé vide');
+        if (res.ferry) throw new RouteError('ferry', 'Le tracé emprunte un bateau');
+        const outC = trimSpurs(res.coords).coords;
+        const out = analyze(outC);
+        const far = outC[outC.length - 1];
+        const coords = mirror(outC);
+        Object.assign(c, analyze(coords), {
+          coords, waypoints: wps, ok: true, oab: true, shape: 'outback', half: out.dist, outOverlap: out.overlap,
+          far: [far[0], far[1], far[2]], turnOff: hav(far, c.ll)
+        });
+        c.forced = c.turnOff > forcedLimit ? 1 : 0;
+        c.reached = !!(c.place && c.turnOff <= reachLim(c.place));
+        c.extra = extraPenalty(c);
+        c.score = scoreOut(c);
+        pool.push(c);
+        hooks.onCandidate && hooks.onCandidate(c);
+      } catch (e) {
+        if (e && e.kind === 'abort') throw e;
+        c.ok = false;
+        c.error = e;
+        failures.push(c);
+      } finally {
+        done++;
+        progress();
+      }
+      return c;
+    }
+    async function runAll(cands) {
+      const list = cands.filter(c => !seen.has(c.key) && seen.add(c.key));
+      planned = done + list.length + Math.max(0, planned - done - list.length);
+      progress();
+      let i = 0;
+      async function worker() { while (i < list.length) await evaluate(list[i++]); }
+      await Promise.all(Array.from({ length: Math.min(conc, list.length) }, worker));
+      return list;
+    }
+
+    // Lieux nommés : demandés par l'appli pendant la première passe
+    const placesP = Promise.resolve(params.places || []).catch(() => []);
+
+    // Passe 1 : 8 directions (zone de départ : 3 directions depuis chaque départ)
+    const offset = (seed * 22.5 + (seed > 1 ? 11.25 : 0)) % 360;
+    const pass1 = [];
+    if (multi) starts.forEach((s, si) => { for (let k = 0; k < 3; k++) pass1.push(mk({ si, bearing: offset + si * 37 + k * 120, r: H / f0 })); });
+    else for (let i = 0; i < 8; i++) pass1.push(mk({ bearing: offset + i * 45, r: H / f0 }));
+    const res1 = await runAll(pass1);
+    const ok1 = res1.filter(c => c.ok && c.half > 0.2 * H);
+    if (!ok1.length) {
+      const errs = res1.filter(c => !c.ok).map(c => c.error);
+      throw errs.find(e => e && ['auth', 'rate', 'network', 'timeout'].includes(e.kind)) || errs[0] || new RouteError('empty', 'Aucun tracé trouvé');
+    }
+    const fEmp = clamp(median(ok1.map(c => c.half / Math.max(1, c.r))), 1.0, 2.6);
+
+    let timer = null;
+    const places = await Promise.race([placesP, new Promise(r => { timer = setTimeout(() => r([]), params.placesWait || 6000); })]);
+    clearTimeout(timer);
+
+    // Passe 2 : les lieux nommés à la bonne distance, puis on corrige la distance des meilleures directions
+    const pass2 = [];
+    const near = [];
+    for (const p of Array.isArray(places) ? places : []) {
+      if (!p || !p.name || !isFinite(p.lat) || !isFinite(p.lon)) continue;
+      // le départ d'où ce lieu tombe le mieux à la bonne distance
+      let si = 0;
+      let err = Infinity;
+      let d = 0;
+      starts.forEach((s, k) => {
+        const dk = hav(s, [p.lat, p.lon]);
+        const ek = Math.abs(dk * fEmp - H) / H;
+        if (ek < err) { err = ek; si = k; d = dk; }
+      });
+      if (d < 300 || err > 0.25) continue;
+      if (maxAlt && p.ele != null && p.ele > maxAlt + 30) continue;
+      near.push({ p, si, w: err + 0.05 * (TURN_RANK[p.type] != null ? TURN_RANK[p.type] : 3) });
+    }
+    near.sort((a, b) => a.w - b.w);
+    const chosen = [];
+    for (const x of near) {
+      if (chosen.some(q => hav([q.lat, q.lon], [x.p.lat, x.p.lon]) < 400)) continue;   // pas deux lieux au même endroit
+      chosen.push(x.p);
+      pass2.push(mk({ place: x.p, si: x.si, gen: 1 }));
+      if (chosen.length >= 6) break;
+    }
+    const dens = A / D;
+    const rankKey = c => Math.abs(c.ascent / c.dist - dens) / Math.max(dens, 0.012) + 1.5 * Math.max(0, c.outOverlap - 0.1) +
+      terrainPenalty(c, W) + 0.15 * (c.forced || 0) + (c.extra || 0);
+    const rank1 = ok1.slice().sort((p, q) => rankKey(p) - rankKey(q));
+    for (const c of rank1.slice(0, 5)) {
+      if (Math.abs(c.half - H) / H > 0.06) pass2.push(mk({ si: c.si, bearing: c.bearing, gen: 1, r: c.r * clamp(H / c.half, 0.5, 1.9) }));
+    }
+    for (const c of rank1.slice(0, 2)) {
+      for (const db of [-22.5, 22.5]) pass2.push(mk({ si: c.si, bearing: c.bearing + db, gen: 1, r: H / fEmp }));
+    }
+    planned = done + pass2.length + 5;
+    await runAll(pass2);
+
+    // Passe 3 : dernière correction de distance sur les meilleures directions
+    const estScore = c => {
+      const k = D / c.dist;
+      return Math.abs(c.ascent * k - A) / Math.max(A, 150) + 1.5 * Math.max(0, c.outOverlap - 0.1) + terrainPenalty(c, W) +
+        0.15 * (c.forced || 0) + (c.extra || 0);
+    };
+    const pass3 = [];
+    const ranked = pool.filter(c => !c.place && c.half > 0.3 * H).sort((p, q) => estScore(p) - estScore(q));
+    for (const c of ranked.slice(0, 8)) {
+      if (Math.abs(c.half - H) / H > 0.085 && c.gen < 3) pass3.push(mk({ si: c.si, bearing: c.bearing, gen: c.gen + 1, r: c.r * clamp(H / c.half, 0.5, 1.9) }));
+      if (pass3.length >= 5) break;
+    }
+    planned = done + pass3.length;
+    if (pass3.length) await runAll(pass3);
+
+    // Sélection de 3 allers-retours différents
+    const avoid = params.avoid || [];
+    const usable = pool.filter(c => c.dist > 0.5 * D && avoid.every(a => similarity(a, c) < 0.6));
+    const base = usable.length >= 3 ? usable : pool.filter(c => c.dist > 0.5 * D);
+    if (!base.length) throw new RouteError('empty', 'Aucun tracé exploitable depuis ce départ');
+    const inTol = c => { const e = (c.dist - D) / D; const t = c.place ? 0.15 : 0.12; return e >= -t && e <= t; };
+    const sorted = base.slice().sort((p, q) => (inTol(p) ? 0 : 1) - (inTol(q) ? 0 : 1) || p.score - q.score);
+    let picked = [];
+    for (const thr of [0.4, 0.55, 0.7, 0.9]) {
+      picked = [];
+      for (const c of sorted) {
+        if (picked.every(p => similarity(p, c) < thr)) picked.push(c);
+        if (picked.length === 3) break;
+      }
+      if (picked.length === 3) break;
+    }
+    return {
+      routes: picked.map(c => Object.assign(finalize(c, D, A), outbackInfo(c, c.reached ? c.place : null), { si: c.si || 0, start: starts[c.si || 0] })),
+      tested: pool.length + failures.length, failed: failures.length, places: chosen.length, pool
+    };
+  }
+
+  /* ---------- Plusieurs calculs mis en commun ---------- */
+  // Les 3 meilleurs tracés de plusieurs calculs, assez différents entre eux (même règle que pour un seul calcul)
+  function mergeRuns(runs, D, avoid) {
+    const all = [].concat(...runs.map(r => r.routes));
+    const av = avoid || [];
+    const fresh = all.filter(r => av.every(a => similarity(a, r) < 0.6));
+    const base = fresh.length >= 3 ? fresh : all;
+    const inTol = r => Math.abs(r.dErr) <= 0.12;
+    const sorted = base.slice().sort((p, q) => (inTol(p) ? 0 : 1) - (inTol(q) ? 0 : 1) || (p.score || 0) - (q.score || 0));
+    let picked = [];
+    for (const thr of [0.4, 0.55, 0.7, 0.9]) {
+      picked = [];
+      for (const r of sorted) {
+        if (picked.every(p => similarity(p, r) < thr)) picked.push(r);
+        if (picked.length === 3) break;
+      }
+      if (picked.length === 3) break;
+    }
+    return {
+      routes: picked,
+      tested: runs.reduce((a, r) => a + (r.tested || 0), 0),
+      failed: runs.reduce((a, r) => a + (r.failed || 0), 0),
+      pool: []
+    };
+  }
+
+  // Calculs l'un après l'autre (un par départ), avec une seule barre de progression
+  async function runEach(list, fn, hooks) {
+    const runs = [];
+    let base = 0;
+    let lastErr = null;
+    for (let i = 0; i < list.length; i++) {
+      const left = list.length - i - 1;
+      const sub = Object.assign({}, hooks, {
+        onProgress: (d, p) => hooks.onProgress && hooks.onProgress(base + d, base + p + left * Math.max(p, 12))
+      });
+      try {
+        const res = await fn(list[i], sub);
+        runs.push(res);
+        base += res.tested || 0;
+      } catch (e) {
+        if (e && e.kind === 'abort') throw e;
+        lastErr = e;
+      }
+    }
+    if (!runs.length) throw lastErr || new RouteError('empty', 'Aucun tracé trouvé');
+    return runs;
+  }
+
+  /* ---------- Zone de départ : le meilleur départ parmi plusieurs (parkings, départs de sentier, arrêts) ----------
+     params : ceux de generate, generateOutBack ou generateSummits, plus starts : [[lat, lon], …] et outback, summits.
+     Sans point imposé, un seul calcul essaie tous les départs à la fois. Avec un point de passage ou de demi-tour, on garde
+     les 2 départs dont la distance au point colle à la demande ; pour la chasse aux sommets, ceux qui ont le plus de sommets
+     à portée. Chaque tracé rendu porte son départ (start) et son numéro dans la liste (si). */
+  async function generateZone(params, route, hooks = {}) {
+    const starts = (params.starts || [params.start]).map(s => [s[0], s[1]]);
+    const kind = params.kind;
+    const f0 = kind === 'bike' ? 1.25 : 1.35;
+    const D = params.distance;
+    const tag = (res, si) => { res.routes.forEach(r => { r.si = si; r.start = starts[si]; }); return res; };
+    if (starts.length === 1) {
+      const fn = params.summits ? generateSummits : params.outback ? generateOutBack : generate;
+      return tag(await fn(Object.assign({}, params, { start: starts[0], starts: null }), route, hooks), 0);
+    }
+    let order = null;
+    if (params.summits) {
+      const reach = D / f0 / 2;
+      order = starts.map((s, si) => ({ si, n: (params.peaks || []).filter(p => { const d = hav(s, [p.lat, p.lon]); return d > 150 && d < reach; }).length }))
+        .sort((a, b) => b.n - a.n).slice(0, 2);
+    } else {
+      const point = params.outback ? params.turn : params.via;
+      if (!point) {
+        const fn = params.outback ? generateOutBack : generate;
+        return fn(Object.assign({}, params, { start: starts[0], starts }), route, hooks);
+      }
+      const target = params.outback ? D / 2 / f0 : D / (2.6 * f0);
+      order = starts.map((s, si) => ({ si, e: Math.abs(hav(s, point) - target) })).sort((a, b) => a.e - b.e).slice(0, 2);
+    }
+    const fn = params.summits ? generateSummits : params.outback ? generateOutBack : generate;
+    const runs = await runEach(order, (x, sub) => fn(Object.assign({}, params, { start: starts[x.si], starts: null }), route, sub).then(res => tag(res, x.si)), hooks);
+    return mergeRuns(runs, D, params.avoid);
+  }
+
+  /* ---------- Chasse aux sommets : la boucle qui passe par le plus de sommets ----------
+     params : { start, distance, ascent, kind, weights, seed, avoid, peaks : [{ lat, lon, name, ele }] }.
+     Des tournées départ → sommets voisins (rangés par direction) → départ, dont le tour à vol d'oiseau donne la bonne
+     distance ; on compte tous les sommets vraiment frôlés (à moins de 120 m du tracé), même ceux qui n'étaient pas visés. */
+  async function generateSummits(params, route, hooks = {}) {
+    const start = params.start;
+    const kind = params.kind;
+    const D = params.distance;
+    const A = params.ascent || 0;
+    const W = params.weights || {};
+    const signal = hooks.signal;
+    const seed = params.seed || 0;
+    const f0 = kind === 'bike' ? 1.25 : 1.4;
+    const conc = params.concurrency || 3;
+    const proj = projector(start[0], start[1]);
+    const near = 120;
+    const all = [];
+    for (const p of params.peaks || []) {
+      if (!p || !isFinite(p.lat) || !isFinite(p.lon)) continue;
+      if (all.some(q => hav([q.lat, q.lon], [p.lat, p.lon]) < 150)) continue;   // un seul sommet par endroit
+      const xy = proj.toXY(p.lat, p.lon);
+      all.push(Object.assign({}, p, { x: xy[0], y: xy[1], d: Math.hypot(xy[0], xy[1]), b: (Math.atan2(xy[0], xy[1]) / RAD + 360) % 360 }));
+    }
+    const peaks = all.filter(p => p.d > 150 && p.d < D / f0 / 2).sort((a, b) => a.b - b.b);
+    if (!peaks.length) throw new RouteError('nopeak', 'Aucun sommet nommé à portée de cette distance');
+    const perim = seq => {
+      let L = 0, px = 0, py = 0;
+      for (const p of seq) { L += Math.hypot(p.x - px, p.y - py); px = p.x; py = p.y; }
+      return L + Math.hypot(px, py);
+    };
+    // Tournées : sommets consécutifs par direction (1 à 5), dans les deux sens
+    const tours = [];
+    const n = peaks.length;
+    for (let i = 0; i < n; i++) {
+      for (let k = 1; k <= Math.min(5, n); k++) {
+        const seq = [];
+        for (let j = 0; j < k; j++) seq.push(peaks[(i + j) % n]);
+        const span = (seq[k - 1].b - seq[0].b + 360) % 360;
+        if (k > 1 && span > 300) continue;
+        const L = perim(seq);
+        const key = seq.map(p => p.name).join('>');
+        tours.push({ seq, L, k, key });
+        if (k > 1) tours.push({ seq: seq.slice().reverse(), L, k, key: seq.slice().reverse().map(p => p.name).join('>') });
+      }
+    }
+    const pool = [];
+    const failures = [];
+    const seen = new Set();
+    let done = 0;
+    let planned = 16;
+    const progress = () => hooks.onProgress && hooks.onProgress(done, Math.max(planned, done + 1));
+    const rankTours = f => tours.filter(t => !seen.has(t.key))
+      .map(t => ({ t, w: -t.k + 3 * Math.abs(t.L * f / D - 1) + 0.15 * ((t.key.length * 7 + seed * 13) % 5) / 5 }))
+      .filter(x => Math.abs(x.t.L * f / D - 1) <= 0.3)
+      .sort((a, b) => a.w - b.w);
+    async function evaluate(t) {
+      if (signal && signal.aborted) throw new RouteError('abort', 'Annulé');
+      const wps = [[start[0], start[1]]].concat(t.seq.map(p => [p.lat, p.lon]), [[start[0], start[1]]]);
+      const c = { tour: t, waypoints: wps, shape: 'sommets', bearing: t.seq[0].b };
+      try {
+        const res = await route(wps, signal);
+        if (!res || !res.coords || res.coords.length < 2) throw new RouteError('route', 'Tracé vide');
+        if (res.ferry) throw new RouteError('ferry', 'Le tracé emprunte un bateau');
+        const keep = p => t.seq.some(q => hav(p, [q.lat, q.lon]) < 200);   // l'aller-retour jusqu'au sommet reste
+        const trimmed = trimSpurs(res.coords, keep);
+        Object.assign(c, analyze(trimmed.coords), { coords: trimmed.coords, ok: true });
+        c.forced = countForced(res.coords, wps, kind === 'bike' ? 700 : 350);
+        // Sommets frôlés, dans l'ordre du parcours
+        const hits = [];
+        for (const p of all) {
+          let best = Infinity, at = 0;
+          for (let i = 0; i < c.profile.length; i++) {
+            const q = c.profile[i];
+            const d = hav([q[2], q[3]], [p.lat, p.lon]);
+            if (d < best) { best = d; at = q[0]; }
+          }
+          if (best <= near) hits.push({ name: p.name, ele: p.ele != null ? Math.round(p.ele) : null, lat: p.lat, lon: p.lon, km: at / 1000 });
+        }
+        c.summits = hits.sort((a, b) => a.km - b.km);
+        const dErr = (c.dist - D) / D;
+        c.score = -c.summits.length + 4 * Math.max(0, Math.abs(dErr) - 0.08) + 0.3 * Math.abs(c.ascent - A) / Math.max(A, 150) +
+          terrainPenalty(c, W) + 1.5 * Math.max(0, c.overlap - 0.3) + 0.15 * c.forced;
+        pool.push(c);
+        hooks.onCandidate && hooks.onCandidate(c);
+      } catch (e) {
+        if (e && e.kind === 'abort') throw e;
+        c.ok = false;
+        c.error = e;
+        failures.push(c);
+      } finally {
+        done++;
+        progress();
+      }
+      return c;
+    }
+    async function runAll(list) {
+      list.forEach(t => seen.add(t.key));
+      planned = done + list.length + Math.max(0, planned - done - list.length);
+      let i = 0;
+      async function worker() { while (i < list.length) await evaluate(list[i++]); }
+      await Promise.all(Array.from({ length: Math.min(conc, list.length) }, worker));
+    }
+    // Passe 1 : les 9 tournées les plus prometteuses (avec le rapport tracé / vol d'oiseau habituel)
+    const first = rankTours(f0).slice(0, 9).map(x => x.t);
+    if (!first.length) throw new RouteError('nopeak', 'Pas assez de sommets à la bonne distance pour une boucle');
+    planned = first.length + 6;
+    await runAll(first);
+    if (!pool.length) {
+      const e = failures.map(c => c.error).find(x => x && ['auth', 'rate', 'network', 'timeout'].includes(x.kind));
+      throw e || (failures[0] && failures[0].error) || new RouteError('empty', 'Aucun tracé trouvé');
+    }
+    // Passe 2 : rapport mesuré, puis les 6 tournées suivantes
+    const fEmp = clamp(median(pool.map(c => c.dist / Math.max(1, c.tour.L))), 1.0, 2.6);
+    const second = rankTours(fEmp).slice(0, 6).map(x => x.t);
+    planned = done + second.length;
+    if (second.length) await runAll(second);
+    const avoid = params.avoid || [];
+    const usable = pool.filter(c => c.dist > 0.5 * D && avoid.every(a => similarity(a, c) < 0.6));
+    const base = usable.length >= 3 ? usable : pool.filter(c => c.dist > 0.5 * D);
+    if (!base.length) throw new RouteError('empty', 'Aucun tracé exploitable depuis ce départ');
+    const inTol = c => Math.abs((c.dist - D) / D) <= 0.15;
+    const sorted = base.slice().sort((p, q) => (inTol(p) ? 0 : 1) - (inTol(q) ? 0 : 1) || p.score - q.score);
+    let picked = [];
+    for (const thr of [0.45, 0.6, 0.75, 0.9]) {
+      picked = [];
+      for (const c of sorted) {
+        if (picked.every(p => similarity(p, c) < thr)) picked.push(c);
+        if (picked.length === 3) break;
+      }
+      if (picked.length === 3) break;
+    }
+    return {
+      routes: picked.map(c => Object.assign(finalize(c, D, A), { summits: c.summits, si: 0, start: [start[0], start[1]] })),
+      tested: pool.length + failures.length, failed: failures.length, peaks: peaks.length, pool
+    };
+  }
+
+  /* ---------- Dessine ta boucle : le trait est collé aux vrais chemins ----------
+     params : { pts : [[lat, lon], …] (le trait), closed (boucle), kind }. Trois fidélités : 16, 10 et 6 points de passage
+     répartis le long du trait. Le plus fidèle (le plus près du trait) d'abord. */
+  async function generateDrawn(params, route, hooks = {}) {
+    const pts = (params.pts || []).filter(p => p && isFinite(p[0]) && isFinite(p[1]));
+    if (pts.length < 2) throw new RouteError('empty', 'Trait trop court');
+    const cum = [0];
+    for (let i = 1; i < pts.length; i++) cum.push(cum[i - 1] + hav(pts[i - 1], pts[i]));
+    const L = cum[cum.length - 1];
+    if (L < 300) throw new RouteError('empty', 'Trait trop court');
+    const at = d => {
+      let i = 1;
+      while (i < cum.length - 1 && cum[i] < d) i++;
+      const span = cum[i] - cum[i - 1] || 1;
+      const t = clamp((d - cum[i - 1]) / span, 0, 1);
+      return [pts[i - 1][0] + (pts[i][0] - pts[i - 1][0]) * t, pts[i - 1][1] + (pts[i][1] - pts[i - 1][1]) * t];
+    };
+    const sample = n => {
+      const out = [];
+      for (let k = 0; k <= n; k++) out.push(at(L * k / n));
+      if (params.closed) out[out.length - 1] = out[0].slice();
+      return out;
+    };
+    const check = [];
+    for (let k = 0; k <= 60; k++) check.push(at(L * k / 60));
+    const signal = hooks.signal;
+    const out = [];
+    const sizes = [16, 10, 6].filter(n => L / n > 120 || n === 6);
+    let done = 0;
+    let lastErr = null;
+    for (const n of sizes) {
+      if (signal && signal.aborted) throw new RouteError('abort', 'Annulé');
+      const wps = sample(n);
+      try {
+        const res = await route(wps, signal);
+        if (!res || !res.coords || res.coords.length < 2) throw new RouteError('route', 'Tracé vide');
+        const trimmed = trimSpurs(res.coords);
+        const c = Object.assign(analyze(trimmed.coords), { coords: trimmed.coords, waypoints: wps, shape: 'dessin', bearing: 0, forced: 0 });
+        let sum = 0;
+        for (const p of check) {
+          let best = Infinity;
+          for (const q of c.profile) { const d = hav(p, [q[2], q[3]]); if (d < best) best = d; }
+          sum += best;
+        }
+        c.fidelity = sum / check.length;
+        c.score = c.fidelity / 100;
+        out.push(c);
+        hooks.onCandidate && hooks.onCandidate(c);
+      } catch (e) {
+        if (e && e.kind === 'abort') throw e;
+        lastErr = e;
+      } finally {
+        done++;
+        hooks.onProgress && hooks.onProgress(done, sizes.length);
+      }
+    }
+    if (!out.length) throw lastErr || new RouteError('empty', 'Aucun tracé trouvé');
+    // Deux fidélités presque identiques : on n'en garde qu'une
+    out.sort((a, b) => a.fidelity - b.fidelity);
+    const picked = [];
+    for (const c of out) if (picked.every(p => similarity(p, c) < 0.9)) picked.push(c);
+    return {
+      routes: picked.map(c => Object.assign(finalize(c, c.dist, c.ascent), { drawn: true, fidelity: Math.round(c.fidelity), si: 0, start: [pts[0][0], pts[0][1]] })),
+      tested: sizes.length, failed: sizes.length - out.length, length: L, pool: out
+    };
+  }
+
+  /* ---------- Séance de côtes : les meilleures côtes près du départ ----------
+     params : { start, kind, weights, type : 'courtes' | 'longues', radius }. Des allers dans 8 directions (et 4 plus courts) ;
+     sur chaque profil, la portion à pente régulière de la bonne longueur, dans un sens ou dans l'autre. La séance :
+     échauffement jusqu'au bas de la côte, N montées (redescente en trottinant), retour par le même chemin. */
+  const HILLS = {
+    courtes: { min: 140, max: 360, g: [0.06, 0.2], ideal: 0.1, reps: L => (L < 220 ? 10 : 8) },
+    longues: { min: 450, max: 1200, g: [0.045, 0.15], ideal: 0.08, reps: L => (L < 750 ? 6 : 4) }
+  };
+  function hillWindows(P, spec, kind) {
+    const gMul = kind === 'bike' ? 0.6 : 1;
+    const g0 = spec.g[0] * gMul, g1 = spec.g[1] * gMul, gi = spec.ideal * gMul;
+    const out = [];
+    const n = P.length;
+    for (let i = 0; i < n; i++) {
+      for (let j = i + 1; j < n; j++) {
+        const L = P[j][0] - P[i][0];
+        if (L < spec.min) continue;
+        if (L > spec.max) break;
+        const g = (P[j][1] - P[i][1]) / L;
+        const up = g > 0;
+        if (Math.abs(g) < g0 || Math.abs(g) > g1) continue;
+        // régularité : pas de contre-pente de plus de 3 m, pas de replat de plus de 40 m
+        let drop = 0, flat = 0, ref = P[i][1], run = 0;
+        for (let k = i + 1; k <= j; k++) {
+          const e = P[k][1];
+          if (up ? e > ref : e < ref) ref = e;
+          drop = Math.max(drop, Math.abs(ref - e));
+          const dk = P[k][0] - P[k - 1][0];
+          const gk = (P[k][1] - P[k - 1][1]) / (dk || 1);
+          run = (up ? gk : -gk) < 0.015 ? run + dk : 0;
+          flat = Math.max(flat, run);
+        }
+        if (drop > 3 || flat > 40) continue;
+        let paved = 0;
+        for (let k = i + 1; k <= j; k++) if (P[k][4] === 0) paved += P[k][0] - P[k - 1][0];
+        const score = 10 * Math.abs(Math.abs(g) - gi) + 0.25 * drop + 0.004 * flat + 0.12 * (up ? P[i][0] : P[j][0]) / 1000 + (kind === 'bike' ? 0 : 0.3 * paved / L);
+        out.push({ i, j, L, g: Math.abs(g), up, score });
+      }
+    }
+    return out.sort((a, b) => a.score - b.score);
+  }
+  async function findHills(params, route, hooks = {}) {
+    const start = params.start;
+    const kind = params.kind;
+    const spec = HILLS[params.type] || HILLS.courtes;
+    const R = params.radius || 2500;
+    const signal = hooks.signal;
+    const proj = projector(start[0], start[1]);
+    const conc = params.concurrency || 3;
+    const legs = [];
+    for (let i = 0; i < 8; i++) legs.push({ b: i * 45 + 10, r: R });
+    for (let i = 0; i < 4; i++) legs.push({ b: i * 90 + 55, r: R * 0.55 });
+    let done = 0;
+    const found = [];
+    const failures = [];
+    async function probe(leg) {
+      if (signal && signal.aborted) throw new RouteError('abort', 'Annulé');
+      const end = proj.toLL(leg.r * Math.sin(leg.b * RAD), leg.r * Math.cos(leg.b * RAD));
+      try {
+        const res = await route([[start[0], start[1]], end], signal);
+        if (!res || !res.coords || res.coords.length < 2) throw new RouteError('route', 'Tracé vide');
+        const st = analyze(trimSpurs(res.coords).coords);
+        if (!st.hasEle) return;
+        const P = st.profile;
+        const w = hillWindows(P, spec, kind)[0];
+        if (w) found.push(Object.assign(w, { P, leg }));
+      } catch (e) {
+        if (e && e.kind === 'abort') throw e;
+        failures.push(e);
+      } finally {
+        done++;
+        hooks.onProgress && hooks.onProgress(done, legs.length);
+      }
+    }
+    let k = 0;
+    async function worker() { while (k < legs.length) await probe(legs[k++]); }
+    await Promise.all(Array.from({ length: Math.min(conc, legs.length) }, worker));
+    if (!found.length) {
+      const e = failures.find(x => x && ['auth', 'rate', 'network', 'timeout'].includes(x.kind));
+      if (e) throw e;
+      throw new RouteError('nohill', 'Aucune côte régulière de la bonne longueur près de ce départ');
+    }
+    found.sort((a, b) => a.score - b.score);
+    const pick = [];
+    for (const h of found) {
+      const bottom = h.up ? h.P[h.i] : h.P[h.j];
+      if (pick.some(q => hav([q.bottom[0], q.bottom[1]], [bottom[2], bottom[3]]) < 150)) continue;
+      const pt = r => [r[2], r[3], r[1], r[4]];
+      const P = h.P;
+      const iB = h.up ? h.i : h.j;
+      const warm = P.slice(0, iB + 1).map(pt);
+      const climb = (h.up ? P.slice(h.i, h.j + 1) : P.slice(h.i, h.j + 1).reverse()).map(pt);
+      const reps = spec.reps(h.L);
+      const top = climb[climb.length - 1];
+      const hill = {
+        bottom: [climb[0][0], climb[0][1], Math.round(climb[0][2])], top: [top[0], top[1], Math.round(top[2])],
+        len: Math.round(h.L), grade: h.g, up: Math.round(Math.abs(P[h.j][1] - P[h.i][1])), warm: Math.round(P[iB][0]),
+        type: params.type === 'longues' ? 'longues' : 'courtes', climb, warmPts: warm
+      };
+      pick.push(Object.assign(hill, hillSession(hill, reps)));
+      if (pick.length === 3) break;
+    }
+    return { hills: pick, tested: legs.length, failed: failures.length };
+  }
+
+  // La séance complète : l'échauffement jusqu'au pied, reps × (montée + descente au trot), puis le retour
+  function hillSession(h, reps) {
+    const back = h.climb.slice().reverse();
+    let coords = h.warmPts.slice();
+    for (let r = 0; r < reps; r++) coords = coords.concat(h.climb.slice(1), back.slice(1));
+    coords = coords.concat(h.warmPts.slice().reverse().slice(1));
+    const st = analyze(coords);
+    return {
+      reps, coords, dist: st.dist, ascent: st.ascent, descent: st.descent, profile: st.profile, cells: st.cells,
+      terrain: st.terrain, hasEle: st.hasEle, minEle: st.minEle, maxEle: st.maxEle
     };
   }
 
@@ -4988,7 +5949,8 @@ button.q-tag.act { background: var(--sign); color: var(--sign-ink); cursor: poin
       bearing: c.bearing,
       shape: c.shape,
       dErr: (c.dist - D) / D,
-      aDiff: c.ascent - A
+      aDiff: c.ascent - A,
+      score: c.score
     };
   }
 
@@ -5133,7 +6095,8 @@ button.q-tag.act { background: var(--sign); color: var(--sign-ink); cursor: poin
   }
 
   const api = {
-    generate, generateOneWay, analyze, trimSpurs, similarity, reverseRoute, toGPX,
+    generate, generateOneWay, generateOutBack, generateZone, generateSummits, generateDrawn, findHills, hillSession, HILLS, mergeRuns,
+    mirror, analyze, trimSpurs, similarity, reverseRoute, toGPX,
     hoursFor, distanceForTime, EFFORT_M, RouteError,
     classifyTags, classifyOrs, TERRAIN_KEYS,
     engines: { brouter, ors },
@@ -5288,7 +6251,7 @@ button.q-tag.act { background: var(--sign); color: var(--sign-ink); cursor: poin
 
   const POI_LABEL = {
     eau: 'Point d’eau potable', source: 'Source', refuge: 'Refuge', cabane: 'Cabane', buvette: 'Buvette', sommet: 'Sommet', lac: 'Lac',
-    vue: 'Point de vue', parking: 'Parking', bus: 'Arrêt de bus'
+    vue: 'Point de vue', parking: 'Parking', bus: 'Arrêt de bus', col: 'Col'
   };
   // Distance maximale au tracé pour qu'un point soit « sur le parcours »
   const POI_NEAR = { eau: 60, source: 60, refuge: 150, cabane: 150, buvette: 60, sommet: 150, lac: 250, vue: 120, parking: 100, bus: 80 };
@@ -5319,6 +6282,8 @@ button.q-tag.act { background: var(--sign); color: var(--sign-ink); cursor: poin
     // Arrivée d'un aller simple : seulement les arrêts de bus et les gares nommés
     if (o.stops) parts.push(`node["highway"="bus_stop"]["name"](${bb});`, `node["railway"~"^(station|halt)$"]["name"](${bb});`);
     else parts.push(`nwr["tourism"~"^(alpine_hut|wilderness_hut)$"](${bb});`, `node["natural"="peak"]["name"](${bb});`);
+    // Cols : points de passage et beaux demi-tours d'un aller-retour
+    if (o.cols) parts.push(`node["mountain_pass"="yes"]["name"](${bb});`, `node["natural"="saddle"]["name"](${bb});`);
     if (o.food) parts.push(`nwr["amenity"~"^(restaurant|cafe|bar)$"]["name"](${bb});`);
     if (o.views) parts.push(`node["tourism"="viewpoint"](${bb});`);
     if (o.escapes) {
@@ -5347,6 +6312,7 @@ button.q-tag.act { background: var(--sign); color: var(--sign-ink); cursor: poin
     else if (t.tourism === 'alpine_hut') type = 'refuge';
     else if (t.tourism === 'wilderness_hut') type = 'cabane';
     else if (t.natural === 'peak') type = 'sommet';
+    else if (t.mountain_pass === 'yes' || t.natural === 'saddle') type = 'col';
     else if (t.natural === 'water') type = 'lac';
     else if (t.tourism === 'viewpoint') type = 'vue';
     else if (t.amenity === 'parking') type = 'parking';
@@ -5733,6 +6699,49 @@ button.q-tag.act { background: var(--sign); color: var(--sign-ink); cursor: poin
   const PARTS = [[8, 'matin'], [11, 'midi'], [14, 'après-midi']];
   const NB = ' ';
 
+  // Note d'un créneau sur 100, avec les raisons : orage, neige, pluie, vent, froid, chaleur, nuit
+  function windowScore(s, sun, t0, t1, night) {
+    let score = 100;
+    const why = [];
+    if (s.storm) { score -= 60; why.push('orage'); }
+    if (s.kind === 'neige') { score -= 20; why.push('neige'); } else if (s.kind === 'brouillard') { score -= 8; why.push('brouillard'); }
+    const pp = s.precipProb || 0;
+    score -= 0.4 * pp + 6 * Math.min(5, s.precipSum || 0);
+    if (pp >= 40 && !s.storm) why.push('pluie ' + Math.round(pp) + NB + '%');
+    if ((s.gust || 0) > 45) {
+      score -= 0.8 * (s.gust - 45);
+      if (s.gust >= 55) why.push('vent ' + Math.round(s.gust) + NB + 'km/h');
+    }
+    if (s.tHigh != null && s.tHigh < -2) { score -= 3 * (-2 - s.tHigh); why.push('froid'); }
+    const hot = Math.max(s.tStart != null ? s.tStart : -99, s.tHigh != null ? s.tHigh : -99);
+    if (hot > 27) { score -= 3 * (hot - 27); why.push('chaleur'); }
+    if (!night) {
+      if (sun.sunset && t1 > sun.sunset.getTime()) { score -= 15 + Math.min(30, (t1 - sun.sunset.getTime()) / 240000); why.push('fin de nuit'); }
+      if (sun.sunrise && t0 < sun.sunrise.getTime()) { score -= 10; why.push('départ de nuit'); }
+    }
+    return { score: Math.round(score), why };
+  }
+
+  function windowsFor(days, parts, data, durH, hi, lat, lon, nowMs, night) {
+    const out = [];
+    for (const d of days) {
+      const sun = sunTimes(d, lat, lon);
+      for (const [h, part] of parts) {
+        const t0 = new Date(d.getFullYear(), d.getMonth(), d.getDate(), h).getTime();
+        if (t0 < nowMs - 30 * 60000) continue;
+        const t1 = t0 + durH * 3600000;
+        const s = summarizeWeather(data, t0, t1, hi);
+        if (!s.available) continue;
+        const w = windowScore(s, sun, t0, t1, night);
+        out.push({ t0, t1, day: d.getDay(), date: d.getDate(), part, s, score: w.score, why: w.why });
+      }
+    }
+    let best = null;
+    for (const w of out) if (!best || w.score > best.score) best = w;
+    if (best) best.best = true;
+    return out;
+  }
+
   // Samedi et dimanche à venir (ou aujourd'hui), départ 8 h, 11 h ou 14 h : note sur 100 avec les raisons
   function weekendWindows(data, durH, hi, lat, lon, nowMs) {
     const now = new Date(nowMs);
@@ -5741,38 +6750,18 @@ button.q-tag.act { background: var(--sign); color: var(--sign-ink); cursor: poin
       const d = new Date(now.getFullYear(), now.getMonth(), now.getDate() + k);
       if (d.getDay() === 6 || d.getDay() === 0) days.push(d);
     }
-    const out = [];
-    for (const d of days) {
-      const sun = sunTimes(d, lat, lon);
-      for (const [h, part] of PARTS) {
-        const t0 = new Date(d.getFullYear(), d.getMonth(), d.getDate(), h).getTime();
-        if (t0 < nowMs - 30 * 60000) continue;
-        const t1 = t0 + durH * 3600000;
-        const s = summarizeWeather(data, t0, t1, hi);
-        if (!s.available) continue;
-        let score = 100;
-        const why = [];
-        if (s.storm) { score -= 60; why.push('orage'); }
-        if (s.kind === 'neige') { score -= 20; why.push('neige'); } else if (s.kind === 'brouillard') { score -= 8; why.push('brouillard'); }
-        const pp = s.precipProb || 0;
-        score -= 0.4 * pp + 6 * Math.min(5, s.precipSum || 0);
-        if (pp >= 40 && !s.storm) why.push('pluie ' + Math.round(pp) + NB + '%');
-        if ((s.gust || 0) > 45) {
-          score -= 0.8 * (s.gust - 45);
-          if (s.gust >= 55) why.push('vent ' + Math.round(s.gust) + NB + 'km/h');
-        }
-        if (s.tHigh != null && s.tHigh < -2) { score -= 3 * (-2 - s.tHigh); why.push('froid'); }
-        const hot = Math.max(s.tStart != null ? s.tStart : -99, s.tHigh != null ? s.tHigh : -99);
-        if (hot > 27) { score -= 3 * (hot - 27); why.push('chaleur'); }
-        if (sun.sunset && t1 > sun.sunset.getTime()) { score -= 15 + Math.min(30, (t1 - sun.sunset.getTime()) / 240000); why.push('fin de nuit'); }
-        if (sun.sunrise && t0 < sun.sunrise.getTime()) { score -= 10; why.push('départ de nuit'); }
-        out.push({ t0, t1, day: d.getDay(), part, s, score: Math.round(score), why });
-      }
-    }
-    let best = null;
-    for (const w of out) if (!best || w.score > best.score) best = w;
-    if (best) best.best = true;
-    return out;
+    return windowsFor(days, PARTS, data, durH, hi, lat, lon, nowMs, false);
+  }
+
+  // Quand partir ? Les prochains jours (aujourd'hui compris), départ 8 h, 11 h, 14 h ou 17 h ; de nuit, 17 h et 20 h comptent
+  // sans pénalité de nuit
+  const PARTS_ALL = [[8, 'matin'], [11, 'midi'], [14, 'après-midi'], [17, 'soir']];
+  function nextWindows(data, durH, hi, lat, lon, nowMs, nDays, night) {
+    const now = new Date(nowMs);
+    const days = [];
+    for (let k = 0; k < (nDays || 5); k++) days.push(new Date(now.getFullYear(), now.getMonth(), now.getDate() + k));
+    const parts = night ? [[17, 'soir'], [20, 'nuit']] : PARTS_ALL;
+    return windowsFor(days, parts, data, durH, hi, lat, lon, nowMs, night);
   }
 
   /* ---------- Sécurité : passages délicats et échappatoires ---------- */
@@ -6148,6 +7137,119 @@ button.q-tag.act { background: var(--sign); color: var(--sign-ink); cursor: poin
     return out;
   }
 
+  /* ---------- Zone de départ : parkings, départs de sentier, arrêts de bus et gares dans un cercle ---------- */
+  // types : 'parking' (parkings en plein air et départs de sentier), 'bus' (arrêts nommés et gares) ou 'both' ;
+  // paths : on demande aussi les sentiers autour (à pied), pour préférer les départs entourés de sentiers
+  function zoneQuery(lat, lon, R, types, paths) {
+    const a = '(around:' + Math.round(R) + ',' + lat.toFixed(5) + ',' + lon.toFixed(5) + ')';
+    const parts = [];
+    if (types !== 'bus') {
+      parts.push('nwr["amenity"="parking"]["access"!~"^(private|no|customers|permit|delivery)$"]["parking"!~"^(underground|multi-storey|rooftop)$"]' + a + ';',
+        'node["highway"="trailhead"]' + a + ';');
+    }
+    if (types !== 'parking') parts.push('node["highway"="bus_stop"]["name"]' + a + ';', 'node["railway"~"^(station|halt)$"]["name"]' + a + ';');
+    let q = '[out:json][timeout:30];(' + parts.join('') + ')->.p;.p out center 400;';
+    if (paths) q += 'way["highway"~"^(path|track|bridleway)$"](around.p:300);out skel geom 4000;';
+    return q;
+  }
+
+  const ZONE_LABEL = { parking: 'Parking', trailhead: 'Départ de sentiers', bus: 'Arrêt de bus', gare: 'Gare' };
+  // Départs possibles dans le cercle, notés (sentiers à moins de 300 m, départ de sentier, nom), puis quelques-uns bien
+  // répartis : o = { max, paths (les sentiers comptent), minPaths }
+  function zoneStarts(elements, center, R, o) {
+    const opt = o || {};
+    const proj = projector(center[0], center[1]);
+    const grid = new Map();
+    const cand = [];
+    for (const el of elements || []) {
+      const tags = el.tags || {};
+      if (el.type === 'way' && el.geometry && !tags.amenity) {
+        const g = el.geometry;
+        for (let i = 1; i < g.length; i++) {
+          const a = proj.toXY(g[i - 1].lat, g[i - 1].lon);
+          const b = proj.toXY(g[i].lat, g[i].lon);
+          const L = Math.hypot(b[0] - a[0], b[1] - a[1]);
+          const m = Math.max(1, Math.round(L / 25));
+          for (let k = 0; k < m; k++) {
+            const x = a[0] + (b[0] - a[0]) * (k + 0.5) / m;
+            const y = a[1] + (b[1] - a[1]) * (k + 0.5) / m;
+            const key = Math.floor(x / 300) + ':' + Math.floor(y / 300);
+            let arr = grid.get(key);
+            if (!arr) grid.set(key, (arr = []));
+            arr.push([x, y, L / m]);
+          }
+        }
+        continue;
+      }
+      let type = null;
+      if (tags.highway === 'trailhead') type = 'trailhead';
+      else if (tags.amenity === 'parking') type = 'parking';
+      else if (/^(station|halt)$/.test(tags.railway || '')) type = 'gare';
+      else if (tags.highway === 'bus_stop') type = 'bus';
+      if (!type) continue;
+      const p = centerOf(el);
+      if (!p) continue;
+      const [x, y] = proj.toXY(p[0], p[1]);
+      const d = Math.hypot(x, y);
+      if (d > R * 1.02) continue;
+      const name = tags.name || '';
+      // un arrêt de bus a souvent deux quais du même nom : un seul
+      if ((type === 'bus' || type === 'gare') && name && cand.some(c => c.name === name && Math.hypot(c.x - x, c.y - y) < 400)) continue;
+      cand.push({ lat: p[0], lon: p[1], x, y, d, type, name, label: name || ZONE_LABEL[type], id: el.type + el.id });
+    }
+    for (const c of cand) {
+      let len = 0;
+      const cx = Math.floor(c.x / 300);
+      const cy = Math.floor(c.y / 300);
+      for (let dx = -1; dx <= 1; dx++) {
+        for (let dy = -1; dy <= 1; dy++) {
+          const arr = grid.get((cx + dx) + ':' + (cy + dy));
+          if (arr) for (const q of arr) if ((q[0] - c.x) ** 2 + (q[1] - c.y) ** 2 <= 90000) len += q[2];
+        }
+      }
+      c.paths = len;
+      c.score = (opt.paths ? Math.min(len, 4000) : 0) + (c.type === 'trailhead' ? 700 : 0) + (c.name ? 150 : 0) + (c.type === 'gare' ? 250 : 0);
+    }
+    let pool = cand;
+    if (opt.paths) {
+      const good = cand.filter(c => c.paths >= (opt.minPaths || 400) || c.type === 'trailhead');
+      if (good.length >= 2) pool = good;
+    }
+    pool = pool.slice().sort((a, b) => b.score - a.score || a.d - b.d);
+    const gap = Math.max(600, R / 3);
+    const out = [];
+    for (const c of pool) {
+      if (out.every(q => Math.hypot(q.x - c.x, q.y - c.y) > gap)) out.push(c);
+      if (out.length >= (opt.max || 5)) break;
+    }
+    return { picked: out, all: cand };
+  }
+
+  // Temps de route en voiture depuis chez toi (serveur public OSRM, une seule demande pour tous) : minutes ou null
+  async function driveTimes(home, list, signal) {
+    if (!list.length) return [];
+    const pts = [[home.lon, home.lat]].concat(list.map(p => [p.lon, p.lat])).map(c => c[0].toFixed(5) + ',' + c[1].toFixed(5)).join(';');
+    const data = await fetchJSON('https://router.project-osrm.org/table/v1/driving/' + pts + '?sources=0&annotations=duration', {}, 15000, signal);
+    const row = data && data.durations && data.durations[0];
+    return list.map((p, i) => (row && row[i + 1] != null && isFinite(row[i + 1]) ? Math.round(row[i + 1] / 60) : null));
+  }
+
+  /* ---------- Ravitos : points d'eau et de ravitaillement le long de la sortie ---------- */
+  // pois : ceux du parcours (avec km). Le départ et l'arrivée comptent comme points d'eau (voiture, village). Une source non
+  // marquée potable compte à part (« à traiter »). Rend les points d'eau sûrs, les sources, les ravitos et le plus long trou.
+  function waterPlan(pois, totalKm) {
+    const sure = (pois || []).filter(p => p.type === 'eau').map(p => p.km).filter(k => k > 0.2 && k < totalKm - 0.2).sort((a, b) => a - b);
+    const springs = (pois || []).filter(p => p.type === 'source').sort((a, b) => a.km - b.km);
+    const food = (pois || []).filter(p => p.type === 'refuge' || p.type === 'buvette').sort((a, b) => a.km - b.km);   // une cabane non gardée ne nourrit pas
+    const marks = [0].concat(sure, [totalKm]);
+    let gap = { from: 0, to: totalKm, km: 0 };
+    for (let i = 1; i < marks.length; i++) {
+      const g = marks[i] - marks[i - 1];
+      if (g > gap.km) gap = { from: marks[i - 1], to: marks[i], km: g };
+    }
+    return { water: sure, springs, food, gap };
+  }
+
   /* ---------- Hors ligne : tuiles le long d'une boucle ---------- */
 
   function tileX(lon, z) { return Math.floor((lon + 180) / 360 * 2 ** z); }
@@ -6197,7 +7299,8 @@ button.q-tag.act { background: var(--sign); color: var(--sign-ink); cursor: poin
     splitHigh, splitPoint, extensionMinutes, combineDuo,
     overpass, sunElevation, goldenHours, weekendWindows, hazardsAlong, escapesAlong, HAZ_TXT,
     packInts, unpackInts, simplifyIdx, encodeTrack, decodeTrack, visitedCells, paceFromTrack, racePlan,
-    trailheadQuery, rankTrailheads, corridorTiles, tileX, tileY
+    trailheadQuery, rankTrailheads, corridorTiles, tileX, tileY,
+    nextWindows, windowScore, zoneQuery, zoneStarts, ZONE_LABEL, driveTimes, waterPlan
   };
 
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
@@ -11932,6 +13035,7 @@ button.q-tag.act { background: var(--sign); color: var(--sign-ink); cursor: poin
     cabane: { short: 'Cabane', label: 'Cabane', color: '#A0703C', sym: 'Lodge', icon: '<path d="M5 12 12 6l7 6v6.5H5Z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>' },
     sommet: { short: 'Sommet', label: 'Sommet', color: '#2E3B42', sym: 'Summit', icon: '<path d="M4 18 10 8l3 4.5 2-3 5 8.5Z" fill="currentColor"/>' },
     buvette: { short: 'Buvette', label: 'Buvette, resto', color: '#D9822B', sym: 'Restaurant', icon: '<path d="M6 8h9v4.5A4.5 4.5 0 0 1 10.5 17h0A4.5 4.5 0 0 1 6 12.5Zm9 1.5h1.2a2.2 2.2 0 0 1 0 4.4H15" fill="none" stroke="currentColor" stroke-width="2.1"/>' },
+    col: { short: 'Col', label: 'Col', color: '#5E7A3A', sym: 'Summit', icon: '<path d="M3 18 8.2 8l3.8 5.4L15.8 8 21 18Z" fill="currentColor"/>' },
     lac: { short: 'Lac', label: 'Lac', color: '#2F80ED', sym: 'Swimming Area', icon: '<path d="M4 10c2.7-2 5.3 2 8 0s5.3 2 8 0M4 15c2.7-2 5.3 2 8 0s5.3 2 8 0" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>' },
     pt: { short: 'Point', label: 'Point du fichier', color: '#9A6B00', sym: 'Flag, Blue', icon: '<path d="M8 19V5h9l-2 3.5 2 3.5H8" fill="currentColor"/>' },
     vue: { short: 'Vue', label: 'Point de vue', color: '#7B4FC9', sym: 'Scenic Area', icon: '<circle cx="7.6" cy="14.6" r="3.4" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="16.4" cy="14.6" r="3.4" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M11 14h2M5.2 12.4 7.4 6.5h2.4l.6 6M18.8 12.4 16.6 6.5h-2.4l-.6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>' },
@@ -12054,7 +13158,14 @@ button.q-tag.act { background: var(--sign); color: var(--sign-ink); cursor: poin
     quest: true,                           // Quête D+ (le jeu) affichée
     goal: null,                            // objectif course : { name, date, km, dp, dm, night, snow, kit }
     night: false,                          // de nuit : sentiers sans passage exposé, conseils frontale
-    one: { on: false, end: null }          // aller simple : arrivée ailleurs (retour en bus)
+    one: { on: false, end: null },         // aller simple : arrivée ailleurs (retour en bus)
+    ar: false,                             // aller-retour : demi-tour et retour par le même chemin
+    // zone de départ : le meilleur départ (parking, départ de sentier, arrêt de bus, gare) dans un cercle autour du départ
+    zone: { on: false, r: 4000, types: 'parking', drive: 0 },
+    home: null,                            // chez toi : pour le temps de route jusqu'aux parkings de la zone
+    summits: false,                        // chasse aux sommets
+    pistes: false,                         // calque des pistes de ski et itinéraires raquettes (OpenSnowMap)
+    hillType: 'courtes'                    // séance de côtes : courtes ou longues
   };
 
   function loadState() {
@@ -12102,6 +13213,19 @@ button.q-tag.act { background: var(--sign); color: var(--sign-ink); cursor: poin
           const e = raw.one.end;
           if (e && isFinite(e.lat) && isFinite(e.lon)) s.one.end = { lat: +e.lat, lon: +e.lon, label: String(e.label || '').slice(0, 80) };
         }
+        s.ar = !!raw.ar && !s.one.on;
+        const z = raw.zone;
+        if (z && typeof z === 'object') {
+          s.zone.on = !!z.on;
+          if (isFinite(z.r)) s.zone.r = clamp(Math.round(+z.r / 500) * 500, 1000, 10000);
+          if (['parking', 'bus', 'both'].includes(z.types)) s.zone.types = z.types;
+          if ([0, 15, 30, 45, 60].includes(+z.drive)) s.zone.drive = +z.drive;
+        }
+        const h = raw.home;
+        if (h && isFinite(h.lat) && isFinite(h.lon)) s.home = { lat: +h.lat, lon: +h.lon, label: String(h.label || '').slice(0, 80) };
+        s.summits = !!raw.summits;
+        s.pistes = !!raw.pistes;
+        if (raw.hillType === 'longues') s.hillType = 'longues';
       }
     } catch (e) { /* stockage indisponible : valeurs par défaut */ }
     return s;
@@ -12164,12 +13288,25 @@ button.q-tag.act { background: var(--sign); color: var(--sign-ink); cursor: poin
     baseLayer = L.tileLayer(def.url, Object.assign({ crossOrigin: false, detectRetina: false }, def.o)).addTo(map);
     S.layer = k;
     save();
+    if (S.pistes) pisteLayer.bringToFront();
+  }
+  // Pistes de ski et itinéraires raquettes, par-dessus le fond de carte (OpenSnowMap, utile l'hiver)
+  const pisteLayer = L.tileLayer('https://tiles.opensnowmap.org/pistes/{z}/{x}/{y}.png', {
+    maxZoom: 18, maxNativeZoom: 18, zIndex: 5, crossOrigin: false,
+    attribution: 'Pistes © <a href="https://www.opensnowmap.org" target="_blank" rel="noopener">OpenSnowMap</a>'
+  });
+  function setPistes(on) {
+    S.pistes = !!on;
+    save();
+    if (S.pistes && !map.hasLayer(pisteLayer)) pisteLayer.addTo(map);
+    if (!S.pistes && map.hasLayer(pisteLayer)) pisteLayer.remove();
   }
 
   const exploreLayer = L.layerGroup().addTo(map);
   const routeLayer = L.layerGroup().addTo(map);
   const poiLayer = L.layerGroup().addTo(map);
   const raceLayer = L.layerGroup().addTo(map);
+  const hillLayer = L.layerGroup().addTo(map);   // séance de côtes
   const nearLayer = L.layerGroup().addTo(map);
   const hoverDot = L.circleMarker([0, 0], { radius: 7, weight: 3, color: COLORS[0], fillColor: '#FFFFFF', fillOpacity: 1, interactive: false });
 
@@ -12177,6 +13314,25 @@ button.q-tag.act { background: var(--sign); color: var(--sign-ink); cursor: poin
     icon: L.divIcon({ className: '', html: '<div class="start-pin"><span class="tag">Départ</span></div>', iconSize: [32, 32], iconAnchor: [16, 16] }),
     draggable: true, keyboard: false, zIndexOffset: 1000, title: 'Départ (déplaçable)'
   }).addTo(map);
+  // Zone de départ : le cercle et les départs possibles (voir « Zone de départ » plus bas)
+  const zoneCircle = L.circle([S.start.lat, S.start.lon], {
+    radius: S.zone.r, color: '#F4C300', weight: 2.5, dashArray: '7 7', fillColor: '#F4C300', fillOpacity: 0.07, interactive: false
+  });
+  const zoneLayer = L.layerGroup().addTo(map);
+  const ZONE_TYPE_TXT = { parking: ['parking', 'parkings'], bus: ['arrêt ou gare', 'arrêts et gares'], both: ['départ possible', 'départs possibles'] };
+  const zoneIcon = c => poiIcon(c.type === 'trailhead' ? 'pt' : c.type === 'parking' ? 'parking' : 'bus');
+  // Repère du départ d'un tracé (zone ou dessin) : l'icône du type de départ, et son nom au-dessus
+  const PEN_ICO = '<path d="M5 19l1-3.8 9-9a1.7 1.7 0 0 1 2.4 0l.4.4a1.7 1.7 0 0 1 0 2.4l-9 9L5 19Z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>';
+  function startPin(kind, label) {
+    const k = kind === 'dessin' ? null : kind === 'trailhead' ? 'pt' : kind === 'parking' ? 'parking' : kind === 'centre' ? null : 'bus';
+    const ico = kind === 'dessin' ? PEN_ICO : k ? POI[k].icon : '<circle cx="12" cy="12" r="4.5" fill="currentColor"/>';
+    return L.divIcon({ className: '', html: '<div class="zs-pin" style="--zc:' + (k ? POI[k].color : '#17140A') + '"><svg viewBox="0 0 24 24" aria-hidden="true">' + ico + '</svg><span class="tag">' + esc(label) + '</span></div>', iconSize: [30, 30], iconAnchor: [15, 15] });
+  }
+  let ZONE_MEMO = null;
+  let zoneCtl = null;
+  let zoneTimer = null;
+  const zoneUsable = () => S.zone.on && !S.one.on;   // pas pour un aller simple
+
   startMarker.on('dragend', () => {
     const ll = startMarker.getLatLng();
     setStart(ll.lat, ll.lng, '');
@@ -12203,6 +13359,7 @@ button.q-tag.act { background: var(--sign); color: var(--sign-ink); cursor: poin
 
   map.on('click', e => {
     if (closeFloating()) return;
+    if (R.picking === 'home') { setHome(e.latlng.lat, e.latlng.lng, 'Point choisi sur la carte'); return; }
     if (R.picking === 'end') { setEnd(e.latlng.lat, e.latlng.lng, 'Point choisi sur la carte'); return; }
     if (R.picking) { setVia(e.latlng.lat, e.latlng.lng, 'Point choisi sur la carte', null); return; }
     if (R.view === 'race' || R.view === 'mine' || R.view === 'account') return;
@@ -12236,6 +13393,8 @@ button.q-tag.act { background: var(--sign); color: var(--sign-ink); cursor: poin
     save();
     loadSnowHint();
     renderNightHint();
+    zoneMoved();
+    if (R.view === 'hills') { HILL.err = ''; renderHills(); drawHills(false); }
   }
 
   const coordLabel = () => nf4.format(S.start.lat) + ' N · ' + nf4.format(S.start.lon) + ' E';
@@ -12264,6 +13423,11 @@ button.q-tag.act { background: var(--sign); color: var(--sign-ink); cursor: poin
     const v = S.via;
     $('#viaAdd').hidden = !!v;
     $('#viaChip').hidden = !v;
+    $('#viaAddB').textContent = S.ar ? 'Point de demi-tour' : 'Point de passage';
+    $('#viaAddS').textContent = S.ar ? 'facultatif : un sommet, un col, un refuge' : 'un sommet, un lac ou un refuge';
+    $('#viaSmall').textContent = S.ar ? 'Demi-tour à' : 'Passer par';
+    $('#viaClear').setAttribute('aria-label', S.ar ? 'Retirer le point de demi-tour' : 'Retirer le point de passage');
+    $('#arHint').hidden = !S.ar || !!v;
     if (v) {
       $('#viaName').textContent = v.label + (v.ele ? ' · ' + fmtM(v.ele) : '');
       viaMarker.setLatLng([v.lat, v.lon]);
@@ -12299,10 +13463,23 @@ button.q-tag.act { background: var(--sign); color: var(--sign-ink); cursor: poin
   }
 
   let nearCtl = null;
-  // kind : « via » (point de passage) ou « end » (arrivée d'un aller simple)
+  const pickText = () => (R.picking === 'home' ? 'Touche la carte ou cherche ton adresse : c’est chez toi'
+    : R.picking === 'end' ? 'Touche la carte ou cherche un lieu pour l’arrivée'
+      : S.ar ? 'Touche la carte ou cherche un lieu pour le demi-tour' : 'Touche la carte ou cherche un lieu pour le point de passage');
+  // kind : « via » (point de passage, ou de demi-tour d'un aller-retour) ou « end » (arrivée d'un aller simple)
   function openPicker(kind) {
+    if (kind === 'home') {
+      R.picking = 'home';
+      $('#pickTxt').textContent = pickText();
+      $('#pickBanner').hidden = false;
+      $('#map').classList.add('picking');
+      $('#app').classList.add('picking');
+      if (R.collapsed) setCollapsed(false);
+      requestAnimationFrame(updatePeek);
+      return;
+    }
     R.picking = kind === 'end' ? 'end' : 'via';
-    $('#pickTxt').textContent = R.picking === 'end' ? 'Touche la carte ou cherche un lieu pour l’arrivée' : 'Touche la carte ou cherche un lieu pour le point de passage';
+    $('#pickTxt').textContent = pickText();
     $('#pickBanner').hidden = false;
     $('#map').classList.add('picking');
     $('#app').classList.add('picking');   // feuille plus basse sur téléphone : plus de carte visible
@@ -12332,7 +13509,7 @@ button.q-tag.act { background: var(--sign); color: var(--sign-ink); cursor: poin
 
   async function loadNearby() {
     const list = $('#nearList');
-    list.innerHTML = '<li class="empty">Recherche des sommets, lacs et refuges autour du départ…</li>';
+    list.innerHTML = '<li class="empty">Recherche des sommets, cols, lacs et refuges autour du départ…</li>';
     if (nearCtl) nearCtl.abort();
     nearCtl = new AbortController();
     const ctl = nearCtl;
@@ -12340,9 +13517,9 @@ button.q-tag.act { background: var(--sign); color: var(--sign-ink); cursor: poin
     const dLat = radius / 111320;
     const dLon = radius / (111320 * Math.cos(S.start.lat * RAD));
     try {
-      const raw = await Data.fetchPOIs([S.start.lat - dLat, S.start.lon - dLon, S.start.lat + dLat, S.start.lon + dLon], { water: false, lakes: true }, ctl.signal);
+      const raw = await Data.fetchPOIs([S.start.lat - dLat, S.start.lon - dLon, S.start.lat + dLat, S.start.lon + dLon], { water: false, lakes: true, cols: true }, ctl.signal);
       if (ctl.signal.aborted) return;
-      const items = raw.filter(p => p.named && ['sommet', 'refuge', 'cabane', 'lac'].includes(p.type))
+      const items = raw.filter(p => p.named && ['sommet', 'col', 'refuge', 'cabane', 'lac'].includes(p.type))
         .map(p => Object.assign(p, { d: Core._internal.hav([S.start.lat, S.start.lon], [p.lat, p.lon]) }))
         .filter(p => p.d <= radius && p.d > 150)
         .sort((a, b) => a.d - b.d)
@@ -12363,7 +13540,7 @@ button.q-tag.act { background: var(--sign); color: var(--sign-ink); cursor: poin
       list.innerHTML = items.length ? items.map((p, i) => '<li><button type="button" data-n="' + i + '">' + poiDot(p.type) +
         '<span><b>' + esc(p.name) + '</b><small>' + POI[p.type].label + (p.ele ? ' · ' + fmtM(p.ele) : '') + '</small></span>' +
         '<span class="km">' + nf1.format(p.d / 1000) + ' km</span></button></li>').join('')
-        : '<li class="empty">Aucun sommet, lac ou refuge nommé à proximité : touche la carte pour placer le point.</li>';
+        : '<li class="empty">Aucun sommet, col, lac ou refuge nommé à proximité : touche la carte pour placer le point.</li>';
     } catch (e) {
       if (!ctl.signal.aborted) list.innerHTML = '<li class="empty">Liste indisponible pour le moment : touche la carte pour placer le point.</li>';
     }
@@ -12470,7 +13647,8 @@ button.q-tag.act { background: var(--sign); color: var(--sign-ink); cursor: poin
     }
     const peek = parseFloat(getComputedStyle($('#sheet')).getPropertyValue('--peek')) || 118;
     const covered = R.collapsed ? peek : $('#sheet').offsetHeight;
-    return { paddingTopLeft: [26, Math.round(head.bottom + 32)], paddingBottomRight: [26, Math.round(covered + 40)] };
+    // à droite : la place des boutons de la carte (fond, ma position), pour ne pas cacher l'arrivée ou le demi-tour
+    return { paddingTopLeft: [26, Math.round(head.bottom + 32)], paddingBottomRight: [62, Math.round(covered + 40)] };
   }
 
   function boundsAround(lat, lon, m) {
@@ -12500,6 +13678,9 @@ button.q-tag.act { background: var(--sign); color: var(--sign-ink); cursor: poin
     }
     return { D, A, hours, tooShort, kind: a.kind, speed };
   }
+
+  // Type de parcours : boucle, aller-retour (demi-tour, retour par le même chemin) ou aller simple (retour en bus)
+  const shapeOf = () => (S.one.on ? 'simple' : S.ar ? 'ar' : 'boucle');
 
   // La boucle en plus : en trail si la sortie commune est une rando, sinon la même activité
   const extAct = act => (act === 'rando' ? 'trail' : act);
@@ -12545,10 +13726,12 @@ button.q-tag.act { background: var(--sign); color: var(--sign-ink); cursor: poin
     sizeInput(el);
   }
 
+  const summitsOn = () => S.summits && !S.one.on && !S.ar && S.activity !== 'velo';   // chasse aux sommets : boucle, à pied ou VTT
   function renderForm() {
     const v = S.values[S.activity];
     setRadio('activity', S.activity);
     setRadio('mode', S.mode);
+    setRadio('shape', shapeOf());
     $('#distStepper').hidden = S.mode !== 'dist';
     $('#timeStepper').hidden = S.mode !== 'time';
     setVal($('#distInput'), nfShort.format(v.dist).replace(/\s/g, ''));
@@ -12559,10 +13742,13 @@ button.q-tag.act { background: var(--sign); color: var(--sign-ink); cursor: poin
     $('#dplusField').hidden = S.one.on;
     if (!R.running) $('#goLabel').textContent = goText();
     document.querySelector('.fields').classList.toggle('single', S.one.on);
-    document.querySelector('.opt-via').hidden = S.one.on;
+    document.querySelector('.opt-via').hidden = S.one.on || summitsOn();
+    renderVia();
+    renderZone();
     renderDuoForm();
     renderOpts();
     $('#thBtn').hidden = !mountain(S.activity);
+    $('#hillRow').hidden = ACT[S.activity].kind !== 'foot';
     if (!mountain(S.activity)) closeTrailheads();
     renderWhen();
     $('#lunchMeta').textContent = S.lunch + ' min · plat · depuis ta position';
@@ -12573,7 +13759,7 @@ button.q-tag.act { background: var(--sign); color: var(--sign-ink); cursor: poin
   function renderDuoForm() {
     const A = S.activity;
     const a = ACT[A];
-    $('#duoBox').hidden = S.one.on;   // le duo existe pour toutes les activités, pas en aller simple
+    $('#duoBox').hidden = S.one.on || S.ar;   // le duo existe pour toutes les activités, en boucle seulement
     $('#duoOn').checked = S.duo.on;
     $('#duoOpts').hidden = !S.duo.on;
     $('#duoSub').textContent = A === 'rando' ? 'rando à deux, et une boucle trail en plus pour toi' : a.label + ' à deux, et une boucle en plus pour toi';
@@ -12605,17 +13791,20 @@ button.q-tag.act { background: var(--sign); color: var(--sign-ink); cursor: poin
     $('#novelHint').textContent = nDone
       ? 'D’après ' + plural(nDone, 'sortie faite', 'sorties faites') + ' : les boucles passent ailleurs autant que possible.'
       : 'Marque tes boucles comme faites ou importe tes sorties (Mes boucles) pour l’activer.';
-    $('#briqueBox').hidden = S.activity !== 'velo' || S.one.on;
+    $('#briqueBox').hidden = S.activity !== 'velo' || S.one.on || S.ar;
     $('#briqueOn').checked = S.brique.on;
     $('#nightOn').checked = S.night;
-    $('#oneOn').checked = S.one.on;
-    $('#oneOpts').hidden = !S.one.on;
+    // chasse aux sommets : en boucle seulement, à pied ou en VTT
+    $('#sumBox').hidden = S.one.on || S.ar || S.activity === 'velo';
+    $('#sumOn').checked = S.summits;
+    $('#sumHint').hidden = !S.summits;
+    $('#oneBox').hidden = !S.one.on;
     renderNightHint();
     $('#briqueOpts').hidden = !S.brique.on;
     $('#bqOut').textContent = S.brique.min + ' min';
   }
 
-  const goText = () => (S.one.on ? 'Trouver 3 trajets' : 'Trouver 3 boucles');
+  const goText = () => (S.one.on || S.ar ? 'Trouver 3 trajets' : 'Trouver 3 boucles');   // « allers-retours » ne tient pas sur le bouton
   // De nuit : coucher du soleil et nuit noire (fin du crépuscule, une demi-heure plus tard environ) au départ
   function renderNightHint() {
     const el = $('#nightHint');
@@ -12795,9 +13984,18 @@ button.q-tag.act { background: var(--sign); color: var(--sign-ink); cursor: poin
   $$('.mini-step[data-alt]').forEach(b => b.addEventListener('click', () => { S.snow.alt = clamp(S.snow.alt + 100 * +b.dataset.alt, 500, 3500); renderOpts(); save(); }));
   $('#novelOn').addEventListener('change', () => { S.novel = $('#novelOn').checked; save(); });
   $('#nightOn').addEventListener('change', () => { S.night = $('#nightOn').checked; renderOpts(); save(); requestAnimationFrame(updatePeek); });
-  $('#oneOn').addEventListener('change', () => {
-    S.one.on = $('#oneOn').checked;
-    if (S.one.on) { S.duo.on = false; S.brique.on = false; }
+  $('#sumOn').addEventListener('change', () => {
+    S.summits = $('#sumOn').checked;
+    save();
+    renderForm();
+    if (S.summits) toast(S.via ? 'Chasse aux sommets : le point de passage est mis de côté.' : 'Chasse aux sommets : les boucles passent par le plus de sommets possible.');
+    requestAnimationFrame(updatePeek);
+  });
+  $$('input[name="shape"]').forEach(r => r.addEventListener('change', () => {
+    if (!r.checked) return;
+    S.one.on = r.value === 'simple';
+    S.ar = r.value === 'ar';
+    if (r.value !== 'boucle') { S.duo.on = false; S.brique.on = false; }   // le duo et la brique se font en boucle
     renderForm();
     renderEnd();
     markStale();
@@ -12805,7 +14003,8 @@ button.q-tag.act { background: var(--sign); color: var(--sign-ink); cursor: poin
     requestAnimationFrame(updatePeek);
     if (S.one.on && !S.one.end) openPicker('end');
     else if (!S.one.on && R.picking === 'end') closePicker();
-  });
+    else if (R.picking === 'via') $('#pickTxt').textContent = pickText();   // passage ou demi-tour
+  }));
   $('#briqueOn').addEventListener('change', () => {
     S.brique.on = $('#briqueOn').checked;
     if (S.brique.on) S.duo.on = false;
@@ -12896,6 +14095,8 @@ button.q-tag.act { background: var(--sign); color: var(--sign-ink); cursor: poin
       case 'rate': return 'Trop de calculs d’affilée : le serveur demande de patienter une minute.';
       case 'empty': return 'Aucune boucle exploitable depuis ce départ. Place le départ sur un chemin ou une route et relance.';
       case 'ferry': return 'Toutes les boucles testées passaient par un bateau. Éloigne un peu le départ du lac et relance.';
+      case 'nopeak': return 'Aucun sommet nommé à portée de cette distance. Allonge la boucle, déplace le départ ou coupe « Chasse aux sommets ».';
+      case 'nohill': return 'Aucune côte régulière trouvée autour du départ. Déplace le départ vers une pente ou essaie l’autre type de côtes.';
       default: return 'Aucune boucle trouvée depuis ce départ. Place le départ sur un chemin ou une route et relance.';
     }
   }
@@ -12935,10 +14136,15 @@ button.q-tag.act { background: var(--sign); color: var(--sign-ink); cursor: poin
     const o = opts || {};
     if (R.running) return;
     const lunch = !!o.lunch || !!(more && R.results && R.results.lunch);
-    const oneway = S.one.on && !lunch;
+    const drawn = o.drawn || null;                                   // dessine ta boucle
+    const oneway = S.one.on && !lunch && !drawn;
+    const outback = S.ar && !lunch && !drawn;
     const night = S.night && !lunch;
-    const brique = S.activity === 'velo' && S.brique.on && !lunch && !oneway;
-    const duoOn = S.duo.on && !lunch && !brique && !oneway;   // le footing de midi, la brique et l'aller simple se font seul
+    const zoneOn = zoneUsable() && !lunch && !drawn;
+    const summits = summitsOn() && !lunch && !drawn;
+    const solo = lunch || oneway || outback || zoneOn || summits || drawn;
+    const brique = S.activity === 'velo' && S.brique.on && !solo;
+    const duoOn = S.duo.on && !brique && !solo;   // le footing de midi, la brique, l'aller simple, l'aller-retour, la zone, la chasse aux sommets et le dessin se font seul
     const maxAlt = S.snow.on && !lunch ? S.snow.alt : null;
     const visited = S.novel && !lunch ? visitedSet() : null;
     const t = target(duoOn);
@@ -12971,28 +14177,58 @@ button.q-tag.act { background: var(--sign); color: var(--sign-ink); cursor: poin
     hoverDot.remove();
     $('#map').classList.add('is-exploring');
     if (!desktop()) setCollapsed(true);
-    const fitTo = oneway ? L.latLngBounds([[S.start.lat, S.start.lon], [S.one.end.lat, S.one.end.lon]]).pad(0.25)
-      : boundsAround(S.start.lat, S.start.lon, S.via && !oneway ? Math.max(t.D * 0.27, Core._internal.hav([S.start.lat, S.start.lon], [S.via.lat, S.via.lon]) * 1.1) : t.D * 0.27);
+    const zr = zoneOn ? S.zone.r : 0;
+    const fitTo = drawn ? L.latLngBounds(drawn.pts).pad(0.15)
+      : oneway ? L.latLngBounds([[S.start.lat, S.start.lon], [S.one.end.lat, S.one.end.lon]]).pad(0.25)
+        : boundsAround(S.start.lat, S.start.lon, zr + (S.via && !oneway ? Math.max(t.D * 0.27, Core._internal.hav([S.start.lat, S.start.lon], [S.via.lat, S.via.lon]) * 1.1)
+          : outback ? t.D * 0.4 : t.D * 0.27));
     map.fitBounds(fitTo, Object.assign(mapPadding(), { animate: !reduceMotion }));
-    const startCopy = Object.assign({}, S.start);
+    const startCopy = drawn ? { lat: drawn.pts[0][0], lon: drawn.pts[0][1], label: 'Début de ton dessin' } : Object.assign({}, S.start);
     const weights = night ? nightWeights(a.weights) : a.weights;
     try {
       const hooks = { signal: ctl.signal, onProgress: setProgress, onCandidate: drawExplore };
-      const res = oneway
-        ? await Core.generateOneWay({ start: [S.start.lat, S.start.lon], end: [S.one.end.lat, S.one.end.lon], distance: t.D, kind: a.kind, seed, avoid, weights }, engine, hooks)
-        : await Core.generate(
-          {
-            start: [S.start.lat, S.start.lon], distance: t.D, ascent: t.A, kind: a.kind, seed, avoid, weights,
-            via: S.via ? [S.via.lat, S.via.lon] : null, preferShorter: lunch, maxAlt, visited, novelW: 3
-          },
-          engine, hooks);
-      res.routes.forEach(r => { r.aDiff = r.ascent - t.A; });
+      const st0 = [S.start.lat, S.start.lon];
+      let zone = null;
+      if (zoneOn) {
+        $('#progressText').textContent = 'Recherche des départs dans la zone…';
+        const v = await zoneCandidates(a.kind, ctl.signal);
+        zone = { center: Object.assign({}, S.start), r: S.zone.r, types: S.zone.types, drive: S.zone.drive, dropped: v.dropped, noDrive: v.noDrive, n: v.all.length,
+          cands: v.cands.length ? v.cands.map(c => Object.assign({}, c)) : [{ lat: S.start.lat, lon: S.start.lon, label: 'Centre de la zone', type: 'centre', name: '' }],
+          empty: !v.cands.length };
+      }
+      const starts = zone ? zone.cands.map(c => [c.lat, c.lon]) : null;
+      let res;
+      if (drawn) {
+        res = await Core.generateDrawn({ pts: drawn.pts, closed: drawn.closed, kind: a.kind }, engine, hooks);
+      } else if (oneway) {
+        res = await Core.generateOneWay({ start: st0, end: [S.one.end.lat, S.one.end.lon], distance: t.D, kind: a.kind, seed, avoid, weights }, engine, hooks);
+      } else if (summits) {
+        $('#progressText').textContent = 'Recherche des sommets autour du départ…';
+        const peaks = await summitPeaks(t.D, zr, ctl.signal);
+        const p = { start: st0, distance: t.D, ascent: t.A, kind: a.kind, seed, avoid, weights, peaks };
+        res = zone ? await Core.generateZone(Object.assign(p, { starts, summits: true }), engine, hooks) : await Core.generateSummits(p, engine, hooks);
+      } else if (outback) {
+        const p = {
+          start: st0, distance: t.D, ascent: t.A, kind: a.kind, seed, avoid, weights, maxAlt, visited, novelW: 3,
+          turn: S.via ? [S.via.lat, S.via.lon] : null, places: S.via ? null : turnPlaces(t.D, ctl.signal, zr)
+        };
+        res = zone ? await Core.generateZone(Object.assign(p, { starts, outback: true }), engine, hooks) : await Core.generateOutBack(p, engine, hooks);
+      } else {
+        const p = { start: st0, distance: t.D, ascent: t.A, kind: a.kind, seed, avoid, weights, via: S.via ? [S.via.lat, S.via.lon] : null, preferShorter: lunch, maxAlt, visited, novelW: 3 };
+        res = zone ? await Core.generateZone(Object.assign(p, { starts }), engine, hooks) : await Core.generate(p, engine, hooks);
+      }
+      res.routes.forEach(r => {
+        if (!drawn) r.aDiff = r.ascent - t.A;
+        if (zone) r.zs = zone.cands[r.si] || zone.cands[0];
+      });
       if (R.results && R.results.ctl) R.results.ctl.abort();
       R.results = {
         ctl: new AbortController(),
-        routes: res.routes, target: t, activity: S.activity, kind: a.kind, tested: res.tested, start: startCopy,
-        via: S.via && !oneway ? Object.assign({}, S.via) : null, lunch, maxAlt: oneway ? null : maxAlt, novel: !!(visited && visited.size) && !oneway,
+        routes: res.routes, target: drawn ? { D: res.length, A: 0, drawn: true } : t, activity: S.activity, kind: a.kind, tested: res.tested, start: startCopy,
+        via: S.via && !oneway && !outback && !summits && !drawn ? Object.assign({}, S.via) : null, lunch, maxAlt: oneway || summits || drawn ? null : maxAlt,
+        novel: !!(visited && visited.size) && !oneway && !summits && !drawn, zone, summits, drawn: drawn ? { closed: drawn.closed, length: res.length, pts: drawn.pts } : null,
         oneway: oneway ? { end: Object.assign({}, S.one.end), direct: res.direct } : null, night,
+        outback: outback ? { turn: S.via ? Object.assign({}, S.via) : null } : null,
         brique: brique ? { min: S.brique.min, status: 'loading', progress: 0 } : null,
         duo: duoOn ? {
           act: S.activity, extAct: extAct(S.activity), kind: a.kind, meet: S.duo.meet, pause: S.duo.pause,
@@ -13024,6 +14260,40 @@ button.q-tag.act { background: var(--sign); color: var(--sign-ink); cursor: poin
     }
   }
 
+  // Lieux qui font de beaux demi-tours, à portée de l'aller : sommets, cols, refuges, lacs (et points de vue à pied)
+  const TURN_TYPES = new Set(['sommet', 'col', 'refuge', 'cabane', 'lac', 'vue']);
+  let TURN_MEMO = null;   // la dernière liste (« Autres allers-retours » ne la redemande pas)
+  function turnPlaces(D, signal, extra) {
+    const radius = clamp(D * 0.5 + (extra || 0), 1500, 25000);
+    const foot = ACT[S.activity].kind === 'foot';
+    const key = [S.start.lat, S.start.lon, Math.round(radius / 500), foot].join('|');
+    if (TURN_MEMO && TURN_MEMO.key === key) return TURN_MEMO.p;
+    const dLat = radius / 111320;
+    const dLon = radius / (111320 * Math.cos(S.start.lat * RAD));
+    const p = Data.fetchPOIs([S.start.lat - dLat, S.start.lon - dLon, S.start.lat + dLat, S.start.lon + dLon], { water: false, lakes: true, cols: true, views: foot }, signal)
+      .then(raw => raw.filter(x => x.named && TURN_TYPES.has(x.type)).map(x => ({ lat: x.lat, lon: x.lon, name: x.name, type: x.type, ele: x.ele, reach: x.reach })))
+      .catch(() => {
+        if (TURN_MEMO && TURN_MEMO.key === key) TURN_MEMO = null;   // on réessaiera au prochain calcul
+        return [];
+      });
+    TURN_MEMO = { key, p };
+    return p;
+  }
+
+  // Chasse aux sommets : les sommets nommés à portée (autour de la zone s'il y en a une)
+  let PEAK_MEMO = null;
+  async function summitPeaks(D, extra, signal) {
+    const radius = clamp(D * 0.5 + (extra || 0), 1500, 25000);
+    const key = [S.start.lat, S.start.lon, Math.round(radius / 500)].join('|');
+    if (PEAK_MEMO && PEAK_MEMO.key === key) return PEAK_MEMO.v;
+    const dLat = radius / 111320;
+    const dLon = radius / (111320 * Math.cos(S.start.lat * RAD));
+    const raw = await Data.fetchPOIs([S.start.lat - dLat, S.start.lon - dLon, S.start.lat + dLat, S.start.lon + dLon], { water: false }, signal);
+    const v = raw.filter(p => p.type === 'sommet' && p.named).map(p => ({ lat: p.lat, lon: p.lon, name: p.name, ele: p.ele }));
+    PEAK_MEMO = { key, v };
+    return v;
+  }
+
   $('#goBtn').addEventListener('click', () => run(false));
   $('#moreBtn').addEventListener('click', () => run(true));
   $('#rerunBtn').addEventListener('click', () => run(false, { lunch: R.results && R.results.lunch }));
@@ -13042,7 +14312,7 @@ button.q-tag.act { background: var(--sign); color: var(--sign-ink); cursor: poin
     } catch (e) {
       res.poi = { status: 'error' };
     }
-    if (R.results === res) { renderPOIs(); drawPOIs(); renderSafety(); renderWeather(); }
+    if (R.results === res) { renderPOIs(); renderRavito(); drawPOIs(); renderSafety(); renderWeather(); }
   }
 
   // Points utiles le long d'un tracé. À vélo : pas de sources ni de cabanes, et un point d'eau tous les 3 km suffit.
@@ -13185,7 +14455,7 @@ button.q-tag.act { background: var(--sign); color: var(--sign-ink); cursor: poin
     } catch (e) {
       st.status = 'error';
     }
-    if (R.results === res && R.selected === i) { renderDuo(); renderPOIs(); drawRoutes(); drawPOIs(); }
+    if (R.results === res && R.selected === i) { renderDuo(); renderPOIs(); renderRavito(); drawRoutes(); drawPOIs(); }
   }
 
   /* ---------- Résultats ---------- */
@@ -13235,7 +14505,7 @@ button.q-tag.act { background: var(--sign); color: var(--sign-ink); cursor: poin
         (r.terrain ? '<span class="tmini" aria-hidden="true">' + terrainBar(r.terrain) + '</span>' : '') + '</button>';
     }).join('');
     $('#staleNote').hidden = !R.stale;
-    $('#moreBtn').hidden = !!res.saved;
+    $('#moreBtn').hidden = !!res.saved || !!res.drawn;
     if (res.saved) {
       $('#resTarget').innerHTML = (res.saved === 'partage' ? 'Boucle partagée' : 'Boucle enregistrée') + ' · ' + esc(res.name || a.label);
       $('#resNote').hidden = true;
@@ -13246,13 +14516,38 @@ button.q-tag.act { background: var(--sign); color: var(--sign-ink); cursor: poin
     }
     let tgt = cap(a.label) + (res.duo ? ' à deux' : '') + (res.brique ? ' + footing' : '') + (res.lunch ? ' · footing de midi' : '') + (res.night ? ' de nuit' : '') +
       (res.oneway ? ' · aller simple de <b>' + fmtKm(res.target.D) + '</b> vers ' + esc(res.oneway.end.label)
-        : ' · cible <b>' + fmtKm(res.target.D) + '</b> (' + (res.lunch ? 'sans dépasser' : '±10' + NB + '%') + ') et <b>' + fmtM(res.target.A) + '</b> D+');
+        : (res.outback ? ' en aller-retour' : '') + ' · cible <b>' + fmtKm(res.target.D) + '</b> (' + (res.lunch ? 'sans dépasser' : '±10' + NB + '%') + ') et <b>' + fmtM(res.target.A) + '</b> D+');
     if (res.via) tgt += ' · par ' + esc(res.via.label);
+    if (res.outback && res.outback.turn) tgt += ' · demi-tour à ' + esc(res.outback.turn.label);
     if (res.maxAlt) tgt += ' · sous ' + fmtM(res.maxAlt);
+    if (res.zone) tgt += ' · ' + plural(res.zone.cands.length, 'départ essayé', 'départs essayés') + ' dans la zone';
+    if (res.summits) tgt += ' · chasse aux sommets';
+    if (res.drawn) tgt = cap(a.label) + (res.night ? ' de nuit' : '') + ' · ton dessin, <b>' + fmtKm(res.drawn.length) + '</b> à vol d’oiseau' + (res.drawn.closed ? ', en boucle' : '');
     $('#resTarget').innerHTML = tgt;
 
     // Messages par ordre d'importance ; on n'en affiche que deux
     const notes = [];
+    if (res.drawn) {
+      notes.push(res.routes.length > 1 ? 'A suit ton dessin au plus près ; ' + (res.routes.length > 2 ? 'B et C le simplifient' : 'B le simplifie') + ' pour rester sur les grands chemins.'
+        : 'Voici ton dessin collé aux chemins.');
+      if (res.routes[0].fidelity > 150) notes.push('Peu de chemins là où tu as dessiné : le tracé s’en écarte par endroits.');
+      $('#resNote').textContent = notes.slice(0, 2).join(' ');
+      $('#resNote').hidden = false;
+      $('#resNote').classList.toggle('warn', res.routes[0].fidelity > 150);
+      renderDetail();
+      drawRoutes();
+      requestAnimationFrame(updatePeek);
+      return;
+    }
+    if (res.zone) {
+      if (res.zone.empty) notes.push('Aucun départ trouvé dans la zone' + (res.zone.dropped ? ' à moins de ' + res.zone.drive + ' min de route' : '') + ' : départ du centre du cercle.');
+      else if (res.zone.dropped) notes.push(plural(res.zone.dropped, 'départ écarté', 'départs écartés') + ' : plus de ' + res.zone.drive + ' min de route depuis chez toi.');
+      if (res.zone.noDrive && res.zone.drive) notes.push('Temps de route indisponible pour le moment : tous les départs ont été essayés.');
+    }
+    if (res.summits) {
+      const most = Math.max(...res.routes.map(r => (r.summits || []).length));
+      if (most < 2) notes.push(most ? 'Un seul sommet nommé à portée de cette distance : rallonge-la ou déplace le départ.' : 'Aucun sommet frôlé de près : rallonge la distance ou rapproche le départ de la montagne.');
+    }
     if (res.oneway) {
       if (res.routes.every(r => r.dErr > 0.12)) notes.push('L’arrivée est loin pour cette distance : le chemin le plus court fait ' + fmtKm(Math.min(...res.routes.map(r => r.dist))) + '.');
       const climb = res.routes.filter(r => r.hasEle && r.ascent > r.descent);
@@ -13266,8 +14561,15 @@ button.q-tag.act { background: var(--sign); color: var(--sign-ink); cursor: poin
       requestAnimationFrame(updatePeek);
       return;
     }
+    const ar = !!res.outback;
     if (res.maxAlt && res.routes.every(r => r.hasEle && r.maxEle > res.maxAlt + 30)) {
-      notes.push('Impossible de rester sous ' + fmtM(res.maxAlt) + ' depuis ce départ : la boucle la plus basse monte à ' + fmtM(Math.min(...res.routes.map(r => r.maxEle))) + '.');
+      notes.push('Impossible de rester sous ' + fmtM(res.maxAlt) + ' depuis ce départ : ' + (ar ? 'l’aller-retour le plus bas' : 'la boucle la plus basse') + ' monte à ' + fmtM(Math.min(...res.routes.map(r => r.maxEle))) + '.');
+    }
+    const tp = ar && res.outback.turn;
+    if (tp) {
+      if (res.routes.every(r => r.dErr > 0.12)) notes.push('Ce point est loin du départ : l’aller-retour le plus court fait environ ' + fmtKm(Math.min(...res.routes.map(r => r.dist))) + '.');
+      const miss = Math.min(...res.routes.map(r => (r.turn ? r.turn.off : 0)));
+      if (miss > 250) notes.push('Le point choisi n’est pas sur un chemin : demi-tour à ' + fmtM(miss) + ' de là.');
     }
     if (res.via) {
       const shortest = Math.min(...res.routes.map(r => r.dist));
@@ -13278,13 +14580,15 @@ button.q-tag.act { background: var(--sign); color: var(--sign-ink); cursor: poin
     }
     const closest = res.routes.reduce((m, r) => (Math.abs(r.aDiff) < Math.abs(m.aDiff) ? r : m), res.routes[0]);
     const tol = Math.max(150, 0.35 * res.target.A);
-    if (Math.abs(closest.aDiff) > tol && !res.lunch) {
+    if (Math.abs(closest.aDiff) > tol && !res.lunch && !res.summits) {
       if (res.via && closest.aDiff > 0) {
         notes.push('Passer par ' + res.via.label + ' demande plus de dénivelé : au moins ' + fmtM(Math.min(...res.routes.map(r => r.ascent))) + ' de D+ sur ces boucles.');
+      } else if (tp && closest.aDiff > 0) {
+        notes.push('Aller jusqu’à ' + tp.label + ' demande plus de dénivelé : au moins ' + fmtM(Math.min(...res.routes.map(r => r.ascent))) + ' de D+, aller et retour.');
       } else {
         notes.push(closest.aDiff < 0
-          ? 'Ce D+ est difficile à atteindre depuis ce départ sur cette distance : voici les boucles les plus proches. Rapproche le départ de la montagne ou rallonge la distance.'
-          : 'Difficile de faire aussi plat depuis ce départ : voici les boucles les plus roulantes trouvées.');
+          ? 'Ce D+ est difficile à atteindre depuis ce départ sur cette distance : voici les ' + (ar ? 'allers-retours' : 'boucles') + ' les plus proches. Rapproche le départ de la montagne ou rallonge la distance.'
+          : 'Difficile de faire aussi plat depuis ce départ : voici les ' + (ar ? 'allers-retours les plus roulants trouvés.' : 'boucles les plus roulantes trouvées.'));
       }
     }
     let thLink = false;
@@ -13296,7 +14600,10 @@ button.q-tag.act { background: var(--sign); color: var(--sign-ink); cursor: poin
         thLink = true;
       }
     }
-    if (res.routes.length < 3) notes.push('Seulement ' + res.routes.length + ' boucle' + (res.routes.length > 1 ? 's' : '') + ' vraiment différente' + (res.routes.length > 1 ? 's' : '') + ' ici.');
+    if (res.routes.length < 3) {
+      const n2 = res.routes.length > 1;
+      notes.push('Seulement ' + res.routes.length + (ar ? (n2 ? ' allers-retours vraiment différents' : ' aller-retour vraiment différent') : ' boucle' + (n2 ? 's' : '') + ' vraiment différente' + (n2 ? 's' : '')) + ' ici.');
+    }
     const shown = notes.slice(0, 2);
     $('#resNote').innerHTML = esc(shown.join(' ')) +
       (thLink && shown.some(n => n.indexOf('bitume') >= 0) ? ' <button type="button" class="link-btn" id="thFromNote">Voir des départs au pied des sentiers</button>' : '');
@@ -13321,31 +14628,35 @@ button.q-tag.act { background: var(--sign); color: var(--sign-ink); cursor: poin
     $('#sTime').textContent = fmtDur(res.duo ? sharedHours(res, r) : Core.hoursFor(r.dist, r.ascent, res.kind, S.pace[res.activity]));
     $('#sMaxL').textContent = res.oneway ? 'D−' : 'Alt. max';
     $('#sMax').classList.toggle('dm', !!res.oneway);
-    $('#moreLbl').textContent = res.oneway ? 'Autres trajets' : 'Autres boucles';
+    $('#moreLbl').textContent = res.oneway ? 'Autres trajets' : res.outback ? 'Autres allers-retours' : 'Autres boucles';
     $('#sMax').textContent = res.oneway ? (r.hasEle ? fmtM(r.descent) : '–') : r.maxEle != null ? fmtM(r.maxEle) : '–';
-    $('#reverseBtn').hidden = !!res.oneway;
+    $('#reverseBtn').hidden = !!res.oneway || !!res.outback;   // un aller-retour se fait dans les deux sens
 
     const chips = [];
     const it = r.mineId ? MINE.find(m => m.id === r.mineId) : null;
     if (res.saved) {
       if (it && it.done && it.done.length) chips.push(['ok', 'Faite ' + plural(it.done.length, 'fois', 'fois') + ', la dernière ' + dayLabel(Math.max(...it.done))]);
       else chips.push(['', res.saved === 'partage' ? 'Boucle partagée' : 'Boucle enregistrée']);
+    } else if (res.drawn) {
+      chips.push([r.fidelity <= 80 ? 'ok' : 'warn', r.fidelity <= 30 ? 'Suit ton dessin' : 'À ' + fmtM(Math.round(r.fidelity / 10) * 10) + ' de ton dessin en moyenne']);
     } else {
       const dPct = Math.round(r.dErr * 100);
       const distOk = res.lunch ? r.dErr <= 0.04 && r.dErr >= -0.15 : Math.abs(r.dErr) <= 0.1;
       chips.push([distOk ? 'ok' : 'warn', dPct === 0 ? 'Distance pile' : (dPct > 0 ? '+' : '−') + pc(Math.abs(dPct)) + ' de distance']);
     }
+    if (res.summits && r.summits) chips.push([r.summits.length >= 2 ? 'ok' : 'warn', r.summits.length ? plural(r.summits.length, 'sommet', 'sommets') : 'Aucun sommet frôlé']);
     if (res.oneway && r.hasEle) chips.push(['ok', 'Descend ' + fmtM(r.descent) + ', monte ' + fmtM(r.ascent)]);
-    else if (r.hasEle && !res.saved) {
+    else if (r.hasEle && !res.saved && !res.drawn && !res.summits) {
       const okA = Math.abs(r.aDiff) <= Math.max(80, 0.2 * res.target.A);
       const ad = Math.round(r.aDiff);
       chips.push([okA ? 'ok' : 'warn', Math.abs(ad) < 5 ? 'D+ pile' : (ad > 0 ? '+' : '−') + fmtM(Math.abs(ad)) + ' de D+']);
     }
     const ov = Math.round(r.overlap * 100);
-    if (r.oab) chips.push(['', 'Aller-retour']);
+    if (res.outback && r.turn) chips.push(turnChip(res, r));
+    else if (r.oab) chips.push(['', 'Aller-retour']);
     else chips.push([ov > 15 ? 'warn' : 'ok', ov <= 3 ? 'Sans aller-retour' : pc(ov) + ' en aller-retour']);
     if (res.night && mountain(res.activity)) {
-      const hzN = Data.hazardsAlong(r.coords).length;
+      const hzN = Data.hazardsAlong(legOf(r)).length;
       chips.push([hzN ? 'warn' : 'ok', hzN ? plural(hzN, 'passage délicat', 'passages délicats') : 'Sans passage délicat']);
     }
     if (res.via && r.viaOff != null) {
@@ -13359,6 +14670,8 @@ button.q-tag.act { background: var(--sign); color: var(--sign-ink); cursor: poin
     if (res.novel && r.seen != null) chips.push([r.seen <= 0.4 ? 'ok' : '', pc((1 - r.seen) * 100) + ' de nouveau']);
     if (r.reversed) chips.push(['', 'Sens inversé']);
     $('#chips').innerHTML = chips.map(c => '<span class="chip ' + c[0] + '">' + esc(c[1]) + '</span>').join('');
+    renderZoneRes(res, r);
+    renderSumRes(res, r);
     renderTerrain(r, res.activity);
     renderDuo();
     renderBrique();
@@ -13367,6 +14680,7 @@ button.q-tag.act { background: var(--sign); color: var(--sign-ink); cursor: poin
     renderWeather();
     renderSafety();
     renderPOIs();
+    renderRavito();
     renderGpxButtons();
     renderMineButtons();
     $('#linkBox').hidden = true;
@@ -13375,6 +14689,60 @@ button.q-tag.act { background: var(--sign); color: var(--sign-ink); cursor: poin
     $('#profileRead').hidden = true;
     drawProfile(-1, 'results');
   }
+
+  // Zone de départ : le départ de ce tracé, le temps de route, et le lien pour y aller
+  const ZONE_KIND_TXT = { parking: 'Parking', trailhead: 'Départ de sentiers', bus: 'Arrêt de bus', gare: 'Gare', centre: 'Centre de la zone' };
+  function startOf(res, r) {
+    if (r && r.zs) return { lat: r.zs.lat, lon: r.zs.lon, label: r.zs.label };
+    if (r && res.drawn && r.coords && r.coords.length) return { lat: r.coords[0][0], lon: r.coords[0][1], label: res.start.label };
+    return res.start;
+  }
+  function renderZoneRes(res, r) {
+    const box = $('#zoneRes');
+    box.hidden = !(res.zone && r.zs);
+    if (box.hidden) return;
+    const z = r.zs;
+    const bus = z.type === 'bus' || z.type === 'gare';
+    $('#zrIco').innerHTML = poiDot(z.type === 'trailhead' ? 'pt' : z.type === 'parking' ? 'parking' : 'bus');
+    $('#zrName').textContent = z.label;
+    const meta = [];
+    if (z.name && ZONE_KIND_TXT[z.type]) meta.push(ZONE_KIND_TXT[z.type]);
+    if (z.drive != null) meta.push(fmtDur(z.drive / 60) + ' de route');
+    if (z.paths) meta.push(fmtKm(z.paths) + ' de sentiers autour');
+    $('#zrMeta').textContent = meta.join(' · ');
+    $('#zrGo').href = 'https://www.google.com/maps/dir/?api=1&destination=' + z.lat.toFixed(5) + ',' + z.lon.toFixed(5) + '&travelmode=' + (bus ? 'transit' : 'driving');
+    $('#zrGo').textContent = bus ? 'Y aller en bus' : 'Y aller';
+  }
+  // Chasse aux sommets : les sommets frôlés, dans l'ordre
+  function renderSumRes(res, r) {
+    const box = $('#sumRes');
+    const list = res.summits && r.summits ? r.summits : [];
+    box.hidden = !list.length;
+    if (!list.length) return;
+    box.innerHTML = '<span class="label">Sommets du parcours</span><ol>' + list.map(p => '<li><b>' + esc(p.name) + '</b><small>' +
+      (p.ele != null ? fmtM(p.ele) + ' · ' : '') + 'km ' + nf1.format(p.km) + '</small></li>').join('') + '</ol>';
+  }
+
+  // Où se fait le demi-tour d'un aller-retour : au point choisi, à un lieu nommé, ou au km et à l'altitude
+  const GENERIC_PT = /^Point (choisi|déplacé) sur la carte$/;
+  function turnName(res, r) {
+    const tp = res.outback && res.outback.turn;
+    if (tp) return GENERIC_PT.test(tp.label) ? '' : tp.label;
+    return (r.turn && r.turn.name) || '';
+  }
+  function turnChip(res, r) {
+    const tp = res.outback.turn;
+    if (tp) {
+      const miss = r.turn.off;
+      const nm = turnName(res, r);
+      if (miss <= 60) return ['ok', nm ? 'Demi-tour à ' + nm : 'Demi-tour au point choisi'];
+      return [miss <= 250 ? 'ok' : 'warn', 'Demi-tour à ' + fmtM(miss) + (nm ? ' de ' + nm : ' du point')];
+    }
+    if (r.turn.name) return ['ok', 'Demi-tour : ' + r.turn.name];
+    return ['', 'Demi-tour au km ' + nf1.format(r.half / 1000) + (r.turn.ele != null ? ' · ' + fmtM(r.turn.ele) : '')];
+  }
+  // Aller-retour : l'aller seul, pour compter une seule fois les passages délicats
+  const legOf = r => (r.outback && r.turnIdx > 0 ? r.coords.slice(0, r.turnIdx + 1) : r.coords);
 
   function renderTerrain(r, activity) {
     const t = r.terrain;
@@ -13470,7 +14838,7 @@ button.q-tag.act { background: var(--sign); color: var(--sign-ink); cursor: poin
     }
     items.push(['bat', 'Autonomie de la frontale' + NB + ': au moins <b>' + fmtDur(h + 1) + '</b> (ta sortie et une heure de marge), et une pile ou une batterie de rechange.']);
     if (mountain(res.activity)) {
-      const hz = Data.hazardsAlong(r.coords);
+      const hz = Data.hazardsAlong(legOf(r));
       items.push(hz.length ? ['warn', plural(hz.length, 'passage délicat', 'passages délicats') + ' sur ce tracé (voir « Sécurité ») : de nuit, choisis une autre boucle ou va doucement.']
         : ['ok', 'Aucun passage délicat repéré : des sentiers adaptés à la nuit.']);
     }
@@ -13507,10 +14875,11 @@ button.q-tag.act { background: var(--sign); color: var(--sign-ink); cursor: poin
     const t1 = t0 + outingHours(res, r) * 3600000;
     const late = Math.ceil((t1 + 60 * 60000) / (15 * 60000)) * 15 * 60000;
     const day = dayLabel(t0);
+    const tn = res.outback ? turnName(res, r) : '';
     const what = res.oneway ? 'un aller simple de ' + fmtKm(r.dist) + ' jusqu’à ' + res.oneway.end.label
-      : 'une boucle de ' + fmtKm(r.dist) + (r.hasEle ? ' et ' + fmtM(r.ascent) + ' de D+' : '');
+      : (res.outback ? 'un aller-retour de ' + fmtKm(r.dist) + (tn ? ' jusqu’à ' + tn : '') : 'une boucle de ' + fmtKm(r.dist)) + (r.hasEle ? ' et ' + fmtM(r.ascent) + ' de D+' : '');
     return 'Je pars ' + (ACT_VERB[res.activity] || 'en sortie') + ' ' + (day === 'aujourd’hui' ? '' : day + ' ') + 'à ' + clock(t0) +
-      (res.start.label ? ' depuis ' + res.start.label : '') + (res.night ? ', de nuit à la frontale' : '') + ' : ' + what + '. Retour prévu vers ' + clock(t1) + '.\n' +
+      (startOf(res, r).label ? ' depuis ' + startOf(res, r).label : '') + (res.night ? ', de nuit à la frontale' : '') + ' : ' + what + '. Retour prévu vers ' + clock(t1) + '.\n' +
       'Mon parcours : ' + shareInfo().url + '\n' +
       'Si tu n’as pas de nouvelles de moi à ' + clock(late) + ', appelle-moi.';
   }
@@ -13603,9 +14972,9 @@ button.q-tag.act { background: var(--sign); color: var(--sign-ink); cursor: poin
         const ev = new Date(t1).getHours() >= 12;
         const g = ev ? gh.evening : gh.morning;
         items.push(wxItem('cam', clock(g[0]) + '–' + clock(g[1]), 'heure dorée ' + (ev ? 'du soir' : 'du matin'), false));
-        renderGoldTip(res, r, t0, gh);
       }
     }
+    renderGoldTip(res, r, t0);
     renderWeekend(res, r, hours);
     $('#wxMain').innerHTML = items.join('');
     $('#wxAlerts').innerHTML = alerts.length ? alerts.map(a => '<li>' + esc(a) + '</li>').join('')
@@ -13613,23 +14982,64 @@ button.q-tag.act { background: var(--sign); color: var(--sign-ink); cursor: poin
     $('#wxCredit').hidden = !s;
   }
 
-  // Heure dorée : à quelle heure partir pour être au point de vue (ou au point haut) quand la lumière est belle
-  function renderGoldTip(res, r, t0, gh) {
+  // Soleil au sommet : à quelle heure partir pour être en haut au lever ou au coucher du soleil
+  function summitOf(res, r) {
+    const at = (d, name) => {
+      const p = r.profile.reduce((m, q) => (Math.abs(q[0] - d) < Math.abs(m[0] - d) ? q : m), r.profile[0]);
+      return { d: p[0], name, lat: p[2], lon: p[3], ele: p[1] };
+    };
+    if (res.outback && r.half) return at(r.half, turnName(res, r) || 'le demi-tour');
+    if (res.summits && r.summits && r.summits.length) {
+      const top = r.summits.reduce((m, p) => ((p.ele || 0) > (m.ele || 0) ? p : m), r.summits[0]);
+      return at(top.km * 1000, top.name || 'le sommet');
+    }
+    const vue = (r.pois || []).find(p => p.type === 'vue' && !p.ext);
+    if (vue) return at(vue.km * 1000, vue.named ? vue.name : 'le point de vue');
+    const top = (r.pois || []).filter(p => p.type === 'sommet' && !p.ext).sort((a, b) => (b.ele || 0) - (a.ele || 0))[0];
+    if (top) return at(top.km * 1000, top.named ? top.name : 'le sommet');
+    return at(highPoint(r)[0], 'le point haut');
+  }
+  function hoursTo(res, r, d) {
+    let asc = 0;
+    for (let i = 1; i < r.profile.length && r.profile[i][0] <= d; i++) asc += Math.max(0, r.profile[i][1] - r.profile[i - 1][1]);
+    const pace = res.duo ? res.duo.paceShared : S.pace[res.activity];
+    return (d / 1000 + asc / Core.EFFORT_M[res.kind]) / pace;
+  }
+  // Départ pour être en haut 15 min avant le lever, ou 30 min avant le coucher (la belle lumière) ; le jour choisi, sinon le lendemain
+  function sunPlans(res, r, t0) {
+    const at = summitOf(res, r);
+    const h = hoursTo(res, r, at.d);
+    const base = new Date(t0);
+    const out = [];
+    for (const kind of ['rise', 'set']) {
+      for (let k = 0; k < 2; k++) {
+        const day = new Date(base.getFullYear(), base.getMonth(), base.getDate() + k, 12);
+        const st = Data.sunTimes(day, at.lat, at.lon);
+        const ev = kind === 'rise' ? st.sunrise : st.sunset;
+        if (!ev) break;
+        const top = ev.getTime() - (kind === 'rise' ? 15 : 30) * 60000;
+        const dep = Math.floor((top - h * 3600000) / 300000) * 300000;
+        if (dep < Date.now() + 5 * 60000) continue;
+        out.push({ kind, dep, ev: ev.getTime(), top });
+        break;
+      }
+    }
+    return { at, h, plans: out };
+  }
+  function renderGoldTip(res, r, t0) {
     const box = $('#goldTip');
     box.hidden = true;
     if (res.lunch || !r.hasEle) return;
-    const vue = (r.pois || []).find(p => p.type === 'vue');
-    const hp = highPoint(r);
-    const at = vue ? { d: vue.km * 1000, name: vue.named ? vue.name : 'le point de vue' } : { d: hp[0], name: 'le point haut' };
-    let asc = 0;
-    for (let i = 1; i < r.profile.length && r.profile[i][0] <= at.d; i++) asc += Math.max(0, r.profile[i][1] - r.profile[i - 1][1]);
-    const pace = res.duo ? res.duo.paceShared : S.pace[res.activity];
-    const h = (at.d / 1000 + asc / Core.EFFORT_M[res.kind]) / pace;
-    const target = gh.evening[0] + 10 * 60000;
-    const dep = Math.round((target - h * 3600000) / 300000) * 300000;
-    if (dep < Date.now() + 5 * 60000 || Math.abs(dep - t0) < 10 * 60000) return;
-    box.innerHTML = '<span>Pour être à ' + esc(at.name) + ' (km ' + nf1.format(at.d / 1000) + ') pendant l’heure dorée, pars vers <b>' + clock(dep) + '</b>.</span>' +
-      '<button type="button" class="btn btn-line" data-when="' + dep + '">Partir à ' + clock(dep) + '</button>';
+    const sp = sunPlans(res, r, t0);
+    if (!sp.plans.length || sp.h < 0.25) return;
+    const when = ms => (dayLabel(ms) === dayLabel(t0) ? '' : dayLabel(ms) + ' ') + clock(ms);
+    box.innerHTML = '<span class="gt-txt"><b>Soleil au sommet</b> : ' + esc(sp.at.name) + ' (km ' + nf1.format(sp.at.d / 1000) +
+      (sp.at.ele != null && r.hasEle ? ', ' + fmtM(Math.round(sp.at.ele)) : '') + '), ≈ ' + fmtDur(sp.h) + ' depuis le départ.</span>' +
+      '<span class="gt-btns">' + sp.plans.map(p => '<button type="button" class="btn btn-line" data-when="' + p.dep + '" aria-pressed="' + (Math.abs(p.dep - t0) < 10 * 60000) + '">' +
+        '<i class="sun-ico ' + p.kind + '" aria-hidden="true"></i><span>' + (p.kind === 'rise' ? 'Lever' : 'Coucher') + ' ' + clock(p.ev) +
+        '<small>pars ' + when(p.dep) + '</small></span></button>').join('') + '</span>' +
+      '<span class="fine gt-note">' + (sp.plans.some(p => p.kind === 'rise') ? 'Lever : montée de nuit. ' : '') +
+      (sp.plans.some(p => p.kind === 'set') ? 'Coucher : descente à la frontale. ' : '') + 'Couvre-toi, il fait froid en haut.</span>';
     box.hidden = false;
   }
   $('#goldTip').addEventListener('click', e => {
@@ -13645,36 +15055,46 @@ button.q-tag.act { background: var(--sign); color: var(--sign-ink); cursor: poin
     toast('Départ réglé sur ' + dayLabel(ms) + ' ' + clock(ms) + '.');
   }
 
-  // Meilleur créneau du week-end avec la prévision déjà chargée
+  // Quand partir ? Les 5 prochains jours × matin / midi / après-midi / soir (de nuit : soir / nuit), avec la prévision déjà chargée
   const DAYN = ['Dim.', 'Lun.', 'Mar.', 'Mer.', 'Jeu.', 'Ven.', 'Sam.'];
   const DAYL = ['dimanche', 'lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi'];
   function renderWeekend(res, r, hours) {
     const box = $('#wkBox');
     box.hidden = true;
     if (res.lunch || res.wx.status !== 'ok') return;
-    const wins = Data.weekendWindows(res.wx.data, hours, R.selected + 1, res.start.lat, res.start.lon, Date.now());
+    const night = S.night;
+    const wins = Data.nextWindows(res.wx.data, hours, R.selected + 1, res.start.lat, res.start.lon, Date.now(), 5, night);
     if (!wins.length) return;
     const t0 = startMs();
-    // Grille samedi / dimanche × matin / midi / après-midi : météo et note de chaque créneau
-    const parts = ['matin', 'midi', 'après-midi'];
-    const days = [];
-    wins.forEach(w => { if (!days.includes(w.day)) days.push(w.day); });
+    const parts = night ? ['soir', 'nuit'] : ['matin', 'midi', 'après-midi', 'soir'];
+    const keys = [];
+    wins.forEach(w => { const k = new Date(w.t0).toDateString(); if (!keys.includes(k)) keys.push(k); });
+    const dayTxt = (w, long) => {
+      const l = dayLabel(w.t0);
+      if (l === 'aujourd’hui' || l === 'demain') return long ? l : (l === 'demain' ? 'Dem.' : 'Auj.');
+      return long ? DAYL[w.day] + ' ' + w.date : DAYN[w.day] + ' ' + w.date;
+    };
     const why = w => (w.why.length ? w.why.join(', ') : (w.s.kind === 'soleil' ? 'beau temps' : w.s.label.toLowerCase()));
+    const grid = $('#wkList');
+    grid.style.gridTemplateColumns = 'auto repeat(' + parts.length + ', minmax(0, 1fr))';
     let html = '<span></span>' + parts.map(p => '<span class="wk-col">' + cap(p) + '</span>').join('');
-    for (const d of days) {
-      html += '<span class="wk-day">' + DAYN[d] + '</span>';
+    for (const k of keys) {
+      const first = wins.find(w => new Date(w.t0).toDateString() === k);
+      html += '<span class="wk-day">' + dayTxt(first) + '</span>';
       for (const p of parts) {
-        const w = wins.find(x => x.day === d && x.part === p);
+        const w = wins.find(x => new Date(x.t0).toDateString() === k && x.part === p);
         html += w
           ? '<button type="button" data-t0="' + w.t0 + '" class="' + (w.best ? 'best' : '') + '" aria-current="' + (Math.abs(w.t0 - t0) < 60000) + '" aria-label="' +
-            DAYL[d] + ' ' + p + ' : ' + esc(why(w)) + ', ' + Math.max(0, w.score) + ' sur 100">' + wxIco(w.s.kind) + '<span class="wk-score">' + Math.max(0, w.score) + '</span></button>'
+            dayTxt(w, true) + ' ' + p + ' : ' + esc(why(w)) + ', ' + Math.max(0, w.score) + ' sur 100">' + wxIco(w.s.kind) + '<span class="wk-score">' + Math.max(0, w.score) + '</span></button>'
           : '<span class="wk-na" aria-hidden="true">–</span>';
       }
     }
-    $('#wkList').innerHTML = html;
+    grid.innerHTML = html;
     const cur = wins.find(w => Math.abs(w.t0 - t0) < 60000);
-    const show = cur || wins.find(w => w.best);
-    $('#wkWhy').textContent = show ? (show.best ? 'Meilleur créneau' : 'Créneau choisi') + ' : ' + DAYL[show.day] + ' ' + show.part + ', ' + why(show) + '.' : '';
+    const best = wins.find(w => w.best);
+    const show = cur || best;
+    $('#wkWhy').textContent = show ? (show === best ? 'Meilleur créneau' : 'Créneau choisi') + ' : ' + dayTxt(show, true) + ' ' + show.part + ' (départ ' + clock(show.t0) + '), ' + why(show) + '.' +
+      (cur && best && cur !== best ? ' Le meilleur : ' + dayTxt(best, true) + ' ' + best.part + '.' : '') : '';
     box.hidden = false;
   }
   $('#wkList').addEventListener('click', e => {
@@ -13690,7 +15110,7 @@ button.q-tag.act { background: var(--sign); color: var(--sign-ink); cursor: poin
     const show = !!(res && r && mountain(res.activity));
     box.hidden = !show;
     if (!show) return;
-    const hz = Data.hazardsAlong(r.coords);
+    const hz = Data.hazardsAlong(legOf(r));
     SAFE.hz = hz;
     const big = hz.filter(h => h.level >= 2).length;
     $('#safeCount').textContent = hz.length ? plural(hz.length, 'passage délicat', 'passages délicats') : '';
@@ -13778,6 +15198,47 @@ button.q-tag.act { background: var(--sign); color: var(--sign-ink); cursor: poin
       (water ? '' : '<li class="empty">Pas de point d’eau repéré : prévois ton eau.</li>');
   }
 
+  /* ---------- Ravitos : eau et ravitaillement sur les longues sorties ---------- */
+  function renderRavito() {
+    const res = R.results;
+    const r = current();
+    const box = $('#ravBox');
+    const hours = res && r ? outingHours(res, r) : 0;
+    const long = res && r && !res.lunch && (hours >= 1.75 || r.dist >= (res.kind === 'bike' ? 50000 : 15000));
+    box.hidden = !long || res.poi.status !== 'ok';
+    if (box.hidden) return;
+    const total = r.dist / 1000;
+    let pois = routePois().filter(p => !p.ext);
+    // aller-retour : chaque point d'eau sert à l'aller et au retour
+    if (res.outback) pois = pois.concat(pois.filter(p => p.km < total / 2 - 0.2).map(p => Object.assign({}, p, { km: total - p.km, back: true })));
+    const plan = Data.waterPlan(pois, total);
+    const s0 = res.wx && res.wx.status === 'ok' ? Data.summarizeWeather(res.wx.data, startMs(), startMs() + hours * 3600000, R.selected + 1) : null;
+    const hot = s0 && s0.available && Math.max(s0.tStart != null ? s0.tStart : -99, s0.tHigh != null ? s0.tHigh : -99) > 20;
+    const rate = hot ? 0.75 : 0.5;                                    // litres par heure, à adapter
+    const gapH = hours * plan.gap.km / total;
+    const carry = Math.max(0.5, Math.ceil(gapH * rate * 4) / 4);
+    $('#ravSum').textContent = plan.water.length ? plural(new Set(plan.water.map(k => k.toFixed(1))).size, 'point d’eau', 'points d’eau') : 'aucun point d’eau';
+    // frise : le parcours, les points d'eau, les ravitos et le plus long passage sans eau
+    const at = km => (100 * km / total).toFixed(2) + '%';
+    $('#ravBar').innerHTML = '<span class="rav-gap" style="left:' + at(plan.gap.from) + ';width:' + at(plan.gap.km) + '"></span>' +
+      plan.water.map(k => '<span class="rav-w" style="left:' + at(k) + '"></span>').join('') +
+      plan.food.map(p => '<span class="rav-f" style="left:' + at(p.km) + '"></span>').join('') +
+      '<span class="rav-end" style="left:0">0</span><span class="rav-end" style="left:100%">' + nf0.format(total) + ' km</span>';
+    const tip = [];
+    if (plan.gap.km >= 3) {
+      tip.push('Plus long passage sans eau : <b>' + fmtKm(plan.gap.km * 1000) + '</b> (km ' + nf1.format(plan.gap.from) + ' → ' + nf1.format(plan.gap.to) + '), ≈ ' + fmtDur(gapH) +
+        ' : emporte au moins <b>' + nf1.format(carry).replace(',0', '') + NB + 'L</b>' + (hot ? ' (il fera chaud)' : '') + '.');
+    } else tip.push('De l’eau souvent sur le parcours : une petite flasque suffit.');
+    if (hours >= 2) tip.push('Au-delà de 2 h, prévois de quoi manger régulièrement (barres, pâtes de fruits…), à adapter à toi.');
+    if (plan.springs.length && !plan.water.length) tip.push('Les sources ne sont pas garanties potables : à traiter ou à filtrer.');
+    $('#ravTip').innerHTML = tip.join(' ');
+    const rows = plan.water.map(k => ({ km: k, type: 'eau', name: 'Point d’eau potable' }))
+      .concat(plan.springs.map(p => ({ km: p.km, type: 'source', name: (p.named ? p.name : 'Source') + ' (à traiter)' })))
+      .concat(plan.food.map(p => ({ km: p.km, type: p.type, name: p.named ? p.name : POI[p.type].label })))
+      .sort((a, b) => a.km - b.km);
+    $('#ravList').innerHTML = rows.slice(0, 12).map(x => '<li><span class="km">km ' + nf1.format(x.km) + '</span>' + poiDot(x.type) + '<span class="nm">' + esc(x.name) + '</span></li>').join('');
+  }
+
   $('#poiList').addEventListener('click', e => {
     const b = e.target.closest('button[data-p]');
     if (!b) return;
@@ -13853,13 +15314,48 @@ button.q-tag.act { background: var(--sign); color: var(--sign-ink); cursor: poin
     }
     const P = r.profile;
     const total = P[P.length - 1][0];
-    const step = Math.min(3500, Math.max(900, total / 5.5));
+    const span = r.outback ? total / 2 : total;   // aller-retour : les flèches de l'aller seulement
+    const step = Math.min(3500, Math.max(900, span / 5.5));
     let j = 0;
-    for (let d = step * 0.5; d < total - step * 0.3; d += step) {
+    for (let d = step * 0.5; d < span - step * 0.3; d += step) {
       while (j < P.length - 3 && P[j][0] < d) j++;
       const p = P[j];
       const q = P[Math.min(P.length - 1, j + 2)];
       L.marker([p[2], p[3]], { icon: arrowIcon(bearing(p[2], p[3], q[2], q[3]), col), interactive: false, keyboard: false }).addTo(routeLayer);
+    }
+    // Zone de départ : le départ de chaque tracé ; celui du tracé choisi avec son nom
+    if (res.zone) {
+      const seenZs = new Set();
+      res.routes.forEach((x, i) => {
+        if (!x.zs || (seenZs.has(x.zs) && i !== R.selected)) return;
+        seenZs.add(x.zs);
+        if (i === R.selected) return;
+        L.marker([x.zs.lat, x.zs.lon], { icon: zoneIcon(x.zs), keyboard: false, title: x.zs.label, zIndexOffset: 600, opacity: 0.85 }).on('click', () => select(i)).addTo(routeLayer);
+      });
+      if (r.zs) {
+        L.marker([r.zs.lat, r.zs.lon], {
+          icon: startPin(r.zs.type, shortName(r.zs.label)),
+          keyboard: false, interactive: false, zIndexOffset: 900
+        }).addTo(routeLayer);
+      }
+    }
+    // Dessin : le trait d'origine, en pointillés
+    if (res.drawn && res.drawn.pts) {
+      L.polyline(res.drawn.pts, { color: '#17140A', weight: 3, opacity: 0.55, dashArray: '4 8', interactive: false }).addTo(routeLayer);
+      L.marker([r.coords[0][0], r.coords[0][1]], {
+        icon: startPin('dessin', 'Départ'),
+        keyboard: false, interactive: false, zIndexOffset: 900
+      }).addTo(routeLayer);
+    }
+    // Chasse aux sommets : les sommets frôlés
+    if (res.summits && r.summits) {
+      for (const p of r.summits) {
+        L.marker([p.lat, p.lon], { icon: poiIcon('sommet'), keyboard: false, title: p.name + (p.ele != null ? ' · ' + fmtM(p.ele) : ''), zIndexOffset: 650 }).addTo(routeLayer);
+      }
+    }
+    // Aller-retour : le demi-tour (le point choisi a déjà son repère)
+    if (r.outback && r.turn && !(res.outback && res.outback.turn)) {
+      L.marker([r.turn.lat, r.turn.lon], { icon: turnIcon(r.turn.name), interactive: false, keyboard: false, zIndexOffset: 850 }).addTo(routeLayer);
     }
     // Duo : extension trail en jaune et point de rendez-vous
     const st = res.duo && res.duo.ext[R.selected];
@@ -13883,7 +15379,7 @@ button.q-tag.act { background: var(--sign); color: var(--sign-ink); cursor: poin
     }
     // Passages exposés (T4 et plus)
     if (mountain(res.activity)) {
-      for (const h of Data.hazardsAlong(r.coords)) {
+      for (const h of Data.hazardsAlong(legOf(r))) {
         if (h.level < 2) continue;
         L.marker([h.lat, h.lon], {
           icon: L.divIcon({ className: 'hz-ico', html: '<span class="hz-dot hz-' + h.level + '">!</span>', iconSize: [22, 22], iconAnchor: [11, 11] }),
@@ -13892,6 +15388,16 @@ button.q-tag.act { background: var(--sign); color: var(--sign-ink); cursor: poin
       }
     }
   }
+
+  function turnIcon(name) {
+    return L.divIcon({
+      className: '',
+      html: '<div class="turn-pin"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 20V10a4 4 0 0 1 8 0v4"/><path d="m12.5 11 3.5 3.5 3.5-3.5"/></svg>' +
+        '<span class="tag">' + esc(name ? shortName(name) : 'Demi-tour') + '</span></div>',
+      iconSize: [28, 28], iconAnchor: [14, 14]
+    });
+  }
+  const shortName = n => (n.length > 26 ? n.slice(0, 25) + '…' : n);
 
   function fitSelected() {
     const r = current();
@@ -14172,7 +15678,8 @@ button.q-tag.act { background: var(--sign); color: var(--sign-ink); cursor: poin
     const i = R.selected;
     const r = res.routes[i];
     const a = ACT[res.activity];
-    const from = res.start.label || (nf4.format(res.start.lat) + ' N, ' + nf4.format(res.start.lon) + ' E');
+    const st = startOf(res, r);
+    const from = st.label || (nf4.format(st.lat) + ' N, ' + nf4.format(st.lon) + ' E');
     if (kind === 'brique') {
       const b = res.brique;
       const bkm = (Math.round(b.route.dist / 100) / 10).toFixed(1);
@@ -14214,6 +15721,18 @@ button.q-tag.act { background: var(--sign); color: var(--sign-ink); cursor: poin
           desc: 'Boucles D+ · ' + a.label + ' depuis ' + from + ' jusqu’à ' + res.oneway.end.label + (res.night ? ', de nuit' : ''),
           type: a.gpx
         }, wptsFor(r.pois || []))
+      };
+    }
+    if (res.outback) {
+      const tn = turnName(res, r);
+      const turnPt = r.turn ? [{ lat: r.turn.lat, lon: r.turn.lon, ele: r.turn.ele, sym: 'Flag, Red', name: 'Demi-tour ' + nf1.format(r.half / 1000) + ' km', desc: tn ? tn + ' · demi-tour' : 'Demi-tour : retour par le même chemin' }] : [];
+      return {
+        name: 'aller-retour-' + LETTERS[i] + '-' + km + 'km-' + r.ascent + 'm.gpx',
+        text: Core.toGPX(r, {
+          name: 'Aller-retour ' + LETTERS[i] + ' · ' + fmtKm(r.dist) + ' · ' + fmtM(r.ascent) + ' D+',
+          desc: 'Boucles D+ · ' + a.label + ' depuis ' + from + (tn ? ', demi-tour à ' + tn : '') + ', retour par le même chemin' + (res.night ? ', de nuit' : ''),
+          type: a.gpx
+        }, turnPt.concat(wptsFor(r.pois || [])))
       };
     }
     const prefix = res.duo ? 'duo-' + LETTERS[i] + '-' + res.activity : 'boucle-' + LETTERS[i];
@@ -14583,7 +16102,7 @@ button.q-tag.act { background: var(--sign); color: var(--sign-ink); cursor: poin
     return {
       id: newId(), t: Date.now(), src: res.saved === 'partage' ? 'partage' : 'gen', act: res.activity,
       name: res.name || (cap(a.label) + ' ' + fmtKm(r.dist) + ' · ' + fmtM(r.ascent) + ' D+'),
-      start: res.start.label || '', dist: Math.round(r.dist), ascent: r.ascent, maxEle: r.maxEle,
+      start: startOf(res, r).label || '', dist: Math.round(r.dist), ascent: r.ascent, maxEle: r.maxEle,
       z: Data.encodeTrack(r.coords), fav: false, done: [], u: Date.now()
     };
   }
@@ -16655,7 +18174,7 @@ button.q-tag.act { background: var(--sign); color: var(--sign-ink); cursor: poin
     $('#goalFormTitle').textContent = S.goal ? 'Modifier ta course' : 'Ta course';
     let html;
     if (!p) {
-      html = '<div class="goal-empty"><b>Une course en vue' + NB + '?</b><p>Indique sa date, sa distance et son D+' + NB + ': l’appli affiche le compte à rebours et te propose chaque semaine la sortie longue qui t’en rapproche, à créer en une touche.</p></div>';
+      html = '<div class="goal-empty"><b>Une course en vue' + NB + '?</b><p>Indique sa date, sa distance et son D+' + NB + ': l’appli affiche le compte à rebours et te propose chaque semaine ta semaine d’entraînement : la sortie longue qui t’en rapproche, des côtes et un footing, à créer en une touche.</p></div>';
     } else if (p.past) {
       html = '<div class="goal-empty"><b>' + esc(p.goal.name || 'Ta course') + ' est passée.</b><p>Bravo' + NB + '! Choisis ta prochaine course ci-dessous.</p></div>';
     } else {
@@ -16671,6 +18190,7 @@ button.q-tag.act { background: var(--sign); color: var(--sign-ink); cursor: poin
         (raceWeek ? '<p>' + (p.days ? 'Petites sorties faciles, repos la veille. Bonne course' + NB + '!' : 'C’est aujourd’hui' + NB + ': bonne course' + NB + '!') + '</p>'
           : '<p class="goal-big">' + nf1.format(w.km).replace(/,0$/, '') + NB + 'km' + (w.dp ? ' · ' + fmtM(w.dp) + (p.descent ? ' D+ et D−' : ' D+') : '') + '</p>' + (tips ? '<ul class="goal-tips">' + tips + '</ul>' : '') +
             '<button type="button" class="btn btn-primary" data-goal="go">Créer cette boucle' + ((w.tips || []).includes('nuit') ? ' de nuit' : '') + '</button>') + '</div>';
+      html += renderWeekPlan(p);
       if (p.short) html += '<p class="fine warn">' + frTxt('C’est court pour arriver au plus long (' + nf1.format(p.peak).replace(/,0$/, '') + NB + 'km) : vas-y progressivement, sans brûler les étapes.') + '</p>';
       const next = p.weeks.slice(1, 9);
       if (next.length) {
@@ -16690,6 +18210,7 @@ button.q-tag.act { background: var(--sign); color: var(--sign-ink); cursor: poin
     S.activity = act;
     S.mode = 'dist';
     S.one.on = false;
+    S.ar = false;
     if ((p.now.tips || []).includes('nuit')) S.night = true;
     S.values[act].dist = clamp(Math.round(p.now.km), A.dist.min, A.dist.max);
     S.values[act].dplus = clamp(Math.round(p.now.dp / A.dplus.step) * A.dplus.step, A.dplus.min, A.dplus.max);
@@ -16705,6 +18226,8 @@ button.q-tag.act { background: var(--sign); color: var(--sign-ink); cursor: poin
   $('#goalClose').addEventListener('click', closeGoal);
   $('#goalPlan').addEventListener('click', e => {
     if (e.target.closest('[data-goal="go"]')) { goalGo(); return; }
+    const wk = e.target.closest('[data-week]');
+    if (wk) { weekGo(wk.dataset.week); return; }
     if (e.target.closest('[data-goal="kit-def"]') && S.goal) { S.goal.kit = Objectif.kitFor(S.goal); save(); renderGoal(); return; }
     const d = e.target.closest('[data-kitdel]');
     if (d && S.goal) { S.goal.kit.splice(+d.dataset.kitdel, 1); save(); renderGoal(); }
@@ -16754,6 +18277,248 @@ button.q-tag.act { background: var(--sign); color: var(--sign-ink); cursor: poin
     const st = $('#raceStart').value;
     openGoal({ name: String(R.race.name || '').slice(0, 60), date: /^\d{4}-\d{2}-\d{2}/.test(st) ? st.slice(0, 10) : '', km: Math.round(R.race.an.dist / 100) / 10, dp: Math.round(R.race.an.ascent || 0), dm: Math.round(R.race.an.descent || 0) });
   });
+
+  /* ---------- Séance de côtes : une côte régulière près du départ, et la séance prête à suivre ---------- */
+  const HILL = { res: null, sel: 0, from: null, reps: {}, err: '' };
+  const HILL_TXT = {
+    courtes: '8 à 10 montées de 150 à 350 m, vers 10 % : la puissance et la foulée.',
+    longues: '4 à 6 montées de 450 m à 1,2 km, vers 8 % : l’endurance en montée.'
+  };
+  const HILL_REPS = { courtes: [4, 16], longues: [2, 10] };
+  const hillAct = () => (S.activity === 'course' ? 'course' : 'trail');   // à pied ; la rando cherche comme le trail
+  const hillKey = () => [S.start.lat, S.start.lon, S.hillType, hillAct()].join('|');
+  const hillFresh = () => !!(HILL.res && HILL.res.key === hillKey());
+  function openHills(type) {
+    closeFloating();
+    if (type && HILLS_OK(type)) { S.hillType = type; save(); }
+    if (R.view !== 'hills') HILL.from = R.view;
+    showView('hills');
+    setCollapsed(false);
+    renderHills();
+    drawHills(true);
+  }
+  const HILLS_OK = t => t === 'courtes' || t === 'longues';
+  function closeHills() {
+    let back = HILL.from || (R.results ? 'results' : 'form');
+    HILL.from = null;
+    if (back === 'hills' || back === 'race' || back === 'account' || back === 'quest') back = R.results ? 'results' : 'form';
+    if (back === 'results' && !R.results) back = 'form';
+    showView(back);
+    if (R.results && (back === 'results' || back === 'form')) { drawRoutes(); drawPOIs(); if (back === 'results') fitSelected(); }
+    if (back === 'goal') { renderForme(); renderGoal(); }
+    else if (back === 'mine') renderMine();
+  }
+  // Part de bitume sur la montée : sur route, sur chemin, ou les deux
+  function hillSurface(h) {
+    let paved = 0, tot = 0;
+    for (let i = 1; i < h.climb.length; i++) {
+      const d = Core._internal.hav(h.climb[i - 1], h.climb[i]);
+      tot += d;
+      if (h.climb[i][3] === 0) paved += d;
+    }
+    const f = tot ? paved / tot : 0;
+    return f >= 0.6 ? 'sur route' : f <= 0.25 ? 'sur chemin' : 'route et chemin';
+  }
+  function hillSes(i) {
+    const h = HILL.res.hills[i];
+    const reps = HILL.reps[i] || h.reps;
+    return reps === h.reps ? h : Core.hillSession(h, reps);
+  }
+  function hillCard(h, i) {
+    const res = HILL.res;
+    const sel = i === HILL.sel;
+    const pct = Math.round(h.grade * 100);
+    const ramp = Math.min(1, h.grade / 0.2);
+    let html = '<article class="hill-card' + (sel ? ' sel' : '') + '" style="--c:' + COLORS[i] + '">' +
+      '<button type="button" class="hill-top" data-hsel="' + i + '" aria-expanded="' + sel + '"><span class="hill-n">' + (i + 1) + '</span>' +
+      '<span class="hill-main"><b>' + fmtM(h.len) + ' à ' + pct + NB + '%</b><small>+' + fmtM(h.up) + ' · ' + (h.warm < 60 ? 'juste au départ' : 'à ' + fmtKm(h.warm) + ' du départ') + ' · ' + hillSurface(h) + '</small></span>' +
+      '<svg class="hill-ramp" aria-hidden="true" viewBox="0 0 44 24"><path d="M2 22H42V' + (22 - 20 * ramp).toFixed(1) + 'Z"/></svg></button>';
+    if (sel) {
+      const ses = hillSes(i);
+      // allure de course à pied (pas celle du trail en montagne, qui compte la marche) ; en côte, on monte bien plus vite qu'en endurance
+      const pace = S.pace.course;
+      const k = res.type === 'longues' ? 1.5 : 1.7;
+      const repMin = 60 * (h.len / 1000 + h.up / Core.EFFORT_M.foot) / (pace * k);
+      const totH = 2 * h.warm / 1000 / pace + ses.reps * (repMin / 60 + h.len / 1000 / (pace * 0.9));   // descente au trot
+      const sec = Math.round(repMin * 60 / 5) * 5;                         // à 5 s près : 1 min 45, 4 min 50…
+      const rep = sec < 90 ? sec + NB + 's' : Math.floor(sec / 60) + NB + 'min' + (sec % 60 ? ' ' + String(sec % 60).padStart(2, '0') : '');
+      html += '<div class="hill-body"><ol class="hill-steps">' +
+        '<li><span class="hs-k">Échauffement</span><span>' + (h.warm < 60 ? '10 à 15 min de footing autour du départ : la côte est juste là' : '<b>' + fmtKm(h.warm) + '</b> en footing jusqu’au pied de la côte') + '</span></li>' +
+        '<li><span class="hs-k">Côtes</span><span><b>' + ses.reps + ' × ' + fmtM(h.len) + '</b> en montée, ≈ ' + rep + ' chacune, puis retour au pied en trottinant</span></li>' +
+        '<li><span class="hs-k">Retour</span><span>' + (h.warm < 60 ? 'quelques minutes au calme' : '<b>' + fmtKm(h.warm) + '</b> au calme') + '</span></li></ol>' +
+        '<div class="pause-row hill-reps"><span class="pr-txt"><span class="label">Montées</span><small>' + (res.type === 'longues' ? 'de 4 à 6 conseillées' : 'de 8 à 10 conseillées') + '</small></span>' +
+        '<div class="mini-stepper"><button type="button" class="mini-step" data-hreps="-1" aria-label="Une montée de moins">−</button><output>' + ses.reps + '</output>' +
+        '<button type="button" class="mini-step" data-hreps="1" aria-label="Une montée de plus">+</button></div></div>' +
+        '<p class="hill-tot">Total ≈ <b>' + fmtKm(ses.dist) + '</b> · +' + fmtM(Math.round(ses.ascent)) + ' · ≈ ' + fmtDur(totH) + '</p>' +
+        '<button type="button" class="btn btn-primary" data-hgpx="' + i + '">GPX de la séance</button></div>';
+    }
+    return html + '</article>';
+  }
+  function renderHills() {
+    setRadio('hilltype', S.hillType);
+    $('#hillTypeTxt').textContent = HILL_TXT[S.hillType];
+    $('#hillsTitle').textContent = 'Autour de ' + (S.start.label || 'ton départ');
+    const fresh = hillFresh();
+    $('#hillGo').textContent = fresh ? 'Chercher à nouveau' : 'Trouver 3 côtes près du départ';
+    $('#hillGo').disabled = !!R.running;
+    let html;
+    if (HILL.err) html = '<p class="hill-empty">' + esc(HILL.err) + '</p>';
+    else if (!HILL.res) html = '<p class="hill-empty">L’appli cherche, à moins de 2,5 km de ton départ, des côtes bien régulières : sans replat ni contre-pente. Déplace le départ sur la carte pour chercher ailleurs.</p>';
+    else if (!fresh) html = '<p class="hill-empty">Le départ ou le type de côtes a changé : relance la recherche.</p>';
+    else html = HILL.res.hills.map(hillCard).join('');
+    $('#hillList').innerHTML = frTxt(html);
+  }
+  function drawHills(fit) {
+    hillLayer.clearLayers();
+    if (R.view !== 'hills' || !hillFresh()) return;
+    const hills = HILL.res.hills;
+    const order = hills.map((h, i) => i).sort((a, b) => (a === HILL.sel) - (b === HILL.sel));   // la côte choisie par-dessus
+    for (const i of order) {
+      const h = hills[i];
+      const sel = i === HILL.sel;
+      const ll = h.climb.map(p => [p[0], p[1]]);
+      if (sel && h.warmPts.length > 1) L.polyline(h.warmPts.map(p => [p[0], p[1]]), { color: '#17140A', weight: 3, opacity: 0.6, dashArray: '2 7', interactive: false }).addTo(hillLayer);
+      L.polyline(ll, { color: '#FFFFFF', weight: sel ? 11 : 8, opacity: 0.9, interactive: false }).addTo(hillLayer);
+      L.polyline(ll, { color: COLORS[i], weight: sel ? 7 : 5, opacity: sel ? 1 : 0.7 }).on('click', () => selectHill(i)).addTo(hillLayer);
+      L.marker([h.bottom[0], h.bottom[1]], {
+        icon: L.divIcon({ className: '', html: '<div class="hill-pin' + (sel ? ' sel' : '') + '" style="--c:' + COLORS[i] + '">' + (i + 1) + '</div>', iconSize: [28, 28], iconAnchor: [14, 14] }),
+        keyboard: false, title: 'Côte ' + (i + 1)
+      }).on('click', () => selectHill(i)).addTo(hillLayer);
+      if (sel) L.marker([h.top[0], h.top[1]], { icon: L.divIcon({ className: '', html: '<div class="hill-flag">Haut</div>', iconSize: [44, 22], iconAnchor: [22, 28] }), interactive: false }).addTo(hillLayer);
+    }
+    if (fit) {
+      const b = L.latLngBounds([[S.start.lat, S.start.lon]]);
+      hills.forEach(h => h.climb.forEach(p => b.extend([p[0], p[1]])));
+      map.fitBounds(b.pad(0.12), Object.assign(mapPadding(), { animate: !reduceMotion }));
+    }
+  }
+  function selectHill(i) {
+    if (!hillFresh() || !HILL.res.hills[i]) return;
+    HILL.sel = i;
+    renderHills();
+    drawHills(false);
+    const h = HILL.res.hills[i];
+    const b = L.latLngBounds(h.climb.map(p => [p[0], p[1]]));
+    h.warmPts.forEach(p => b.extend([p[0], p[1]]));
+    map.fitBounds(b.pad(0.2), Object.assign(mapPadding(), { animate: !reduceMotion, maxZoom: 16 }));
+  }
+  async function findHillsRun() {
+    if (R.running) return;
+    const act = hillAct();
+    const type = S.hillType;
+    const ctl = new AbortController();
+    R.running = ctl;
+    HILL.err = '';
+    setBusy(true);
+    $('#hillGo').disabled = true;
+    $('#progressText').textContent = 'Recherche des côtes autour du départ…';
+    hillLayer.clearLayers();
+    map.fitBounds(boundsAround(S.start.lat, S.start.lon, 2700), Object.assign(mapPadding(), { animate: !reduceMotion }));
+    if (!desktop()) setCollapsed(true);
+    try {
+      const res = await Core.findHills({ start: [S.start.lat, S.start.lon], kind: 'foot', type, radius: 2500 }, engineFor(act, false), { signal: ctl.signal, onProgress: setProgress });
+      HILL.res = Object.assign(res, { key: [S.start.lat, S.start.lon, type, act].join('|'), act, type, start: Object.assign({}, S.start) });
+      HILL.sel = 0;
+      HILL.reps = {};
+    } catch (e) {
+      if (!(e && e.kind === 'abort')) HILL.err = errorMessage(e);
+    } finally {
+      if (R.running === ctl) R.running = null;
+      setBusy(false);
+      if (R.view === 'hills') { setCollapsed(false); renderHills(); drawHills(true); }
+    }
+  }
+  function hillGpx(i) {
+    const res = HILL.res;
+    const h = res.hills[i];
+    const ses = hillSes(i);
+    const pct = Math.round(h.grade * 100);
+    const name = 'Côtes · ' + ses.reps + ' × ' + h.len + ' m à ' + pct + ' %';
+    const wpts = [
+      { lat: h.bottom[0], lon: h.bottom[1], ele: h.bottom[2], name: 'Pied de la côte', desc: ses.reps + ' montées de ' + h.len + ' m, retour au pied en trottinant', sym: 'Flag, Blue' },
+      { lat: h.top[0], lon: h.top[1], ele: h.top[2], name: 'Haut de la côte', desc: 'Demi-tour : redescends en trottinant', sym: 'Summit' }
+    ];
+    download({
+      name: 'cotes-' + ses.reps + 'x' + h.len + 'm.gpx', msg: 'GPX de la séance prêt',
+      text: Core.toGPX(ses, { name, desc: 'Boucles D+ · séance de côtes depuis ' + (res.start.label || 'ton départ'), type: ACT[res.act].gpx }, wpts)
+    });
+  }
+  $('#hillRow').addEventListener('click', () => openHills());
+  $('#hillsClose').addEventListener('click', closeHills);
+  $('#hillGo').addEventListener('click', findHillsRun);
+  $('#hillTypeSeg').addEventListener('change', e => {
+    if (!e.target.matches('input[name="hilltype"]')) return;
+    S.hillType = e.target.value;
+    HILL.err = '';
+    save();
+    renderHills();
+    drawHills(false);
+  });
+  $('#hillList').addEventListener('click', e => {
+    const t = e.target.closest('[data-hsel]');
+    if (t) { selectHill(+t.dataset.hsel === HILL.sel ? HILL.sel : +t.dataset.hsel); return; }
+    const r = e.target.closest('[data-hreps]');
+    if (r && hillFresh()) {
+      const h = HILL.res.hills[HILL.sel];
+      const lim = HILL_REPS[HILL.res.type];
+      HILL.reps[HILL.sel] = clamp((HILL.reps[HILL.sel] || h.reps) + +r.dataset.hreps, lim[0], lim[1]);
+      renderHills();
+      return;
+    }
+    const g = e.target.closest('[data-hgpx]');
+    if (g && hillFresh()) hillGpx(+g.dataset.hgpx);
+  });
+
+  /* ---------- Ma semaine en un clic : la sortie longue de l'objectif, des côtes et un footing, selon la forme ---------- */
+  function weekSessions(p, f) {
+    const g = p.goal;
+    const w = p.now;
+    const trailish = g.km >= 25 || g.dp / Math.max(1, g.km) >= 25;
+    const tired = f.state === 'haut';
+    const out = [];
+    if (w.kind === 'montee' || w.kind === 'pic') {
+      if (!tired) out.push({ k: trailish ? 'hills-longues' : 'hills-courtes', t: trailish ? 'Côtes longues' : 'Côtes courtes', s: (trailish ? '4 à 6 × 500 m à 1 km vers 8 %' : '8 à 10 × 200 m vers 10 %') + ', près de ton départ', b: 'Trouver' });
+      out.push({ k: 'easy-' + (tired ? 30 : g.km > 21 ? 50 : 40), t: tired ? 'Footing très facile' : 'Footing facile', s: (tired ? 30 : g.km > 21 ? 50 : 40) + ' min presque à plat : tu dois pouvoir parler en courant', b: 'Créer' });
+    } else if (w.kind === 'leger') {
+      out.push({ k: 'easy-35', t: 'Footing facile', s: '35 min presque à plat : semaine plus légère, pas de côtes', b: 'Créer' });
+    } else if (w.kind === 'affutage') {
+      out.push({ k: 'easy-30', t: 'Footing avec accélérations', s: '30 min facile, avec 4 accélérations de 20 s à la fin', b: 'Créer' });
+    } else {
+      out.push({ k: 'easy-20', t: 'Footing de déblocage', s: '20 min tranquille, deux jours avant la course', b: 'Créer' });
+    }
+    out.push({ k: 'rest', t: 'Repos', s: w.kind === 'course' ? 'La veille de la course, et le lendemain.' : '2 jours au moins, dont la veille de la sortie longue.' });
+    return out;
+  }
+  function renderWeekPlan(p) {
+    const f = goalForme();
+    const items = weekSessions(p, f);
+    const night = (p.now.tips || []).includes('nuit');
+    return '<div class="my-week"><div class="block-head"><span class="label">Ma semaine en un clic</span><span class="fine">avec la sortie longue</span></div><ul class="wk-sessions">' +
+      items.map(x => '<li class="' + (x.k === 'rest' ? 'rest' : '') + '"><span class="ws-ico ' + x.k.split('-')[0] + '" aria-hidden="true"></span><span class="ws-txt"><b>' + esc(x.t) + '</b><small>' + esc(x.s) + '</small></span>' +
+        (x.b ? '<button type="button" class="btn btn-line" data-week="' + x.k + '">' + x.b + '</button>' : '') + '</li>').join('') + '</ul>' +
+      (f.state === 'haut' ? '<p class="fine warn">Charge en forte hausse : pas de côtes cette semaine, lève le pied.</p>' : f.state === 'monte' ? '<p class="fine">Ça monte vite : garde bien tes jours de repos.</p>' : '') +
+      (night ? '<p class="fine">Fais au moins une sortie de nuit, à la frontale.</p>' : '') + '</div>';
+  }
+  function weekGo(k) {
+    if (k.startsWith('hills-')) { openHills(k.slice(6)); return; }
+    if (!k.startsWith('easy-')) return;
+    const min = +k.slice(5);
+    const act = 'course';                                   // un footing : course à pied, chemins faciles
+    const A = ACT[act];
+    S.activity = act;
+    S.mode = 'time';
+    S.one.on = false;
+    S.ar = false;
+    S.summits = false;
+    S.values[act].time = clamp(Math.round(min / A.time.step) * A.time.step, A.time.min, A.time.max);
+    S.values[act].dplus = clamp(Math.round(min * 1.5 / A.dplus.step) * A.dplus.step, A.dplus.min, A.dplus.max);   // presque plat
+    renderForm();
+    renderEnd();
+    save();
+    GOAL.from = null;
+    showView('form');
+    run(false);
+  }
 
   function applyGame(g) {
     Q = Game.normalize(g.data);
@@ -17155,7 +18920,7 @@ button.q-tag.act { background: var(--sign); color: var(--sign-ink); cursor: poin
     const r = current();
     const name = res.name || (cap(ACT[res.activity].label) + ' ' + fmtKm(r.dist) + ' · ' + fmtM(r.ascent) + ' D+');
     const url = location.href.split('#')[0] + '#b=' + Data.encodeTrack(r.coords) + '&a=' + res.activity + '&n=' + encodeURIComponent(name) +
-      (res.start.label ? '&s=' + encodeURIComponent(res.start.label) : '');
+      (startOf(res, r).label ? '&s=' + encodeURIComponent(startOf(res, r).label) : '');
     return { name, url };
   }
   $('#linkBtn').addEventListener('click', async () => {
@@ -17341,6 +19106,146 @@ button.q-tag.act { background: var(--sign); color: var(--sign-ink); cursor: poin
     if (thCtl) thCtl.abort();
     requestAnimationFrame(updatePeek);
   }
+  /* ---------- Zone de départ : le meilleur départ dans un cercle ---------- */
+
+  function renderZone() {
+    const z = S.zone;
+    $('#zoneBox').hidden = S.one.on;
+    $('#zoneOn').checked = z.on;
+    $('#zoneOpts').hidden = !z.on;
+    $('#zoneR').value = z.r;
+    $('#zoneRTxt').textContent = nfShort.format(z.r / 1000) + NB + 'km';
+    setRadio('ztype', z.types);
+    setRadio('zdrive', String(z.drive));
+    $('#zoneDriveBox').hidden = z.types === 'bus';
+    $('#zoneHome').textContent = S.home ? 'Chez toi : ' + (S.home.label || coordLabel()) + '.' : 'Chez toi : pas encore réglé.';
+    $('#thBtn').hidden = zoneUsable();
+    document.querySelector('.start-row .label').textContent = zoneUsable() ? 'Centre de la zone' : 'Départ';
+    const on = zoneUsable() && R.view !== 'race';
+    // le repère du départ devient le centre de la zone
+    const tag = startMarker.getElement() && startMarker.getElement().querySelector('.tag');
+    if (tag) tag.textContent = zoneUsable() ? 'Zone' : 'Départ';
+    zoneCircle.setLatLng([S.start.lat, S.start.lon]).setRadius(z.r);
+    if (on && !map.hasLayer(zoneCircle)) zoneCircle.addTo(map);
+    if (!on && map.hasLayer(zoneCircle)) { zoneCircle.remove(); zoneLayer.clearLayers(); }
+  }
+  // chez toi : le temps de route se compte depuis ce point
+  function setHome(lat, lon, label) {
+    S.home = { lat: +lat.toFixed(5), lon: +lon.toFixed(5), label: label || '' };
+    closePicker();
+    save();
+    renderZone();
+    zoneMoved();
+    toast('Chez toi : ' + (label || 'point enregistré') + '.');
+  }
+  // Départs possibles dans le cercle (gardés tant que rien ne change) : { cands, all, dropped, noDrive }
+  async function zoneCandidates(kind, signal) {
+    const z = S.zone;
+    const foot = kind === 'foot';
+    const key = [S.start.lat, S.start.lon, z.r, z.types, foot, z.drive, S.home ? S.home.lat + ',' + S.home.lon : ''].join('|');
+    if (ZONE_MEMO && ZONE_MEMO.key === key) return ZONE_MEMO.v;
+    const data = await Data.overpass(Data.zoneQuery(S.start.lat, S.start.lon, z.r, z.types, foot), signal);
+    const limit = z.drive && z.types !== 'bus' && S.home ? z.drive : 0;
+    const got = Data.zoneStarts(data.elements, [S.start.lat, S.start.lon], z.r, { paths: foot, max: limit ? 12 : 5 });
+    let cands = got.picked;
+    let dropped = 0;
+    let noDrive = false;
+    if (S.home && z.types !== 'bus') {
+      const cars = cands.filter(c => c.type === 'parking' || c.type === 'trailhead');
+      try {
+        const mins = await Data.driveTimes(S.home, cars, signal);
+        cars.forEach((c, i) => { c.drive = mins[i]; });
+      } catch (e) {
+        if (signal && signal.aborted) throw e;
+        noDrive = true;
+      }
+      if (limit && !noDrive) {
+        const ok = cands.filter(c => c.drive == null ? (c.type === 'bus' || c.type === 'gare') : c.drive <= limit);
+        dropped = cands.length - ok.length;
+        cands = ok;
+      }
+    }
+    const v = { cands: cands.slice(0, 5), all: got.all, dropped, noDrive };
+    ZONE_MEMO = { key, v };
+    return v;
+  }
+  // Aperçu sur la carte : les départs que l'appli essaiera
+  async function zonePreview() {
+    if (!zoneUsable() || R.view === 'results' || R.running) return;
+    if (zoneCtl) zoneCtl.abort();
+    zoneCtl = new AbortController();
+    const ctl = zoneCtl;
+    const tt = ZONE_TYPE_TXT[S.zone.types];
+    $('#zoneInfo').textContent = 'Recherche des ' + tt[1] + ' dans le cercle…';
+    try {
+      const v = await zoneCandidates(ACT[S.activity].kind, ctl.signal);
+      if (ctl.signal.aborted) return;
+      zoneLayer.clearLayers();
+      for (const c of v.all) {
+        if (v.cands.includes(c)) continue;
+        L.circleMarker([c.lat, c.lon], { radius: 3, color: '#2E3B42', weight: 1, fillColor: '#FFFFFF', fillOpacity: 0.9, interactive: false }).addTo(zoneLayer);
+      }
+      v.cands.forEach(c => L.marker([c.lat, c.lon], { icon: zoneIcon(c), keyboard: false, interactive: false, zIndexOffset: 500 }).addTo(zoneLayer));
+      const n = v.all.length;
+      let txt = n ? plural(n, tt[0], tt[1]) + ' dans le cercle · ' + (v.cands.length > 1 ? 'les ' + v.cands.length + ' mieux placés seront essayés.' : v.cands.length ? '1 sera essayé.' : 'aucun ne convient.')
+        : 'Aucun ' + tt[0] + ' dans le cercle : agrandis-le ou déplace-le.';
+      if (v.dropped) txt += ' ' + plural(v.dropped, 'écarté', 'écartés') + ' : plus de ' + S.zone.drive + ' min de route.';
+      if (v.noDrive) txt += ' Temps de route indisponible pour le moment.';
+      $('#zoneInfo').textContent = txt;
+    } catch (e) {
+      if (!ctl.signal.aborted) $('#zoneInfo').textContent = 'Recherche indisponible pour le moment : réessaie dans un instant.';
+    }
+  }
+  function zoneMoved() {
+    renderZone();
+    clearTimeout(zoneTimer);
+    if (zoneUsable()) zoneTimer = setTimeout(zonePreview, 700);
+  }
+  $('#zoneOn').addEventListener('change', () => {
+    S.zone.on = $('#zoneOn').checked;
+    if (S.zone.on) { S.duo.on = false; S.brique.on = false; closeTrailheads(); }
+    save();
+    renderForm();
+    markStale();
+    zoneMoved();
+    if (S.zone.on) {
+      const b = L.latLng(S.start.lat, S.start.lon).toBounds(S.zone.r * 2.4);
+      map.fitBounds(b, Object.assign(mapPadding(), { animate: !reduceMotion }));
+    }
+    requestAnimationFrame(updatePeek);
+  });
+  $('#zoneR').addEventListener('input', () => {
+    S.zone.r = +$('#zoneR').value;
+    $('#zoneRTxt').textContent = nfShort.format(S.zone.r / 1000) + NB + 'km';
+    zoneCircle.setRadius(S.zone.r);
+    save();
+    markStale();
+    zoneMoved();
+  });
+  $$('input[name="ztype"]').forEach(r => r.addEventListener('change', () => {
+    if (!r.checked) return;
+    S.zone.types = r.value;
+    save();
+    markStale();
+    zoneMoved();
+  }));
+  $$('input[name="zdrive"]').forEach(r => r.addEventListener('change', () => {
+    if (!r.checked) return;
+    S.zone.drive = +r.value;
+    save();
+    markStale();
+    if (S.zone.drive && !S.home) toast('Dis à l’appli où tu habites : « Ma position » ou « Sur la carte ».');
+    zoneMoved();
+  }));
+  $('#homeLoc').addEventListener('click', () => {
+    if (!('geolocation' in navigator)) { toast('Localisation indisponible sur cet appareil.'); return; }
+    toast('Recherche de ta position…');
+    navigator.geolocation.getCurrentPosition(pos => setHome(pos.coords.latitude, pos.coords.longitude, 'Ma position'),
+      err => toast(err && err.code === 1 ? 'Autorise la localisation, ou choisis « Sur la carte ».' : 'Position introuvable pour le moment.'),
+      { enableHighAccuracy: false, timeout: 12000, maximumAge: 300000 });
+  });
+  $('#homeMap').addEventListener('click', () => openPicker('home'));
+
   $('#thBtn').addEventListener('click', loadTrailheads);
   $('#thClose').addEventListener('click', closeTrailheads);
   $('#thList').addEventListener('click', e => {
@@ -17466,6 +19371,7 @@ button.q-tag.act { background: var(--sign); color: var(--sign-ink); cursor: poin
 
   /* ---------- Vues et feuille ---------- */
   function showView(v) {
+    if (DRAW && DRAW.on) setDrawing(false);
     R.view = v;
     // En analyse de course, le départ des boucles et le point de passage n'ont pas de sens sur la carte
     if (v === 'race') {
@@ -17475,6 +19381,11 @@ button.q-tag.act { background: var(--sign); color: var(--sign-ink); cursor: poin
       if (!map.hasLayer(startMarker)) startMarker.addTo(map);
       renderVia();
     }
+    // tracés d'une zone ou d'un dessin : chaque tracé a son propre départ
+    if (v === 'results' && R.results && (R.results.zone || R.results.drawn)) startMarker.remove();
+    if (v === 'hills' || v === 'race' || v === 'results') zoneLayer.clearLayers();
+    renderZone();
+    if (v === 'form' && zoneUsable()) zoneMoved();
     if (v !== 'form') closeTrailheads();
     $('#viewForm').hidden = v !== 'form';
     $('#viewResults').hidden = v !== 'results';
@@ -17483,12 +19394,15 @@ button.q-tag.act { background: var(--sign); color: var(--sign-ink); cursor: poin
     $('#viewAccount').hidden = v !== 'account';
     $('#viewQuest').hidden = v !== 'quest';
     $('#viewGoal').hidden = v !== 'goal';
+    $('#viewHills').hidden = v !== 'hills';
+    if (v !== 'hills') hillLayer.clearLayers();
     $('#accountBtn').setAttribute('aria-expanded', String(v === 'account'));
     $('#questBtn').setAttribute('aria-expanded', String(v === 'quest'));
     $('#app').classList.toggle('questing', v === 'quest');
     $('#backBtn').hidden = !(v === 'form' && R.results);
+    if (R.results) $('#backBtn').textContent = R.results.outback ? 'Revoir les allers-retours' : R.results.oneway || R.results.drawn ? 'Revoir les trajets' : 'Revoir les boucles';
     $('#sheetScroll').scrollTop = 0;
-    if (v === 'race') { routeLayer.clearLayers(); poiLayer.clearLayers(); }
+    if (v === 'race' || v === 'hills') { routeLayer.clearLayers(); poiLayer.clearLayers(); hoverDot.remove(); }
     if (v === 'results') requestAnimationFrame(() => drawProfile(-1, 'results'));
     requestAnimationFrame(updatePeek);
   }
@@ -17500,7 +19414,7 @@ button.q-tag.act { background: var(--sign); color: var(--sign-ink); cursor: poin
     const sheet = $('#sheet');
     const scroll = $('#sheetScroll');
     const anchor = R.view === 'results' ? $('#tabs') : R.view === 'race' ? $('#raceHead') : R.view === 'mine' ? $('#mineHead')
-      : R.view === 'account' ? $('#accountHead') : R.view === 'quest' ? $('#questHead') : $('.start-row');
+      : R.view === 'account' ? $('#accountHead') : R.view === 'quest' ? $('#questHead') : R.view === 'hills' ? $('#hillsHead') : $('.start-row');
     if (!anchor || !anchor.offsetParent) return;
     const top = anchor.getBoundingClientRect().bottom - sheet.getBoundingClientRect().top + scroll.scrollTop;
     sheet.style.setProperty('--peek', Math.round(top + 14) + 'px');
@@ -17574,7 +19488,8 @@ button.q-tag.act { background: var(--sign); color: var(--sign-ink); cursor: poin
     if (!b) return;
     const d = searchData[+b.dataset.i];
     if (!d) return;
-    if (R.picking === 'end') setEnd(+d.lat, +d.lon, placeName(d));
+    if (R.picking === 'home') setHome(+d.lat, +d.lon, placeName(d));
+    else if (R.picking === 'end') setEnd(+d.lat, +d.lon, placeName(d));
     else if (R.picking) setVia(+d.lat, +d.lon, placeName(d), null);
     else setStart(+d.lat, +d.lon, placeName(d));
     map.setView([+d.lat, +d.lon], 14, { animate: !reduceMotion });
@@ -17595,11 +19510,99 @@ button.q-tag.act { background: var(--sign); color: var(--sign-ink); cursor: poin
     }, { enableHighAccuracy: true, timeout: 12000, maximumAge: 60000 });
   });
 
+  /* ---------- Dessine ta boucle : un trait au doigt sur la carte, recollé aux sentiers ---------- */
+  const drawLayer = L.layerGroup().addTo(map);
+  var DRAW = { on: false, pts: [], line: null, id: null, px: null, multi: false };   // var : showView le consulte, même avant cette ligne
+  function setDrawing(on) {
+    if (on && R.running) return;
+    DRAW.on = on;
+    DRAW.pts = [];
+    DRAW.id = null;
+    drawLayer.clearLayers();
+    $('#drawPad').hidden = !on;
+    $('#drawBanner').hidden = !on;
+    $('#drawBtn').setAttribute('aria-pressed', String(on));
+    $('#map').classList.toggle('drawing', on);
+    if (on) {
+      closeFloating();
+      if (R.picking) closePicker();
+      $('#drawTxt').textContent = 'Dessine ton parcours au doigt : il suivra les sentiers. Finis près du début pour une boucle.';
+      if (!desktop()) setCollapsed(true);
+    }
+  }
+  const drawLL = e => {
+    const rc = $('#map').getBoundingClientRect();
+    return map.containerPointToLatLng(L.point(e.clientX - rc.left, e.clientY - rc.top));
+  };
+  const pad = $('#drawPad');
+  pad.addEventListener('pointerdown', e => {
+    if (DRAW.id != null) {                       // un deuxième doigt : ce n'est plus un dessin
+      DRAW.multi = true;
+      DRAW.pts = [];
+      drawLayer.clearLayers();
+      return;
+    }
+    e.preventDefault();
+    DRAW.id = e.pointerId;
+    DRAW.multi = false;
+    try { pad.setPointerCapture(e.pointerId); } catch (err) { /* ignoré */ }
+    const ll = drawLL(e);
+    DRAW.pts = [[ll.lat, ll.lng]];
+    DRAW.px = [e.clientX, e.clientY];
+    drawLayer.clearLayers();
+    DRAW.line = L.polyline([ll], { color: '#17140A', weight: 4, opacity: 0.8, dashArray: '1 9', lineCap: 'round', interactive: false }).addTo(drawLayer);
+    L.circleMarker(ll, { radius: 7, weight: 3, color: '#17140A', fillColor: '#FFFFFF', fillOpacity: 1, interactive: false }).addTo(drawLayer);
+  });
+  pad.addEventListener('pointermove', e => {
+    if (e.pointerId !== DRAW.id || DRAW.multi) return;
+    if (Math.hypot(e.clientX - DRAW.px[0], e.clientY - DRAW.px[1]) < 4) return;
+    DRAW.px = [e.clientX, e.clientY];
+    const ll = drawLL(e);
+    DRAW.pts.push([ll.lat, ll.lng]);
+    DRAW.line.addLatLng(ll);
+  });
+  const endStroke = e => {
+    if (e.pointerId !== DRAW.id) return;
+    DRAW.id = null;
+    if (DRAW.multi) { DRAW.multi = false; return; }
+    finishDraw();
+  };
+  pad.addEventListener('pointerup', endStroke);
+  pad.addEventListener('pointercancel', e => { if (e.pointerId === DRAW.id) { DRAW.id = null; DRAW.pts = []; drawLayer.clearLayers(); } });
+  pad.addEventListener('wheel', e => {
+    e.preventDefault();
+    const rc = $('#map').getBoundingClientRect();
+    map.setZoomAround(L.point(e.clientX - rc.left, e.clientY - rc.top), map.getZoom() + (e.deltaY < 0 ? 1 : -1), { animate: !reduceMotion });
+  }, { passive: false });
+  function finishDraw() {
+    const pts = DRAW.pts;
+    const hav = Core._internal.hav;
+    let len = 0;
+    for (let i = 1; i < pts.length; i++) len += hav(pts[i - 1], pts[i]);
+    if (len < 300) {
+      drawLayer.clearLayers();
+      DRAW.pts = [];
+      $('#drawTxt').textContent = 'Trait trop court (' + fmtKm(len) + ') : dessine au moins 300 m, ou dézoome la carte.';
+      return;
+    }
+    const closed = hav(pts[0], pts[pts.length - 1]) < Math.max(150, 0.1 * len);
+    if (closed) pts[pts.length - 1] = pts[0].slice();
+    setDrawing(false);
+    run(false, { drawn: { pts, closed } });
+  }
+  $('#drawBtn').addEventListener('click', () => {
+    if (R.running) { toast('Attends la fin du calcul en cours.'); return; }
+    setDrawing(!DRAW.on);
+  });
+  $('#drawCancel').addEventListener('click', () => setDrawing(false));
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && DRAW.on) setDrawing(false); });
+
   function renderLayers() {
     $('#layerPop').innerHTML = Object.keys(LAYERS).map(k => {
       const l = LAYERS[k];
       return '<button type="button" role="menuitemradio" aria-checked="' + (k === S.layer) + '" data-k="' + k + '"><span>' + l.name + '</span><small>' + l.note + '</small></button>';
-    }).join('');
+    }).join('') + '<span class="lp-sep" role="separator"></span>' +
+      '<button type="button" role="menuitemcheckbox" class="lp-over" aria-checked="' + S.pistes + '" data-over="pistes"><span>Pistes de ski<small>et raquettes, l’hiver</small></span><i class="lp-box" aria-hidden="true"></i></button>';
   }
   $('#layersBtn').addEventListener('click', () => {
     const open = $('#layerPop').hidden;
@@ -17608,6 +19611,13 @@ button.q-tag.act { background: var(--sign); color: var(--sign-ink); cursor: poin
     $('#layersBtn').setAttribute('aria-expanded', String(open));
   });
   $('#layerPop').addEventListener('click', e => {
+    const o = e.target.closest('button[data-over]');
+    if (o) {
+      setPistes(!S.pistes);
+      renderLayers();
+      toast(S.pistes ? 'Pistes de ski et itinéraires raquettes affichés.' : 'Pistes masquées.');
+      return;
+    }
     const b = e.target.closest('button[data-k]');
     if (!b) return;
     setLayer(b.dataset.k);
@@ -17666,6 +19676,8 @@ button.q-tag.act { background: var(--sign); color: var(--sign-ink); cursor: poin
   window.addEventListener('resize', () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(onLayout, 120); });
 
   setLayer(S.layer);
+  setPistes(S.pistes);
+  if (zoneUsable()) zoneMoved();   // zone gardée d'une visite à l'autre : ses départs s'affichent tout de suite
   renderLayers();
   renderStart();
   renderVia();
@@ -17703,7 +19715,8 @@ button.q-tag.act { background: var(--sign); color: var(--sign-ink); cursor: poin
 
   window.__boucles = { S, R, run, select, map, openRace, MINE: () => MINE, visitedSet, syncNow, Cloud, Q: () => Q, openQuest, Game, Strava, Icu, srcSync,
     RK, RKS: () => RKS, rankLoad, rankRow, Sommets, Objectif, Bilan, openGoal, goalPlan, peakScan, PK, DU, duelLoad, mbossInfo, openBilan, BIL, renderDefis,
-    openCarnet, showTerritory, hideTerritory, openPostcard, PC, renderAvent, openTell, tellText, setEnd, recList };
+    openCarnet, showTerritory, hideTerritory, openPostcard, PC, renderAvent, openTell, tellText, setEnd, recList, zoneCircle, startMarker,
+    poisFor, renderPOIs, renderRavito, pisteLayer, HILL, hillLayer, drawLayer, setStart };
 })();
 </script>
 </body>
