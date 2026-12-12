@@ -6247,7 +6247,7 @@ button.q-tag.act { background: var(--sign); color: var(--sign-ink); cursor: poin
 
   /* ---------- Points d'intérêt OpenStreetMap (Overpass) ---------- */
 
-  const OVERPASS = ['https://overpass-api.de/api/interpreter', 'https://overpass.kumi.systems/api/interpreter'];
+  const OVERPASS = ['https://overpass-api.de/api/interpreter', 'https://overpass.kumi.systems/api/interpreter', 'https://overpass.private.coffee/api/interpreter'];
 
   const POI_LABEL = {
     eau: 'Point d’eau potable', source: 'Source', refuge: 'Refuge', cabane: 'Cabane', buvette: 'Buvette', sommet: 'Sommet', lac: 'Lac',
@@ -6328,18 +6328,25 @@ button.q-tag.act { background: var(--sign); color: var(--sign-ink); cursor: poin
     return (data.elements || []).map(poiFromElement).filter(Boolean);
   }
 
-  async function overpass(query, signal) {
+  // Un serveur Overpass débordé répond parfois « 200 » avec une erreur et rien dedans : c'est une panne, on passe au suivant
+  async function overpass(query, signal, ms) {
     const body = 'data=' + encodeURIComponent(query);
     let lastErr = null;
     for (const url of OVERPASS) {
       try {
-        return await fetchJSON(url, { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body }, 35000, signal);
+        const data = await fetchJSON(url, { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body }, ms || 35000, signal);
+        if (!data || (!(data.elements && data.elements.length) && /error|timed out|out of memory|rate_limited/i.test(data.remark || ''))) {
+          throw new Error('Overpass : ' + ((data && data.remark) || 'réponse vide'));
+        }
+        return data;
       } catch (e) {
         if (signal && signal.aborted) throw e;
         lastErr = e;
       }
     }
-    throw lastErr || new Error('Overpass indisponible');
+    const err = lastErr || new Error('Overpass indisponible');
+    err.kind = err.kind || 'overpass';
+    throw err;
   }
 
   // Points proches du tracé, avec leur position (km) le long du parcours
@@ -7065,15 +7072,6 @@ button.q-tag.act { background: var(--sign); color: var(--sign-ink); cursor: poin
 
   /* ---------- Départs au pied des sentiers ---------- */
 
-  function trailheadQuery(lat, lon, R) {
-    const a = '(around:' + Math.round(R) + ',' + lat.toFixed(5) + ',' + lon.toFixed(5) + ')';
-    return '[out:json][timeout:30];(' +
-      'nwr["amenity"="parking"]["access"!~"^(private|no|customers|permit|delivery)$"]' + a + ';' +
-      'node["highway"="trailhead"]' + a + ';' +
-      ')->.p;.p out center 200;' +
-      'way["highway"~"^(path|track|bridleway)$"](around.p:300);out skel geom 3000;';
-  }
-
   function centerOf(el) {
     if (el.lat != null) return [el.lat, el.lon];
     if (el.center) return [el.center.lat, el.center.lon];
@@ -7140,17 +7138,62 @@ button.q-tag.act { background: var(--sign); color: var(--sign-ink); cursor: poin
   /* ---------- Zone de départ : parkings, départs de sentier, arrêts de bus et gares dans un cercle ---------- */
   // types : 'parking' (parkings en plein air et départs de sentier), 'bus' (arrêts nommés et gares) ou 'both' ;
   // paths : on demande aussi les sentiers autour (à pied), pour préférer les départs entourés de sentiers
-  function zoneQuery(lat, lon, R, types, paths) {
+  // Recherche des départs en deux temps, légers pour les serveurs (une ville compte des centaines de parkings) :
+  // 1) les départs seuls dans le cercle ; 2) les sentiers autour d'une sélection de 24 départs bien répartis
+  function startsQuery(lat, lon, R, types) {
     const a = '(around:' + Math.round(R) + ',' + lat.toFixed(5) + ',' + lon.toFixed(5) + ')';
     const parts = [];
     if (types !== 'bus') {
-      parts.push('nwr["amenity"="parking"]["access"!~"^(private|no|customers|permit|delivery)$"]["parking"!~"^(underground|multi-storey|rooftop)$"]' + a + ';',
+      parts.push('nwr["amenity"="parking"]["access"!~"^(private|no|customers|permit|delivery|residents)$"]["parking"!~"^(underground|multi-storey|rooftop|garage_boxes|carports)$"]' + a + ';',
         'node["highway"="trailhead"]' + a + ';');
     }
-    if (types !== 'parking') parts.push('node["highway"="bus_stop"]["name"]' + a + ';', 'node["railway"~"^(station|halt)$"]["name"]' + a + ';');
-    let q = '[out:json][timeout:30];(' + parts.join('') + ')->.p;.p out center 400;';
-    if (paths) q += 'way["highway"~"^(path|track|bridleway)$"](around.p:300);out skel geom 4000;';
-    return q;
+    if (types !== 'parking' && types) parts.push('node["highway"="bus_stop"]["name"]' + a + ';', 'node["railway"~"^(station|halt)$"]["name"]' + a + ';');
+    return '[out:json][timeout:25];(' + parts.join('') + ');out center 900;';
+  }
+  function pathsQuery(list) {
+    const ids = { node: [], way: [], relation: [] };
+    for (const c of list) if (ids[c.t]) ids[c.t].push(c.oid);
+    const sets = (ids.node.length ? 'node(id:' + ids.node.join(',') + ');' : '') + (ids.way.length ? 'way(id:' + ids.way.join(',') + ');' : '') +
+      (ids.relation.length ? 'rel(id:' + ids.relation.join(',') + ');' : '');
+    return '[out:json][timeout:25];(' + sets + ');way["highway"~"^(path|track|bridleway)$"](around:300);out skel geom 2500;';
+  }
+  // Sélection pour l'étape 2 : les meilleurs a priori (départ de sentiers, nom, gare), répartis dans tout le cercle
+  function zoneShortlist(cands, R, n) {
+    const pool = cands.slice().sort((a, b) => b.score - a.score || a.d - b.d);
+    const gap = Math.max(300, R / 7);
+    const out = [];
+    for (const c of pool) {
+      if (out.every(q => Math.hypot(q.x - c.x, q.y - c.y) > gap)) out.push(c);
+      if (out.length >= n) return out;
+    }
+    for (const c of pool) {
+      if (!out.includes(c)) out.push(c);
+      if (out.length >= n) break;
+    }
+    return out;
+  }
+  // → { elements : départs retenus + sentiers autour (pour zoneStarts ou rankTrailheads), all : tous les départs du cercle,
+  //     paths : sentiers chargés ou non }. onStep(1|2) pour afficher l'étape en cours.
+  async function loadStarts(lat, lon, R, types, withPaths, signal, onStep) {
+    if (onStep) onStep(1);
+    const data = await overpass(startsQuery(lat, lon, R, types), signal, 25000);
+    const els = data.elements || [];
+    const all = zoneStarts(els, [lat, lon], R, { paths: false, max: 1 }).all;
+    const short = zoneShortlist(all, R, 24);
+    const keep = new Set(short.map(c => c.id));
+    let elements = els.filter(el => keep.has(el.type + el.id));
+    let paths = false;
+    if (withPaths && short.length) {
+      if (onStep) onStep(2);
+      try {
+        const pd = await overpass(pathsQuery(short), signal, 25000);
+        elements = elements.concat((pd.elements || []).filter(el => el.type === 'way' && el.geometry));
+        paths = true;
+      } catch (e) {
+        if (signal && signal.aborted) throw e;            // sans les sentiers, on garde le classement a priori
+      }
+    }
+    return { elements, all, short, paths };
   }
 
   const ZONE_LABEL = { parking: 'Parking', trailhead: 'Départ de sentiers', bus: 'Arrêt de bus', gare: 'Gare' };
@@ -7195,7 +7238,7 @@ button.q-tag.act { background: var(--sign); color: var(--sign-ink); cursor: poin
       const name = tags.name || '';
       // un arrêt de bus a souvent deux quais du même nom : un seul
       if ((type === 'bus' || type === 'gare') && name && cand.some(c => c.name === name && Math.hypot(c.x - x, c.y - y) < 400)) continue;
-      cand.push({ lat: p[0], lon: p[1], x, y, d, type, name, label: name || ZONE_LABEL[type], id: el.type + el.id });
+      cand.push({ lat: p[0], lon: p[1], x, y, d, type, name, label: name || ZONE_LABEL[type], id: el.type + el.id, t: el.type, oid: el.id });
     }
     for (const c of cand) {
       let len = 0;
@@ -7299,8 +7342,8 @@ button.q-tag.act { background: var(--sign); color: var(--sign-ink); cursor: poin
     splitHigh, splitPoint, extensionMinutes, combineDuo,
     overpass, sunElevation, goldenHours, weekendWindows, hazardsAlong, escapesAlong, HAZ_TXT,
     packInts, unpackInts, simplifyIdx, encodeTrack, decodeTrack, visitedCells, paceFromTrack, racePlan,
-    trailheadQuery, rankTrailheads, corridorTiles, tileX, tileY,
-    nextWindows, windowScore, zoneQuery, zoneStarts, ZONE_LABEL, driveTimes, waterPlan
+    rankTrailheads, corridorTiles, tileX, tileY,
+    nextWindows, windowScore, zoneStarts, ZONE_LABEL, driveTimes, waterPlan, startsQuery, pathsQuery, zoneShortlist, loadStarts
   };
 
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
@@ -13329,6 +13372,8 @@ button.q-tag.act { background: var(--sign); color: var(--sign-ink); cursor: poin
     return L.divIcon({ className: '', html: '<div class="zs-pin" style="--zc:' + (k ? POI[k].color : '#17140A') + '"><svg viewBox="0 0 24 24" aria-hidden="true">' + ico + '</svg><span class="tag">' + esc(label) + '</span></div>', iconSize: [30, 30], iconAnchor: [15, 15] });
   }
   let ZONE_MEMO = null;
+  let ZONE_LOAD = null;     // la recherche en cours, partagée entre l'aperçu et le calcul (une seule demande aux serveurs)
+  let ZONE_STEP = 0;        // 1 : les départs, 2 : les sentiers autour
   let zoneCtl = null;
   let zoneTimer = null;
   const zoneUsable = () => S.zone.on && !S.one.on;   // pas pour un aller simple
@@ -14191,10 +14236,18 @@ button.q-tag.act { background: var(--sign); color: var(--sign-ink); cursor: poin
       let zone = null;
       if (zoneOn) {
         $('#progressText').textContent = 'Recherche des départs dans la zone…';
-        const v = await zoneCandidates(a.kind, ctl.signal);
+        let v;
+        let failed = false;
+        try {
+          v = await zoneCandidates(a.kind, ctl.signal);
+        } catch (e) {
+          if (ctl.signal.aborted || (e && e.kind === 'abort')) throw e;
+          v = { cands: [], all: [], dropped: 0, noDrive: false };
+          failed = true;
+        }
         zone = { center: Object.assign({}, S.start), r: S.zone.r, types: S.zone.types, drive: S.zone.drive, dropped: v.dropped, noDrive: v.noDrive, n: v.all.length,
           cands: v.cands.length ? v.cands.map(c => Object.assign({}, c)) : [{ lat: S.start.lat, lon: S.start.lon, label: 'Centre de la zone', type: 'centre', name: '' }],
-          empty: !v.cands.length };
+          empty: !v.cands.length, failed };
       }
       const starts = zone ? zone.cands.map(c => [c.lat, c.lon]) : null;
       let res;
@@ -14540,7 +14593,8 @@ button.q-tag.act { background: var(--sign); color: var(--sign-ink); cursor: poin
       return;
     }
     if (res.zone) {
-      if (res.zone.empty) notes.push('Aucun départ trouvé dans la zone' + (res.zone.dropped ? ' à moins de ' + res.zone.drive + ' min de route' : '') + ' : départ du centre du cercle.');
+      if (res.zone.failed) notes.push('Les parkings de la zone n’ont pas pu être chargés (serveurs des cartes occupés) : départ du centre du cercle. Relance dans un moment.');
+      else if (res.zone.empty) notes.push('Aucun départ trouvé dans la zone' + (res.zone.dropped ? ' à moins de ' + res.zone.drive + ' min de route' : '') + ' : départ du centre du cercle.');
       else if (res.zone.dropped) notes.push(plural(res.zone.dropped, 'départ écarté', 'départs écartés') + ' : plus de ' + res.zone.drive + ' min de route depuis chez toi.');
       if (res.zone.noDrive && res.zone.drive) notes.push('Temps de route indisponible pour le moment : tous les départs ont été essayés.');
     }
@@ -19067,9 +19121,9 @@ button.q-tag.act { background: var(--sign); color: var(--sign-ink); cursor: poin
     const radius = clamp(target().D * 0.35, 2000, 8000);
     requestAnimationFrame(updatePeek);
     try {
-      const data = await Data.overpass(Data.trailheadQuery(S.start.lat, S.start.lon, radius), ctl.signal);
+      const got = await Data.loadStarts(S.start.lat, S.start.lon, radius, 'parking', true, ctl.signal);
       if (ctl.signal.aborted) return;
-      TH = Data.rankTrailheads(data.elements, [S.start.lat, S.start.lon], { max: 4 });
+      TH = Data.rankTrailheads(got.elements, [S.start.lat, S.start.lon], { max: 4 });
       thLayer.clearLayers();
       const nm = c => c.name || (c.trailhead ? 'Départ de sentiers' : 'Parking');
       $('#thList').innerHTML = TH.length
@@ -19139,21 +19193,45 @@ button.q-tag.act { background: var(--sign); color: var(--sign-ink); cursor: poin
     toast('Chez toi : ' + (label || 'point enregistré') + '.');
   }
   // Départs possibles dans le cercle (gardés tant que rien ne change) : { cands, all, dropped, noDrive }
-  async function zoneCandidates(kind, signal) {
+  const zoneKey = kind => [S.start.lat, S.start.lon, S.zone.r, S.zone.types, kind === 'foot', S.zone.drive, S.home ? S.home.lat + ',' + S.home.lon : ''].join('|');
+  // Attendre une recherche partagée sans l'arrêter : celui qui n'attend plus s'en va, la recherche continue pour les autres
+  function waitFor(p, signal) {
+    if (!signal) return p;
+    const abortErr = () => Object.assign(new Error('abort'), { kind: 'abort' });
+    if (signal.aborted) return Promise.reject(abortErr());
+    return new Promise((res, rej) => {
+      const on = () => rej(abortErr());
+      signal.addEventListener('abort', on, { once: true });
+      p.then(v => { signal.removeEventListener('abort', on); res(v); }, e => { signal.removeEventListener('abort', on); rej(e); });
+    });
+  }
+  function zoneCandidates(kind, signal) {
+    const key = zoneKey(kind);
+    if (ZONE_MEMO && ZONE_MEMO.key === key) return Promise.resolve(ZONE_MEMO.v);
+    if (!ZONE_LOAD || ZONE_LOAD.key !== key) {
+      if (ZONE_LOAD) ZONE_LOAD.ctl.abort();               // le cercle a bougé : l'ancienne recherche ne sert plus
+      const load = { key, ctl: new AbortController(), p: null };
+      load.p = zoneLoad(kind, load.ctl.signal).then(v => { ZONE_MEMO = { key, v }; return v; });
+      load.p.catch(() => {}).then(() => { if (ZONE_LOAD === load) ZONE_LOAD = null; });
+      ZONE_LOAD = load;
+    }
+    return waitFor(ZONE_LOAD.p, signal);
+  }
+  async function zoneLoad(kind, signal) {
     const z = S.zone;
     const foot = kind === 'foot';
-    const key = [S.start.lat, S.start.lon, z.r, z.types, foot, z.drive, S.home ? S.home.lat + ',' + S.home.lon : ''].join('|');
-    if (ZONE_MEMO && ZONE_MEMO.key === key) return ZONE_MEMO.v;
-    const data = await Data.overpass(Data.zoneQuery(S.start.lat, S.start.lon, z.r, z.types, foot), signal);
-    const limit = z.drive && z.types !== 'bus' && S.home ? z.drive : 0;
-    const got = Data.zoneStarts(data.elements, [S.start.lat, S.start.lon], z.r, { paths: foot, max: limit ? 12 : 5 });
+    const st = { lat: S.start.lat, lon: S.start.lon };
+    const home = S.home;
+    const got0 = await Data.loadStarts(st.lat, st.lon, z.r, z.types, foot, signal, n => { ZONE_STEP = n; zoneStepTxt(); });
+    const limit = z.drive && z.types !== 'bus' && home ? z.drive : 0;
+    const got = Data.zoneStarts(got0.elements, [st.lat, st.lon], z.r, { paths: foot && got0.paths, max: limit ? 12 : 5 });
     let cands = got.picked;
     let dropped = 0;
     let noDrive = false;
-    if (S.home && z.types !== 'bus') {
+    if (home && z.types !== 'bus') {
       const cars = cands.filter(c => c.type === 'parking' || c.type === 'trailhead');
       try {
-        const mins = await Data.driveTimes(S.home, cars, signal);
+        const mins = await Data.driveTimes(home, cars, signal);
         cars.forEach((c, i) => { c.drive = mins[i]; });
       } catch (e) {
         if (signal && signal.aborted) throw e;
@@ -19165,9 +19243,12 @@ button.q-tag.act { background: var(--sign); color: var(--sign-ink); cursor: poin
         cands = ok;
       }
     }
-    const v = { cands: cands.slice(0, 5), all: got.all, dropped, noDrive };
-    ZONE_MEMO = { key, v };
-    return v;
+    return { cands: cands.slice(0, 5), all: got0.all, short: got0.short, dropped, noDrive, noPaths: foot && !got0.paths };
+  }
+  function zoneStepTxt() {
+    if (!ZONE_LOAD || R.view !== 'form') return;
+    const tt = ZONE_TYPE_TXT[S.zone.types];
+    $('#zoneInfo').textContent = ZONE_STEP === 2 ? 'Sentiers autour des ' + tt[1] + '…' : 'Recherche des ' + tt[1] + ' dans le cercle…';
   }
   // Aperçu sur la carte : les départs que l'appli essaiera
   async function zonePreview() {
@@ -19176,13 +19257,15 @@ button.q-tag.act { background: var(--sign); color: var(--sign-ink); cursor: poin
     zoneCtl = new AbortController();
     const ctl = zoneCtl;
     const tt = ZONE_TYPE_TXT[S.zone.types];
-    $('#zoneInfo').textContent = 'Recherche des ' + tt[1] + ' dans le cercle…';
+    const memo = ZONE_MEMO && ZONE_MEMO.key === zoneKey(ACT[S.activity].kind);
+    if (!memo) $('#zoneInfo').textContent = 'Recherche des ' + tt[1] + ' dans le cercle…';
     try {
       const v = await zoneCandidates(ACT[S.activity].kind, ctl.signal);
       if (ctl.signal.aborted) return;
       zoneLayer.clearLayers();
-      for (const c of v.all) {
-        if (v.cands.includes(c)) continue;
+      const picked = new Set(v.cands.map(c => c.id));
+      for (const c of v.short) {
+        if (picked.has(c.id)) continue;
         L.circleMarker([c.lat, c.lon], { radius: 3, color: '#2E3B42', weight: 1, fillColor: '#FFFFFF', fillOpacity: 0.9, interactive: false }).addTo(zoneLayer);
       }
       v.cands.forEach(c => L.marker([c.lat, c.lon], { icon: zoneIcon(c), keyboard: false, interactive: false, zIndexOffset: 500 }).addTo(zoneLayer));
@@ -19191,11 +19274,15 @@ button.q-tag.act { background: var(--sign); color: var(--sign-ink); cursor: poin
         : 'Aucun ' + tt[0] + ' dans le cercle : agrandis-le ou déplace-le.';
       if (v.dropped) txt += ' ' + plural(v.dropped, 'écarté', 'écartés') + ' : plus de ' + S.zone.drive + ' min de route.';
       if (v.noDrive) txt += ' Temps de route indisponible pour le moment.';
+      if (v.noPaths && v.cands.length) txt += ' (sentiers autour non chargés : choix approximatif)';
       $('#zoneInfo').textContent = txt;
     } catch (e) {
-      if (!ctl.signal.aborted) $('#zoneInfo').textContent = 'Recherche indisponible pour le moment : réessaie dans un instant.';
+      if (ctl.signal.aborted) return;
+      $('#zoneInfo').innerHTML = 'Les serveurs des cartes OpenStreetMap ne répondent pas pour le moment. Tu peux quand même lancer le calcul : il partira du centre. ' +
+        '<button type="button" class="link-btn" id="zoneRetry">Réessayer</button>';
     }
   }
+  $('#zoneInfo').addEventListener('click', e => { if (e.target.closest('#zoneRetry')) zonePreview(); });
   function zoneMoved() {
     renderZone();
     clearTimeout(zoneTimer);
